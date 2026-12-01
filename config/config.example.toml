@@ -1,0 +1,66 @@
+# broksum-rs — example configuration (TRACKED TEMPLATE).
+#
+# Copy to `config/config.toml` (gitignored) and adjust for your account.
+# Secrets NEVER belong in this file: `api.co.id` keys are read only from the
+# environment (`DEV_API_KEY` / `PROD_API_KEY`, see config/broksum.env.example).
+#
+# Relative paths are resolved against the process working directory; systemd
+# units pin `WorkingDirectory=` to the project root.
+
+# Cross-sector watchlist (15 issuers): banks 4, telco 1, autos 1, consumer 3,
+# energy 1, coal 2, metals 1, pharma 1, cement 1. Every `api.co.id` symbol
+# costs 4 hits per trading day (3x S1 intraday slots + 1x S2 EOD), so a full
+# 5-day week = 300 of the 450 monthly hits, preserving a 200-hit buffer under
+# the Free-tier ceiling of 500 hits/month.
+watchlist = [
+  "BBCA",
+  "BBRI",
+  "BMRI",
+  "BBNI",
+  "TLKM",
+  "ASII",
+  "UNVR",
+  "ICBP",
+  "INDF",
+  "ADRO",
+  "PTBA",
+  "ITMG",
+  "ANTM",
+  "KLBF",
+  "SMGR",
+]
+
+# Monthly `api.co.id` hit budget (Free tier = 500/month; keep 50 for manual
+# checks). Automated runs halt before dispatching past this cap; IDX public
+# S3/S4 captures are unaffected. The watchlist above must satisfy
+# `watchlist.len() * 4 * 5 trading days <= monthly_quota_limit`.
+monthly_quota_limit = 450
+
+# Configured default operating mode: "unverified" | "hybrid_3b" | "fallback_3a".
+# The persisted preflight verdict in warehouse/pipeline_state.json wins over
+# this value at runtime; `preflight` writes "hybrid_3b" (S1+S2 HTTP 200) or
+# "fallback_3a" (S1/S2 HTTP 401/403).
+mode = "unverified"
+
+# Raw, unmodified JSON payloads: staging/YYYYMMDD/<source>/<endpoint>_<slot>.json
+staging_dir = "staging"
+
+# Embedded DuckDB warehouse run state.
+warehouse_dir = "warehouse"
+
+# Embedded DuckDB database file (rebuildable from staging/ at any time).
+db_path = "warehouse/idx_dw.duckdb"
+
+# `api.co.id` base URL (header auth `x-api-co-id`).
+api_co_id_base_url = "https://use.api.co.id"
+
+# IDX public REST base URL (S3 GetStockSummary, S4 GetBrokerSummary).
+idx_base_url = "https://www.idx.co.id"
+
+# Minimum spacing between consecutive `api.co.id` requests (2-3s keeps capture
+# throughput under 30 req/min; the Free tier allows 30 req/min).
+request_delay_ms = 2500
+
+# IDX `cache-control: public, max-age=300` -> reuse a staged IDX payload that
+# is younger than this many seconds instead of re-polling.
+idx_cache_secs = 300

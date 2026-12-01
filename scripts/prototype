@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+figcraft --control 7979

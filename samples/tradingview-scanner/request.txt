@@ -1,0 +1,8 @@
+# captured 2026-11-18T20:57:20+08:00
+POST https://scanner.tradingview.com/indonesia/scan
+Content-Type: application/json
+Body: {"symbols":{"tickers":["IDX:BBCA","IDX:BBRI"]},"columns":["name","close","bid","ask","volume","change"]}
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+Auth: none
+---
+response: HTTP 200, bytes=172

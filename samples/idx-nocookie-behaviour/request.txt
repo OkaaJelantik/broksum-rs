@@ -1,0 +1,11 @@
+# captured 2026-11-18, 20:54 & 21:00 WITA
+# Uji perilaku tanpa cookie __cf_bm (tanpa kredensial sama sekali)
+GET https://www.idx.co.id/primary/TradingSummary/GetBrokerSummary?length=5&start=0&date=20261117
+User-Agent: Mozilla/5.0 ... Chrome/131
+Auth: none
+---
+20:54 WITA -> HTTP 403, 5.882 B, halaman "Just a moment..."  (response-403-cold.body)
+21:00 WITA -> HTTP 200, JSON valid, cf-cache-status: EXPIRED   (response-200-later.body)
+
+Kesimpulan: proteksi Cloudflare tidak selalu menantang. Dengan cookie __cf_bm hasil
+GET homepage biasa (bukan solve challenge, bukan kredensial), hasilnya konsisten 200.

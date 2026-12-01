@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "196637d2-af02-4761-a57d-38d6785b0c89",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/lann/Projects/broksum-rs/.archify/architecture-broksum-rs-pipeline-20261129-204239/candidate.json",
+  "output": "/home/lann/Projects/broksum-rs/.archify/architecture-broksum-rs-pipeline-20261129-204239/broksum-rs-pipeline.html",
+  "specification": {
+    "sha256": "3c10abde449e4441578168b098204fe956dcb03eeae44afaf623f23e63244b5e",
+    "bytes": 6437
+  },
+  "artifact": {
+    "sha256": "0d96202fd2c4842bda1f689455986590ba60c40189054bc684774dae3e8ab747",
+    "bytes": 951706
+  }
+}

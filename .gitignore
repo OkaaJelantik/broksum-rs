@@ -1,0 +1,18 @@
+# Rust build artifacts
+/target/
+
+# Runtime raw staging payloads + warehouse database (rebuildable from staging/)
+/staging/
+/warehouse/
+
+# Secrets: runtime environment files (keep the *.example templates tracked)
+.env
+*.env
+!*.env.example
+
+# Local runtime overrides
+/config/config.toml
+
+# Logs / OS noise
+*.log
+.DS_Store

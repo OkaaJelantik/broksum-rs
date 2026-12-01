@@ -1,0 +1,6 @@
+# captured 2026-11-22T01:49:54+08:00  run=2026-11-22
+GET https://bandarmetrics.com/market-overview
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+Auth: none
+---
+response: HTTP 200, bytes=54154, 0.285263s, text/html; charset=utf-8

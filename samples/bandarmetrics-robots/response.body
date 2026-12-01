@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /app
+Disallow: /export
+Disallow: /embed
+Disallow: /api
+Disallow: /s/
+
+Sitemap: https://bandarmetrics.com/sitemap.xml

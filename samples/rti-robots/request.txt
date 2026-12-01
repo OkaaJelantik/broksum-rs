@@ -1,0 +1,5 @@
+# captured 2026-11-18T21:01:29+08:00
+GET https://www.rti.co.id/robots.txt
+Auth: none
+---
+response: HTTP 200

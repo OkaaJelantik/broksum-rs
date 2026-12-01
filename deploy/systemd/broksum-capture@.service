@@ -1,0 +1,75 @@
+# broksum-rs slot capture + embedded DuckDB ETL — systemd --user template unit.
+#
+# Zero daemon: this is a oneshot unit. Nothing stays resident; systemd starts the
+# CLI, the CLI exits, the unit is done. The five weekday timers in this directory
+# are the only schedulers (`broksum-pre-open.timer`, `broksum-mid-day.timer`,
+# `broksum-pre-close.timer`, `broksum-eod-broksum.timer`, `broksum-eod-idx.timer`).
+#
+# The instance name (`%i`) is forwarded verbatim to `capture --slot`, therefore it
+# MUST be exactly one of the clap `SlotArg` values:
+#   pre-open | mid-day | pre-close | eod-broksum | eod-idx
+# A typo makes clap exit non-zero (which surfaces in `systemctl --user status`);
+# it never falls back to a default slot.
+#
+# Install:
+#   mkdir -p ~/.config/systemd/user ~/.local/bin ~/.config/broksum-rs
+#   install -m644 deploy/systemd/*.service deploy/systemd/*.timer ~/.config/systemd/user/
+#   install -m755 target/release/broksum-rs ~/.local/bin/broksum-rs
+#   install -m600 /dev/null ~/.config/broksum-rs/prod.env   # then paste PROD_API_KEY=...
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now broksum-pre-open.timer broksum-mid-day.timer \
+#       broksum-pre-close.timer broksum-eod-broksum.timer broksum-eod-idx.timer
+#
+# Manual single-slot run (same code path as the timers):
+#   systemctl --user start broksum-capture@eod-idx.service
+#   journalctl --user -u broksum-capture@eod-idx.service -n 100 --no-pager
+
+[Unit]
+Description=broksum-rs %i slot capture + warehouse ETL
+Documentation=man:systemctl(1) man:systemd.service(5)
+# Best-effort network readiness only: do not fail the unit if the target is
+# absent in a headless user session.
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# NEVER Restart=always: an IDX outage, a Cloudflare 403, a holiday or a
+# fallback_3a skip must not become a retry loop against the upstream API.
+Restart=no
+
+# Secrets: untracked, chmod 600 env file with PROD_API_KEY (see README.md).
+# Missing file -> systemd fails the unit loudly BEFORE any network call.
+EnvironmentFile=%h/.config/broksum-rs/prod.env
+
+# WorkingDirectory choice: the user's checkout of this repo. It makes the
+# config.toml defaults resolve exactly as they do interactively:
+#   staging/   -> <repo>/staging       (raw immutable payloads, gitignored)
+#   warehouse/ -> <repo>/warehouse     (idx_dw.duckdb + quota_state.json)
+# A deployment that keeps runtime data elsewhere overrides this without editing
+# the packaged unit:
+#   systemctl --user edit broksum-capture@.service
+#   [Service]
+#   WorkingDirectory=%h/.local/share/broksum-rs
+# (relative staging/warehouse paths then live under that directory, or point
+#  `staging_dir`/`db` at absolute paths in config.toml).
+WorkingDirectory=%h/Projects/broksum-rs
+
+# One slot, then the idempotent ETL for it. Flags match `src/main.rs` exactly:
+#   capture --slot <slot> [--date YYYYMMDD] [--env dev|prod] [--and-load]
+# --env prod selects PROD_API_KEY from the EnvironmentFile above.
+# Re-running any slot is safe: staging writes are date/slot scoped and the ETL
+# is idempotent on natural keys.
+ExecStart=%h/.local/bin/broksum-rs capture --slot %i --env prod --and-load
+
+# Generous: IDX S3 is ~628 KB (945 rows) plus S4, and the embedded DuckDB ETL
+# runs in-process. Holiday / recordsTotal==0 / fallback_3a paths exit 0 fast.
+TimeoutStartSec=300
+
+# Everything to the journal; no files, no tty.
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=broksum-rs-%i
+
+# No daemon, no privileges, no network sockets besides the CLI's own HTTP client.
+NoNewPrivileges=yes

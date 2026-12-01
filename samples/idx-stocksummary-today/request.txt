@@ -1,0 +1,5 @@
+# captured 2026-11-18T20:59:16+08:00
+GET https://www.idx.co.id/primary/TradingSummary/GetStockSummary?date=20261118
+Auth: none
+---
+response: HTTP 200

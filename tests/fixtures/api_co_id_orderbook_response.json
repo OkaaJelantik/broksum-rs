@@ -1,0 +1,28 @@
+{
+  "is_success": true,
+  "data": {
+    "symbol": "BBCA",
+    "as_of": "2026-11-20T07:42:11Z",
+    "stale_seconds": "3",
+    "volume_unit": "shares",
+    "bids": [
+      { "price": 5500.0, "volume": 4336600.0 },
+      { "price": 5475.0, "volume": 2187400.0 },
+      { "price": 5450.0, "volume": 1650900.0 },
+      { "price": 5425.0, "volume": 987300.0 },
+      { "price": 5400.0, "volume": 754100.0 }
+    ],
+    "offers": [
+      { "price": 5525.0, "volume": 165000.0 },
+      { "price": 5550.0, "volume": 284500.0 },
+      { "price": 5575.0, "volume": 412700.0 },
+      { "price": 5600.0, "volume": 659800.0 },
+      { "price": 5625.0, "volume": 913200.0 }
+    ]
+  },
+  "meta": {
+    "code": 200,
+    "message": "OK",
+    "version": "v2"
+  }
+}

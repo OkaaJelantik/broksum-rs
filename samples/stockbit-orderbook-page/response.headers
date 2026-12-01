@@ -1,0 +1,23 @@
+HTTP/2 200 
+server: CloudFront
+content-type: text/html; charset=utf-8
+content-length: 48328
+date: Wed, 18 Nov 2026 12:57:09 GMT
+permissions-policy: geolocation=(),camera=(self "https://web-app.goidentitas.id"),microphone=()
+x-amzn-requestid: 2096e5cb-953d-41e3-87b7-02ce6c448cf3
+referrer-policy: strict-origin-when-cross-origin
+content-security-policy-report-only: connect-src 'self' data: *.amazonaws.com *.analytics.google.com *.google-analytics.com *.doubleclick.net *.facebook.com *.googleapis.com *.gstatic.com *.masonline.id *.stockbit.com *.stockbit.io *.tiktok.com *.youtube.com *.clevertap-prod.com *.wzrkt.com wss://*.crisp.chat wss://*.stockbit.com analytics.google.com analytics-ipv6.tiktokw.us api.trongrid.io cdnjs.cloudflare.com cdnma.cdnservice.space client.crisp.chat connect.facebook.net www.google.co.id www.google.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' *.stockbit.com analytics.tiktok.com apis.google.com app.midtrans.com client.crisp.chat connect.facebook.net d2r1yp2w7bby2u.cloudfront.net midtrans.com s3.tradingview.com sg1.wzrkt.com sg1.clevertap-prod.com eu1.wzrkt.com eu1.clevertap-prod.com www.google-analytics.com www.google.com/recaptcha/api.js www.googletagmanager.com www.gstatic.com/firebasejs/ www.gstatic.com/recaptcha/ www.youtube.com/iframe_api www.youtube.com/s/player/ ssl.google-analytics.com; worker-src blob:; style-src 'self' 'unsafe-inline' *.stockbit.com *.cloudfront.net assets-nextjs.stockbit.com client.crisp.chat translate.googleapis.com fonts.googleapis.com; font-src 'self' *.stockbit.com client.crisp.chat fonts.gstatic.com; object-src 'none'; media-src 'self' assets-nextjs.stockbit.com; report-uri https://browser-intake-us5-datadoghq.com/api/v2/logs?dd-api-key=pub521231ea4d284aa9bbf819c83a438ad4&dd-evp-origin=content-security-policy&ddsource=csp-report;
+strict-transport-security: max-age=63072000; includeSubDomains
+x-amzn-remapped-content-length: 48328
+content-security-policy: upgrade-insecure-requests;
+x-opennext: 1
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+x-content-type-options: nosniff
+etag: "177wu1cdw9111ag"
+x-powered-by: Next.js
+x-amzn-trace-id: Root=1-6afda0a5-20ca88ca776873741b92c473;Parent=2a8681cd477897e3;Sampled=0;Lineage=1:b59f2cbb:0
+x-cache: Miss from cloudfront
+via: 1.1 c24d8a515ea09abfa4823d42ab501cda.cloudfront.net (CloudFront)
+x-amz-cf-pop: CGK51-P4
+x-amz-cf-id: 8sIvwE_F1Gf9Q8UP8tvcieobMTV0JuFuDm09JmgIwBJzrxCHGoyOTA==
+

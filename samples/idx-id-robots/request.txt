@@ -1,0 +1,5 @@
+# captured 2026-11-18T20:59:52+08:00
+GET https://idx.id/robots.txt
+Auth: none
+---
+response: HTTP 404, bytes=0

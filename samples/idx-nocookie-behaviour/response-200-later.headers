@@ -1,0 +1,30 @@
+HTTP/2 200 
+date: Wed, 18 Nov 2026 13:00:34 GMT
+content-type: application/json; charset=utf-8
+content-length: 934
+expires: Wed, 18 Nov 2026 13:05:34 GMT
+accept-ranges: bytes
+x-frame-options: SAMEORIGIN
+x-frame-options: SAMEORIGIN
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), camera=(), microphone=()
+x-xss-protection: 0
+x-permitted-cross-domain-policies: strict-origin-when-cross-origin;
+x-served-by: app2
+age: 0
+cache-control: public, max-age=300
+x-cache: MISS
+x-cache-hits: 0
+last-modified: Wed, 18 Nov 2026 13:00:34 GMT
+cf-cache-status: EXPIRED
+set-cookie: __cf_bm=u2mkdmY.3QYj5Qm6NwNWII0uLjTvXWuXQfHRXBHAX44-1795006833.917328-1.0.1.1-wZLjrUeKnIePqZlCs3MO5_00GA8WZ6fcZiAxI53pe5WhOX6SBgWWz4yqAK3AaO.Q8xnIyikfFFpAdRbjyDnO6gqWHXwwXcgq67MeJf0H0yuiT7.yOgAEw44Kx4Vjnlsf; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=idx.co.id; Expires=Wed, 18 Nov 2026 13:30:34 GMT
+set-cookie: _cfuvid=OT5Vb7XheWUXuhR.xExgtheN9AqfykgfJqIaFyPUZ.A-1795006833.917328-1.0.1.1-suVEGlic6ram1nadx851jsYyH8kj_0uXkZhtqmOHr7M; HttpOnly; SameSite=None; Secure; Path=/; Domain=idx.co.id
+vary: accept-encoding
+server: cloudflare
+cf-ray: a5c728a7ff80a396-CGK
+alt-svc: h3=":443"; ma=86400
+

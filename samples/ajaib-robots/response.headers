@@ -1,0 +1,16 @@
+HTTP/2 200 
+date: Wed, 18 Nov 2026 13:01:31 GMT
+content-type: text/plain
+cf-cache-status: BYPASS
+set-cookie: __cf_bm=bZEFIboNG4NfiGnUwJa27PssIrOxrUmcUeYCKneE.rk-1795006891.0753026-1.0.1.1-0tclv01rYMf799u.Xh_E4nys4FAWUjgZNRHEO5g9pS_wSJ36Vrscgv1MbexwUOY8vGbcEs.JvbI9QNC5TtTje30pd5rRi0YuBB13s2IMLTQ9U7s4_MSSWmzqg1hs1gcI; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=ajaib.co.id; Expires=Wed, 18 Nov 2026 13:31:31 GMT
+referrer-policy: strict-origin-when-cross-origin
+via: 1.1 google
+content-security-policy: frame-ancestors https://login.ajaib.co.id/ https://invest.ajaib.co.id/ https://tradingview.ajaib.co.id/ https://ajaib.co.id/ https://www.ajaib.co.id/ https://bill-payment-stg.ajaib.tech/ https://bill-payment-smoke.ajaib.tech/ https://bill-payment.ajaib.co.id/ https://webview.ajaib.co.id/ https://ajaib-cdf49.firebaseapp.com/
+x-security-bugs-rewards: true
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+x-security-bugs-report: security@ajaib.co.id
+server: cloudflare
+cf-ray: a5c72a0d39054ad3-CGK
+

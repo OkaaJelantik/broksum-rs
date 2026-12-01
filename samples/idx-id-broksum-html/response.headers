@@ -1,0 +1,21 @@
+HTTP/2 200 
+date: Wed, 18 Nov 2026 12:57:04 GMT
+content-type: text/html; charset=utf-8
+cf-cache-status: DYNAMIC
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+vary: Accept-Encoding
+set-cookie: auth.strategy=local; Path=/; Secure
+cdn-cache-control: no-store, no-cache
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: strict-origin-when-cross-origin;
+x-served-by: app1
+age: 0
+cache-control: no-cache
+pragma: no-cache
+x-cache: MISS
+x-cache-hits: 0
+server: cloudflare
+cf-ray: a5c7238b4f5a16ec-CGK
+

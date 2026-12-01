@@ -1,0 +1,10 @@
+# captured 2026-11-18T20:59:52+08:00
+# Tujuan: uji apakah parameter code= memfilter broksum per saham
+GET .../GetBrokerSummary?length=9999&start=0&date=20261117
+GET .../GetBrokerSummary?length=9999&start=0&date=20261117&code=BBCA
+---
+recordsTotal tanpa code : 88
+recordsTotal dgn  code   : 88
+record[0] tanpa code    : {"IDFirm":"AD","Value":4702760100.0}
+record[0] dgn  code     : {"IDFirm":"AD","Value":4702760100.0}
+sha256 keduanya         : 5b9a21b6ee482129a6450e9b42a60191e8c1ea0c00a0c92a2f0bef2fc450b5b1 5b9a21b6ee482129a6450e9b42a60191e8c1ea0c00a0c92a2f0bef2fc450b5b1 

@@ -1,0 +1,13 @@
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Sat, 21 Nov 2026 17:49:45 GMT
+Content-Type: text/html
+Content-Length: 178
+Connection: keep-alive
+Location: https://www.indopremier.com
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Content-Security-Policy: frame-ancestors 'self' https://ipotapp httpsipotapp://ipotapp https://ipc.ipot.id/;
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+

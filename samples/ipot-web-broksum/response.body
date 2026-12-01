@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' data: gap: blob: https: http: wss: 'unsafe-inline' 'unsafe-eval'; 
+        style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net; 
+        style-src-elem 'self' 'unsafe-inline' https:;
+        media-src * blob:; 
+        img-src 'self' https: data: content: blob:;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport"
+        content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width">
+    <meta name="description"
+        content="Investing News Education - Aplikasi investasi untuk jual beli Saham, ReksaDana, hingga ETF.">
+
+    <meta http-equiv='cache-control' content='no-cache'>
+    <meta http-equiv='expires' content='0'>
+    <meta http-equiv='pragma' content='no-cache'>
+
+    <link rel="icon" href="app/assets/img/ic_fav.png">
+    <link rel="canonical" href="https://indopremier.com/">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://use.typekit.net/pci4wkb.css">
+    <link rel="stylesheet" href="app/lib/framework7/framework7-bundle.min.css">
+    <link rel="stylesheet" href="app/lib/material-icons/iconfont/material-icons.css">
+    <link rel="stylesheet" type="text/css" href="app/css/app.css?v=20260226">
+    <link rel="stylesheet" type="text/css" href="app/css/f7.css?v=20240404">
+    <link rel="stylesheet" type="text/css" href="app/css/home.css?v=20250717">
+    <link rel="stylesheet" type="text/css" href="app/css/index.css?v=20260226">
+    <link rel="stylesheet" type="text/css" href="app/css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="app/css/normalize-2.css?v=20230313">
+    <link rel="stylesheet" type="text/css" href="app/css/orderbook.css">
+    <link rel="stylesheet" type="text/css" href="app/css/popup.css">
+    <link rel="stylesheet" type="text/css" href="app/css/talk.css?v=?v=20240208">
+
+    <script type="text/javascript" src="app/js/registration.js?v=20260122"></script>
+
+    <title>Indo Premier Sekuritas - Semua Bisa Investasi</title>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10860961735"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'AW-10860961735');
+    </script>
+
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-TVDS7PL');</script>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVDS7PL" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+</head>
+
+<body onbeforeunload="return checkReload()">
+    <div id="app">
+        <div class="text-align-center bg-color-red text-color-white position-absolute w-100" id="selected-custcode" style="z-index: 10000;"></div>
+        <div class="view view-main"></div>
+    </div>
+    <script type="text/javascript">
+        const vrsn = '20261102';
+    </script>
+    <script type="text/javascript" src="app/lib/framework7/framework7-bundle.min.js"></script>
+    <script type="text/javascript" src="app/lib/cleave.js/dist/cleave.min.js"></script>
+    <script type="text/javascript" src="app/lib/md5/dist/md5.min.js"></script>
+    <script type="text/javascript" src="app/lib/moment/min/moment.min.js"></script>
+    <script type="text/javascript" src="app/lib/socketcluster-client/socketcluster.min.js"></script>
+    <script type="text/javascript" src="ipc/appsession.js"></script>
+    <script type="text/javascript" src="app/js/app.js?v=20260826"></script>
+    <script type="text/javascript" src="app/js/constant.js?v=20261102-2"></script>
+    <script type="text/javascript" src="app/js/iframe_api.js"></script>
+    <script type="text/javascript" src="app/js/msg.js?v=20260224"></script>
+    <script type="text/javascript" src="app/js/orderbook.js?v=20250121"></script>
+    <script type="text/javascript" src="app/js/register-component.js?v=20240911"></script>
+    <script type="text/javascript" src="app/js/routes.js?v=20260622"></script>
+    <script type="text/javascript" src="app/js/socketcluster.js?v=20251008"></script>
+    <script type="text/javascript" src="app/js/store.js?v=20250205"></script>
+    <script type="text/javascript" src="app/js/svc.js?v=20261103"></script>
+    <script type="text/javascript" src="app/js/tradingview.js?v=20260727"></script>
+    <script type="text/javascript" src="app/js/index.js?v=20260622"></script>
+    <script type="text/javascript" src="app/js/regex-mapping.js?v=20240212"></script>
+    <script type="text/javascript" src="app/js/login.js?v=20250108"></script>
+    <script type="text/javascript" src="app/js/loginpin.js?v=20240912"></script>
+    <script type="text/javascript" src="app/js/forgot-password.js?v=20250109"></script>
+    <script type="text/javascript" src="app/js/forgot-username.js?v=20250326"></script>
+    <script type="text/javascript" src="app/js/forgot-pin.js"></script>
+</body>
+
+</html>

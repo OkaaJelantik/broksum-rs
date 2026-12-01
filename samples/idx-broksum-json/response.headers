@@ -1,0 +1,28 @@
+HTTP/2 200 
+date: Wed, 18 Nov 2026 12:56:53 GMT
+content-type: application/json; charset=utf-8
+content-length: 15710
+expires: Wed, 18 Nov 2026 13:01:53 GMT
+accept-ranges: bytes
+x-frame-options: SAMEORIGIN
+x-frame-options: SAMEORIGIN
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), camera=(), microphone=()
+x-xss-protection: 0
+x-permitted-cross-domain-policies: strict-origin-when-cross-origin;
+x-served-by: app1
+age: 0
+cache-control: public, max-age=300
+x-cache: MISS
+x-cache-hits: 0
+last-modified: Wed, 18 Nov 2026 12:56:53 GMT
+cf-cache-status: EXPIRED
+vary: accept-encoding
+server: cloudflare
+cf-ray: a5c723451e331be6-CGK
+alt-svc: h3=":443"; ma=86400
+

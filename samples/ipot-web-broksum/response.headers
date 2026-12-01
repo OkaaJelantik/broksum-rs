@@ -1,0 +1,29 @@
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Wed, 18 Nov 2026 12:57:13 GMT
+Content-Type: text/html
+Content-Length: 178
+Connection: keep-alive
+Location: https://www.indopremier.com
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Content-Security-Policy: frame-ancestors 'self' https://ipotapp httpsipotapp://ipotapp https://ipc.ipot.id/;
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 12:57:13 GMT
+Content-Type: text/html
+Content-Length: 5574
+Last-Modified: Tue, 03 Nov 2026 07:36:51 GMT
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: "6ae98f13-15c6"
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Content-Security-Policy: frame-ancestors 'self' https://ipotapp httpsipotapp://ipotapp https://ipc.ipot.id/;
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Accept-Ranges: bytes
+

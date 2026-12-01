@@ -1,0 +1,82 @@
+{
+  "is_success": true,
+  "data": {
+    "symbol": "BBCA",
+    "as_of": "2026-11-20T07:42:11Z",
+    "stale_seconds": "3",
+    "volume_unit": "shares",
+    "brokers": [
+      {
+        "id_firm": "AD",
+        "firm_name": "Sukadana Prima Sekuritas",
+        "buy_volume": 12400000.0,
+        "buy_value": 68200000000.0,
+        "buy_avg_price": 5500.0,
+        "sell_volume": 4300000.0,
+        "sell_value": 23650000000.0,
+        "sell_avg_price": 5500.0,
+        "net_volume": 8100000.0
+      },
+      {
+        "id_firm": "AF",
+        "firm_name": "Harita Kencana Sekuritas",
+        "buy_volume": 8700000.0,
+        "buy_value": 47850000000.0,
+        "buy_avg_price": 5500.0,
+        "sell_volume": 5200000.0,
+        "sell_value": 28600000000.0,
+        "sell_avg_price": 5500.0,
+        "net_volume": 3500000.0
+      },
+      {
+        "id_firm": "AG",
+        "firm_name": "Kiwoom Sekuritas Indonesia",
+        "buy_volume": 3900000.0,
+        "buy_value": 21450000000.0,
+        "buy_avg_price": 5500.0,
+        "sell_volume": 14600000.0,
+        "sell_value": 80300000000.0,
+        "sell_avg_price": 5500.0,
+        "net_volume": -10700000.0
+      },
+      {
+        "id_firm": "AH",
+        "firm_name": "Shinhan Sekuritas Indonesia",
+        "buy_volume": 6100000.0,
+        "buy_value": 33550000000.0,
+        "buy_avg_price": 5500.0,
+        "sell_volume": 2400000.0,
+        "sell_value": 13200000000.0,
+        "sell_avg_price": 5500.0,
+        "net_volume": 3700000.0
+      },
+      {
+        "id_firm": "AI",
+        "firm_name": "Kay Hian Sekuritas",
+        "buy_volume": 2800000.0,
+        "buy_value": 15400000000.0,
+        "buy_avg_price": 5500.0,
+        "sell_volume": 9800000.0,
+        "sell_value": 53900000000.0,
+        "sell_avg_price": 5500.0,
+        "net_volume": -7000000.0
+      },
+      {
+        "id_firm": "AK",
+        "firm_name": "UBS Sekuritas Indonesia",
+        "buy_volume": 17500000.0,
+        "buy_value": 96250000000.0,
+        "buy_avg_price": 5500.0,
+        "sell_volume": 11600000.0,
+        "sell_value": 63800000000.0,
+        "sell_avg_price": 5500.0,
+        "net_volume": 5900000.0
+      }
+    ]
+  },
+  "meta": {
+    "code": 200,
+    "message": "OK",
+    "version": "v2"
+  }
+}

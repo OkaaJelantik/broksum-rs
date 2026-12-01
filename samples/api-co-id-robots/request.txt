@@ -1,0 +1,5 @@
+# captured 2026-11-18T21:01:33+08:00
+GET https://use.api.co.id/robots.txt
+Auth: none
+---
+response: HTTP 200

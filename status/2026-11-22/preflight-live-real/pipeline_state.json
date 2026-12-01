@@ -1,0 +1,36 @@
+{
+  "mode": "hybrid_3b",
+  "verified_at_wib": "2026-11-22T07:43:04+07:00",
+  "detail": {
+    "base_url": "https://use.api.co.id",
+    "decided_at_wib": "2026-11-22T07:43:04+07:00",
+    "decision": "hybrid_3b",
+    "env": "dev",
+    "http_statuses": [
+      200,
+      200
+    ],
+    "orderbook_depth_levels": 48,
+    "preflight": "api_co_id_two_hit",
+    "probes": [
+      {
+        "body_excerpt": "{\"is_success\":true,\"message\":\"Success\",\"data\":{\"message\":\"Successfully retrieved orderbook\",\"data\":{\"symbol\":\"BBCA\",\"last\":5550.0,\"bids\":[{\"price\":5575.0,\"lot\":30641,\"frequency\":123,\"change_pct\":-1.33},{\"price\":5550.0,\"lot\":44284,\"frequency\":895,\"change_pct\":-1.77},{\"price\":5525.0,\"lot\":44361,\"frequency\":492,\"change_pc…",
+        "captured_at_wib": "2026-11-22T07:43:04+07:00",
+        "depth_levels": 48,
+        "records_total": null,
+        "source": "S1",
+        "status": 200
+      },
+      {
+        "body_excerpt": "{\"is_success\":true,\"message\":\"Success\",\"data\":{\"message\":\"Successfully retrieved 68 broker(s)\",\"data\":[{\"broker_code\":\"AZ\",\"investor_group\":\"Local\",\"side\":\"BUY\",\"net_value\":45290477500.0,\"net_volume\":8109700,\"net_lot\":81097,\"avg_price\":5584.915622978773,\"frequency\":1175},{\"broker_code\":\"CP\",\"investor_group\":\"Foreign\",\"…",
+        "captured_at_wib": "2026-11-22T07:43:04+07:00",
+        "depth_levels": 0,
+        "records_total": null,
+        "source": "S2",
+        "status": 200
+      }
+    ],
+    "reason": "both probes returned HTTP 200 with valid JSON (S1 depth levels: 48)",
+    "symbol": "BBCA"
+  }
+}

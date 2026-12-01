@@ -1,0 +1,25 @@
+# EOD_IDX slot (S3 GetStockSummary + S4 GetBrokerSummary, public IDX REST) —
+# Mon-Fri 21:55 WIB.
+#
+# Late enough that IDX has published the day's summary, and far enough from the
+# 15:55/16:30 runs to stay outside the IDX `cache-control: max-age=300` window.
+# This slot runs in BOTH modes (it only touches public IDX endpoints, never
+# api.co.id). On a holiday IDX answers HTTP 200 with recordsTotal==0; the CLI
+# records the non-trading day and exits 0, so the unit never enters `failed`.
+#
+# Explicit `Asia/Jakarta`; Persistent=false — never replay a missed EOD run on
+# boot (it would fetch a later date's payload while claiming yesterday's).
+
+[Unit]
+Description=broksum-rs EOD_IDX capture (Mon-Fri 21:55 Asia/Jakarta)
+Documentation=man:systemd.timer(5) man:systemd.time(7)
+
+[Timer]
+# Mon-Fri 21:55:00 WIB (UTC+07:00)
+OnCalendar=Mon-Fri *-*-* 21:55:00 Asia/Jakarta
+AccuracySec=1s
+Persistent=false
+Unit=broksum-capture@eod-idx.service
+
+[Install]
+WantedBy=timers.target

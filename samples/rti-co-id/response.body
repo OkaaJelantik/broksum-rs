@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html>
+  <head><title>PT RTI Infokom - &nbsp;</title>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+
+
+    <!--meta name="viewport" content="width=device-width, initial-scale=1.0"-->
+    <!--meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=0"-->
+
+
+    <link rel="stylesheet" type="text/css" href="general.css?4.3.3">
+    <link rel="stylesheet" type="text/css" href="responsive.css?4.3.3">
+    <link rel="stylesheet" type="text/css" href="ads.css?4.3.3">
+    <link rel='stylesheet' type='text/css' href='slide.css?4.3.3' charset='utf-8'>
+
+    <link rel="stylesheet" type="text/css" href="tablesorter/css/theme.blue.css">
+    <link rel="stylesheet" type="text/css" href="tablesorter/themes/blue/style.css?4.3.3" media="print, projection, screen" />
+    <!--link rel="stylesheet" type="text/css" href="style.css"-->
+
+    <style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      body.highlight_is_active { pointer-events:  none; }
+
+      .highlight { box-shadow: 0 0 0 99999px rgba(0, 0, 0, .8);
+                   position: relative;
+                   z-index: 9997;
+                   pointer-events:  auto;
+                   transition: all 0s ease;
+                 }
+
+      /* TOOLTIPS */
+      .tooltipcaller { position: relative;
+                       display: inline-block;
+                     }
+
+      .tooltipballoon_profile { position: absolute;
+                                color: black;
+                                white-space: nowrap;
+                                background-color: #f9f9f9;
+                                border: wheat 2px solid;
+                                border-radius: 6px;
+                                padding: 10px;
+                                margin-left: -60px;
+                                bottom: -570%;
+                                left: -90%;
+                                visibility: hidden;
+                                opacity: 0;
+                                transition: opacity 0s;
+                                pointer-events: auto;
+                                cursor: default;
+                                z-index: 9998;
+                             }
+
+      .tooltipballoon_profile::after { content: "";
+                                       position: absolute;
+                                       top: -13%;
+                                       left: 68%;
+                                       margin-left: 8px;
+                                       border: #555 8px solid;
+                                       border-color: transparent transparent wheat transparent; /* tip arrow */
+                                     }
+
+      ::placeholder { color: slategray; opacity: 1; } /* Firefox */
+      :-ms-input-placeholder { color: slategray; } /* Internet Explorer 10-11 */
+      ::-ms-input-placeholder { color: slategray; } /* Microsoft Edge */
+
+      /*### COLUMN RE-ORDER ###*/
+      THEAD.brk_header tr th.dragged_column { border: 1px dashed darkgreen; border-bottom: 2px dashed darkgreen; }
+    </style>
+
+    <script src="disableRight.js"></script>
+    <script src="disableSel.js"></script>
+    <script src="jquery.js"></script>
+    <script src="crypto-js.min.js"></script>
+    <script src="crypto-dec.obf.js?4.3.3"></script>
+    <script src="tablesorter/jquery.tablesorter.min.js"></script>
+    <script src="json2.js"></script>
+    <script src="default.js?4.3.3" charset='UTF-8'></script>
+    <script src="profile.js?4.3.3"></script>
+    <!--script src="ajax_script.js"></script-->
+    <script src="jqnews.js?4.3.3"></script>
+    <script src="jq_detail2.js?4.3.3"></script>
+    <!--script src="jqrotator.js"></script-->
+    <!--script src='slide.js' charset="utf-8"></script-->
+    <script src="charts/charts.js"></script>
+
+    <script src="canvas.js?4.3.3"></script>
+
+    <script>
+      var active_bg = "#4358fe"; // #376797";
+
+      $(document).ready(function()
+                        {
+                            getStkBrkList("stockbrokerList.jsp", "stbk");
+                        });
+
+      var all_stock = null;
+      function setAllStock(allCode)
+      {
+
+          if (all_stock === null) // pertama kali masuk
+          {
+              all_stock = sessionStorage.getItem("mystocklist");
+
+              if (all_stock === null) {
+                  all_stock = allCode;
+
+                  sessionStorage.setItem("mystocklist", all_stock); // @default; timpa yang lama
+              }
+          }
+      }
+    </script>
+
+</head>
+  <body bgColor='#ffffff' ondragstart="return false;" ondrop="return false;"><!-- #f3f3f3 -->
+    <div id='version_div' style='display: none; width: 100%; position: absolute; top: 124px; z-index: 999999'>
+<div id='tv_about' style='display: none; width: 100%; position: absolute; z-index: 99998'>
+      <center>
+        <div style='display: table-cell; font: normal 16px arial; background-color: #FFFFFF; width: 700px; line-height: 1.5; text-align: left; padding: 10px; border: 3px gray solid'>
+          <span onClick='document.getElementById("tv_about").style.display="none";document.getElementById("version_div").style.display="none";' onMouseOver='this.style.backgroundColor="#fccdca";' onMouseOut='this.style.backgroundColor="#FFFFFF";' style='position: relative; display: block; line-height: 20px; float: right; font-size: 30px; margin: -10px -10px 0 0; padding: 5px; border-radius: 14px'>
+            &#215;</span>
+          <img src='images/tvtext_logo.png' with='295' height='44' title=''><br>
+          Chart yang kami gunakan disediakan oleh TradingView, sebuah platform charting bagi para trader dan investor dari seluruh penjuru dunia. Temukan berbagai instrumen finansial seperti chart EURUSD, BTCUSD, IHSG, dan juga peralatan seperti <a href='https://www.tradingview.com/screener/' target='_blank'>Stock Screener</a> yang tersedia secara gratis dan dapat membantu dalam aktivitas trading dan investasi anda.<br><br><br>
+          <img src='images/tvtext_logo.png' with='' height='' title=''><br>
+          Our chart is provided by TradingView, an international charting platform for traders and investors, providing high-performance market data such as EURUSD, BTCUSD, IHSG, as well as advanced tools for more comprehensive market analysis: detailed symbol charts, the latest financial news, economic calendar, <a href='https://www.tradingview.com/screener/' target='_blank'>Stock Screener</a>, and more - simply everything a prepared trader may need.
+        </div>
+      </center>
+    </div>
+
+    <table cellPadding='0' cellSpacing='0' align='center' border='0' style='font: bold 14px arial; width: 350px; background-color: #FFFFFF; border: silver 1px solid'>
+      <tr bgcolor='lightgray'>
+        <td nowrap>&nbsp;&nbsp;</td>
+        <td height='26' style='font-weight: normal'>About <b>www.RTI.co.id</b></td>
+        <td align='center' width='20'>
+          <a href='javascript:;' onclick='document.getElementById("version_div").style.display="none";' style='color: black; text-decoration: none; width: 20px; font-size: 20px'>
+            &times;</a></td></tr>
+      <tr><td>&nbsp;</td>
+        <td style='padding: 15px; line-height: 1.6'>
+          <br>
+            <img src='images/rti_logo.gif' width='' height='' alt='rti logo'><br><br>
+            Version: 1.0<br>
+            Last update: 01 Jan 2020<br><br>
+            &copy; <span style='font: normal 12px arial'>2020 PT RTI Infokom. All rights reserved.</span>
+        </td>
+        <td>&nbsp;</td></tr>
+      <tr>
+        <td colspan='3' bgcolor='#cdcdcd' style='padding: 5px 10px;'>
+          <b>Third Party Licences</b><br><br>
+          <img src='images/tv_logo.png' alt='tradingview'><br>
+          <div style='font-weight: normal'>TradingView is a trademark of TradingView, Inc.
+            Copyright © 2023<br><br>
+            <a href='https://tradingview.com' target='_blank' title='tradingview' style='font-weight: bold'>
+              https://tradingview.com</a>&nbsp; &nbsp;
+              <!--a href='javascript:;' onclick='document.getElementById("tv_about").style.display="block";' style='font-family: sans-serif; color: blue; white-space: nowrap'>
+                find out more...</a-->
+            <a href='tv_agmt.html' target='_blank' style='font-family: sans-serif; color: blue; white-space: nowrap'>
+              find out more...</a>
+          </div>
+        </td>
+      </tr>
+    </table></div>
+<table align='center' width='960' cellPadding='0' cellSpacing='0' border='0'>
+<!--########## MENU BAR ########-->
+      <tr>
+        <td colspan='2' align='right' vAlign='bottom' style='font: normal 11px arial; padding-right: 10px'>
+          Welcome <span id='welcome_id'> </span></td>
+      </tr>
+      <tr>
+        <td colSpan='2'>
+          <table class='main_menu' width='960' align='center' cellPadding='0' cellSpacing='0' border='0' bordercolor='green'>
+            <tr align='center' style='font: normal 13px Trebuchet MS, arial'>
+              <td width='23' height='42' style='background-image: URL("images/leftbg.jpg")'>&nbsp;</td>
+              <td>
+                <a href='/' target='_self'><!--go to root-->
+                  <img src='images/rti_logo2.jpg' height='15' border='0' title='RTI Home'/></a></td>
+              <td id='finance'><a href='?m_id=17' target='_self'>Finance</a></td>
+              <td id='Market Info'><a href='?m_id=10' target='_self'>Market Info</a></td>
+              <td id='investor'><a href='?m_id=11' target='_self'>Investor</a></td>
+              <td id='trader'><a href='?m_id=18' target='_self'>Trader</a></td>
+              <td id='mobile'><a href='?m_id=12' target='_self'>Mobile</a></td>
+              <td id='sms'><a href='?m_id=13' target='_self'>SMS</a></td>
+              <!--td id='web_services' noWrap><a href='?m_id=14' target='_self'>Web Services</a></td-->
+              <td id='career'><a href='?m_id=16' target='_self'>Career</a></td>
+              <td id='contact'><a href='?m_id=3' target='_self'>Contact</a></td>
+              <td id='support'><a href='?m_id=21' target='_blank'>&nbsp;Support&nbsp;</a></td>
+              <td id='Education'><a href='?m_id=20' target='_self'>&nbsp;Education&nbsp;</a></td>
+              <td id='about'>
+                <a href="javascript:;" onclick='document.getElementById("version_div").style.display="block";'>
+                  About</a></td>
+              <td width='23' style='background-image: URL("images/rightbg.jpg");'>&nbsp;</td>
+            </tr>
+          </table></td>
+      </tr>
+      <tr><td colSpan='2' style='font-size: 3px'>&nbsp;</td></tr>
+</table>
+<script src="images/finance_edit/jquery.min.js"></script>
+<script src="images/finance_edit/jquery.anythingslider.min.js"></script>
+<link rel="stylesheet" href="images/finance_edit/anythingslider.css">
+<style>
+	#slider { width: 950px; height: 380px;  }
+	#slider li { padding:0; margin: 0;  }
+</style> 
+ <table width='950' height='75' align='center' cellPadding='0' cellSpacing='0' border='0' style='background-color: #e9e9e9; border-top: #9dc0e8 2px solid'>
+      <tr height='40'>
+	<td width='550' vAlign='bottom' style='font: normal 20px arial'>&nbsp; &nbsp; <b>RTI</b> Market Info</td>
+	<!--td width='400' vAlign='top'><a href='?m_id=113' target='_self' title=''><img src='images/terminal_specs.gif' alt='Mobile Usage' border='0'></a></td-->
+      </tr>
+      <tr>
+	<td colspan='3' vAlign='top' height='30' style='font: bold 14px arial; color: #6e6e6e'>&nbsp; &nbsp; &nbsp; INFO SAHAM, FOREX, EMAS &nbsp; - &nbsp; SEKETIKA, AKURAT DAN TERPERCAYA &nbsp; - &nbsp; KAPAN SAJA, DI MANA SAJA</td>
+      </tr>
+    </table>    
+	<div style='width: 950px; margin-left: auto; margin-right: auto; margin-top: 10px;'>
+	<!--<img src='images/rti_marketinfo.jpg' width='950'/>-->
+	<ul id="slider">
+			<li><img src="images/market_info/market_info.jpg" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/1.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/2.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/3.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/4.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/5.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/6.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/7.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/8.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/9.gif" width='950' height='380' alt=""></li>
+			<li><img src="images/market_info/10.gif" width='950' height='380' alt=""></li>			
+		</ul>
+	</div>
+	<br/><br/>
+	<div style="clear:both"></div>
+    <!--div style='height: 10px; font-size: 1px'>&nbsp;</div-->
+    <table width='950' height='75' align='center' cellPadding='0' cellSpacing='0' border='0' style='font: normal 14px arial; background-color: white'>
+      <tr>
+	<td width='7' height='7' bgColor='white' background='images/side1.gif' style='font-size: 1px'>&nbsp;</td>
+	<td width='936' style='font-size: 1px; border-top: #b5b5b5 1px solid'>&nbsp;</td>
+	<td width='7' background='images/side2.gif' style='font-size: 1px'>&nbsp;</td>
+      </tr>
+      <tr>
+	<td colspan='3' class='bdr'>
+	  <table width='100%' cellPadding='0' cellSpacing='0' border='0' bordercolor='red'>
+            <tr>
+	      <td colSpan='2' height='25' valign='top'>&nbsp; &nbsp; &nbsp;&nbsp;<b>Fitur yang Tersedia</b> :</td>
+            </tr>
+            <tr>
+	      <td style='font: normal 13px MS Trebuchet, arial'>
+		<ol class='fitur'>
+	          <li>Quote (All Market, RG / Non RG Market)</li>
+		  <li>Running Trade / StockDeal</li>
+		  <li>Index Chart (JSX, LQ45, JII, MBX, DBX, Sectoral)</li>
+	          <li>Broker (Broker Ranking, Buy / Sell Details)</li>
+		  <li>Stock (Stock Watch, Stock Buy / Sell Activity)</li>
+		  <li>Market Watch (4 Stocks in 1 screen)</li>
+		  <li>Order Book (Summary, Order Tracking Details)</li>
+		  <li>Company Profile, Corporate Action</li>
+		  <li>Technical Chart</li>
+		  <li>Analytics Chart</li>
+		  <li>Historical Financial Data</li>
+		  <li>Portfolio</li>
+		  <li>Forex (USD Rate, IDR Rate, Cross Rate)</li>
+		  <li>Precious Metals (Emas, Perak, Platinum)</li>
+		  <li>Regional Indices (DJIA, NASDAQ, FTSE, HSI)</li>
+		  <li>Berita Ekonomi Terkini</li><br><br>
+		</ol></td>
+	      <!--td width='50%'><a href='win_pro_guide.pdf' target='_blank' style='text-align: center; color: black'><div style='width: 170px'><img src='images/user_manual_icon.png' border='0' alt='user guide'/><b>Panduan Penggunaan Windows Professional (PDF)</b></div></a-->
+	      <td width='50%'><a href='downloadPDF.jsp' style='text-align: center; color: black'><div style='width: 170px'><img src='images/user_manual_icon.png' border='0' alt='user guide'/><b>Panduan Penggunaan Windows Professional (PDF)</b></div></a>
+	      &nbsp;<br><a href='downloadPDF.jsp' style='text-align: center; color: black'><div style='width: 170px'>Download Manual</div></a></td>
+            </tr>
+	  </table></td>
+      </tr>
+      <tr>
+	<td height='7' bgColor='white'background='images/side3.gif' style='font-size: 1px'>&nbsp;</td>
+	<td style='font-size: 1px; border-bottom: #b5b5b5 1px solid'>&nbsp;</td>
+	<td background='images/side4.gif' style='font-size: 1px'>&nbsp;</td>
+      </tr>
+    </table><br>
+
+<!--########## TERMINAL SPECS#############-->
+    <center>
+      <TABLE width='950' CELLSPACING='0' cellSpacing='0' BORDER='1' bordercolor='black' style='border-collapse: collapse'>
+	<TR>
+	  <TD HEIGHT='24' ALIGN='CENTER' BGCOLOR='#99CCFF'><B><FONT FACE='Verdana' SIZE=1 COLOR='#000080'>Menu</TD>
+	  <TD ALIGN='CENTER' BGCOLOR='#99CCFF'><B><FONT FACE='Verdana' SIZE=1 COLOR='#000080'>Professional</TD>
+	  <TD ALIGN='CENTER' BGCOLOR='#99CCFF'><B><FONT FACE='Verdana' SIZE=1 COLOR='#000080'>Enterprise</TD>
+	</TR>
+	<TR>
+	  <TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Quote</TD>
+	  <TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	  <TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+	  <TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Quotation by Code</TD>
+	  <TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	  <TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Top Gainers (%/Rp)</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Top Losers (%/Rp)</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Quotation by Highest Last Price</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Quotation by Lowest Last Price</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Quotation byStatus</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Most Active By Frequency</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Most Active By Volume</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Most Active By Value</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Warrant</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Selected Quote</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Non RG Stock Quotation</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Index</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>IDX Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Sector Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Indices/Sector Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>IDX Indices</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>IDX Intraday Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>IDX Historical Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Index List</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Regional Indices</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Stock Deal</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Deal</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Trade</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Bid Order </TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Offer Order</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Broker</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Buy Details</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Sell Details </TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Ranking</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Summary</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Buy/Sell Activity</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Buy/Sell Details</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Broker Buy/Sell Summary</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Stock</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Single quote</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Daily Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Historical Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Buy/Sell activity</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Summary</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Buy Details</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Sell Details</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Transaction Table</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Top Stock Buyer/Seller</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Financial Data</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Watch</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Market Watch</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Trade Volume Chart  New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Investor Chart New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Market</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Trade Watch</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Single Quote</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Daily Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Stock Historical Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Top Buyer/Seller</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order Book - Market</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Quote - Market</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Personal Template 1</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Personal Template 2</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Personal Template 3</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Personal Template 4</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Trading Status New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Order</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Market Depth</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order Book</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Bid Order Table</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Offer Order Table</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order Tracking</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order Tracking Details</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order-Trades Tracking New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Bid Tracking Table New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Offer Tracking Table New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order-Trades Details New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Order Volume Chart New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Queue Volume Chart New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Technical Chart</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Technical Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Tech Pro New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Analytics</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Investor Chart</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Foreign T Chart New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Analytic Templates (9 Templates) New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>RTI Analytics New</TD>
+		<TD ALIGN='CENTER'>  <IMG SRC='images/check.gif'> *</TD>
+		<TD ALIGN='CENTER'> <IMG SRC='images/check.gif'>*</TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Screener</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Trading Quote</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Technical Analysis</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Financial Ratio</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>FTA 1: TFBS (%) New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>FTA 2: Nett Fbuy New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>FTA 3: Nett Fsell New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>FTA 4: TFBS (%) vs Nett Fbuy New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>FTA 5: TFBS (%) vs Nett Fsell New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Alert New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Alert Bar New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Watch List 1 New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Watch List 2 New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Watch List 3 New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Watch List 4 New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Company</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Company Profile</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Corporate Action</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Financial Data</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Forex</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>All Forex (US$)</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>All Forex (Rp)</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Cross Rate</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Selected Forex</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>P.Metal (US$/Ounce) New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>P.Metal (Rp/Gram) New</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>News</TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+		<TD ALIGN='LEFT' BGCOLOR='#C0C0C0'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Bulletin</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>RTI News</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>All Countries </TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>China</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Hongkong</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>India</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Indonesia</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Japan</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Malaysia</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Phillipines</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Singapore</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>South Korea</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Taiwan</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Thailand</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Vietnam</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Australia</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Breaking News</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Commodity</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Europe</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Economic</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Forex</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Journal</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>New Zealand</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Others</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>Regional</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1>United States</TD>
+		<TD ALIGN='CENTER'><B><FONT FACE='Verdana' SIZE=1>X</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Menu Download</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Menu Options</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Menu Window</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Menu Help</TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+		<TD ALIGN='CENTER'><IMG SRC='images/check.gif'></TD>
+	</TR>
+	<TR>
+		<TD HEIGHT='24' ALIGN='LEFT' VALIGN=MIDDLE BGCOLOR='#C0C0C0'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>Monitor Number</TD>
+		<TD ALIGN='CENTER' SDVAL='1' SDNUM='1033;'><B><FONT FACE='Verdana' SIZE=1>1</TD>
+		<TD ALIGN='CENTER' SDNUM='1033;1033;D-MMM'><B><FONT FACE='Verdana' SIZE=1>2 - 6</TD>
+	</TR>
+	<TR>
+		<TD STYLE='border-top: 1px solid #000000' HEIGHT='24' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1 COLOR='#0000FF'>* Must have internet connection to get the data</TD>
+		<TD STYLE='border-top: 1px solid #000000' ALIGN='LEFT'><B><FONT FACE='Verdana' SIZE=1><BR></TD>
+		<TD ALIGN='LEFT'><FONT FACE='Verdana' SIZE=1><BR></FONT></TD>
+	</TR>
+</TABLE>
+<span style='font: bold 11px verdana'>&nbsp;For further information, contact our Sales Tel. (021)384.6747 or Email <a href='mailto:sales@rti.co.id'>sales@rti.co.id</a></span>
+</center>
+
+<script type='text/javascript'>
+    $(function()
+    {
+	$('#slider').anythingSlider({ 
+						autoPlay: true,
+						resizeContents      : false
+				      /*theme: 'minimalist-round',       */
+				    });
+    });
+    </script><!--center>
+<table width='950' align='' cellPadding='0' cellSpacing='0' border='0' bordercolor=red>
+  <tr height='10'>
+    <td bgColor='white' style='font: bold 12px arial; '-->
+      <!--a href='?m_id=1' target='' class='menu'>Home</a>&nbsp; | &nbsp;-->
+      <!--a href='?m_id=2' target='_self' class='menu'>RTI Profile</a>&nbsp; | &nbsp;-->
+      <!--a href='?m_id=3' target='_self' class='menu'>Contact Us</a>&nbsp; | &nbsp;-->
+      <!--a href='http://www.rti-support.com:443/rtiSupport/' target='_blank' class='menu'>RTI Support</a>&nbsp; |&nbsp;-->
+      <!--a href='?m_id=16' target='_self' class='menu'>Career</a>&nbsp; &nbsp;--><!--/td>
+  </tr>
+</table>
+</center--><br>
+<div style='font: normal 11px arial; text-align: center'>Copyright PT. RTI Infokom 1995 - 2017</div>
+<!--div class="subfooterholder">	
+  <div class="subfooter_container">
+    <div class="deviderfooter"></div>
+    <div class="copyright">Copyright PT. RTI Infokom 1995 - 2013</div>
+  </div>
+</div-->    <script>
+        if (document.getElementById("Market Info")) {
+            document.getElementById("Market Info").style.backgroundImage="url('images/bg_active.jpg')";
+        }
+      </script>
+</body>
+</html>
+
+<script>
+  function makeid()
+  {
+      var len = 15;
+      var text = "";
+      var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+      for (var i = 0; i < len; i++)
+        text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+      return text;
+  }
+
+  var uniqueID = "";
+  if (typeof(Storage) !== "undefined")
+  {
+      uniqueID = localStorage.getItem("uniqueID");
+      if (uniqueID == null) {
+        uniqueID = makeid();
+        localStorage.setItem("uniqueID", uniqueID);
+      }
+  }
+
+      $.ajax({
+  	url: 'login.jsp',
+  	data: { uniqueID: uniqueID },
+  	type: 'POST'
+      });
+</script>
+

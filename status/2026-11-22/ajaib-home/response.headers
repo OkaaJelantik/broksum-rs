@@ -1,0 +1,19 @@
+HTTP/2 200 
+date: Sat, 21 Nov 2026 17:49:50 GMT
+content-type: text/html; charset=utf-8
+cf-cache-status: HIT
+set-cookie: __cf_bm=6kjTyppYome0kaDSp_66BjOPQjHopvKne0pNOZN1CsI-1795283390.5118701-1.0.1.1-h74hMim5hBpw.P54jl6xxcaY1gnVkDpmIz6eyWpPmpKg_7fkmx9w_JSSaLxERmZiiOkHNGIlW_owhuxUIIkyLNoQdMkcsjBL0gMjJ4CiUCBCHHZEK_jseTA0u7K3vxVJ; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=ajaib.co.id; Expires=Sat, 21 Nov 2026 18:19:50 GMT
+referrer-policy: strict-origin-when-cross-origin
+age: 263
+link: <https://storage.googleapis.com/ajaib-prd-platform-web-landing-assets/_next/static/media/4de1fea1a954a5b6-s.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", <https://storage.googleapis.com/ajaib-prd-platform-web-landing-assets/_next/static/media/6d664cce900333ee-s.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", <https://storage.googleapis.com/ajaib-prd-platform-web-landing-assets/_next/static/media/ajaib-logo.423d79d0.svg>; rel=preload; as="image", <https://storage.googleapis.com/ajaib-prd-platform-web-landing-assets/_next/static/css/fd1b4227ea042f6f.css>; rel=preload; as="style"; crossorigin="anonymous", <https://storage.googleapis.com/ajaib-prd-platform-web-landing-assets/_next/static/css/ed116e042d775b7a.css>; rel=preload; as="style"; crossorigin="anonymous", <https://storage.googleapis.com/ajaib-prd-platform-web-landing-assets/_next/static/css/dd95aecbaca7248d.css>; rel=preload; as="style"; crossorigin="anonymous"
+x-powered-by: Next.js
+x-security-bugs-report: security@ajaib.co.id
+via: 1.1 google
+content-security-policy: frame-ancestors https://login.ajaib.co.id/ https://invest.ajaib.co.id/ https://tradingview.ajaib.co.id/ https://ajaib.co.id/ https://www.ajaib.co.id/ https://bill-payment-stg.ajaib.tech/ https://bill-payment-smoke.ajaib.tech/ https://bill-payment.ajaib.co.id/ https://webview.ajaib.co.id/ https://ajaib-cdf49.firebaseapp.com/
+x-security-bugs-rewards: true
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+server: cloudflare
+cf-ray: a5e18886b957e77c-CGK
+

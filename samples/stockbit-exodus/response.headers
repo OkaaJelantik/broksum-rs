@@ -1,0 +1,19 @@
+HTTP/2 401 
+date: Wed, 18 Nov 2026 12:57:11 GMT
+content-type: application/json; charset=utf-8
+content-length: 54
+sb-request-id: 1-6afda0a7-6f2e767142c1c5a553c941d7
+strict-transport-security: max-age=63072000; includeSubDomains
+vary: Origin, Accept-Encoding
+x-cache: Error from cloudfront
+via: 1.1 0d0d8a80355f6582a365c7fe58117226.cloudfront.net (CloudFront)
+x-amz-cf-pop: SIN3-P3
+x-amz-cf-id: Mb7IbI_AOzim1ScSapXPM8bAvvkjUpnFa4FWdxvevM7BRcdehhXVbw==
+cf-cache-status: DYNAMIC
+access-control-expose-headers: Content-Length
+permissions-policy: geolocation=(), camera=(), microphone=()
+x-content-type-options: nosniff
+access-control-allow-origin: *
+server: cloudflare
+cf-ray: a5c723b778f29d72-CGK
+

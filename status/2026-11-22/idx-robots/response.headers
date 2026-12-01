@@ -1,0 +1,19 @@
+HTTP/2 404 
+date: Sat, 21 Nov 2026 17:49:38 GMT
+content-type: text/plain
+expires: 0
+vary: Accept-Encoding
+cdn-cache-control: no-store, no-cache
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: strict-origin-when-cross-origin;
+age: 1429
+cache-control: no-cache
+pragma: no-cache
+x-cache: HIT
+cf-cache-status: BYPASS
+server: cloudflare
+cf-ray: a5e1883b6e1162b7-CGK
+alt-svc: h3=":443"; ma=86400
+

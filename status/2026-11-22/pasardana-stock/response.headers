@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 21 Nov 2026 17:49:56 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 78016
+Connection: keep-alive
+cache-control: private
+Vary: Accept-Encoding
+x-xss-protection: 1; mode=block
+x-content-type-options: nosniff
+

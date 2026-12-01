@@ -1,0 +1,6 @@
+# captured 2026-11-22T01:49:48+08:00  run=2026-11-22
+GET https://www.rti.co.id/robots.txt
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+Auth: none
+---
+response: HTTP 404, bytes=776, 0.106970s, text/html;charset=utf-8

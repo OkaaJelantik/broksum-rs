@@ -1,0 +1,20 @@
+HTTP/2 200 
+server: CloudFront
+content-type: text/plain;charset=UTF-8
+content-length: 605
+accept-ranges: bytes
+date: Wed, 18 Nov 2026 11:32:28 GMT
+last-modified: Fri, 13 Nov 2026 12:24:54 GMT
+etag: "8fc2559210706b987d86d2d6ac9c2225"
+cache-control: public,max-age=0,s-maxage=86400,stale-while-revalidate=86400
+x-amz-server-side-encryption: AES256
+x-cache: Hit from cloudfront
+via: 1.1 c08dffd0a1f01199f1f5d497c1223810.cloudfront.net (CloudFront)
+x-amz-cf-pop: CGK51-P4
+x-amz-cf-id: W0g9DxSWDg0aBJZm3xN2-CYRUr63TEqYnsLN5lYrv_e3nN01c5snDg==
+age: 5101
+content-security-policy: upgrade-insecure-requests;
+x-content-type-options: nosniff
+strict-transport-security: max-age=63072000; includeSubDomains
+permissions-policy: geolocation=(),camera=(self "https://web-app.goidentitas.id"),microphone=()
+

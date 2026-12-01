@@ -1,0 +1,19 @@
+# MID_DAY slot (S1 api.co.id orderbook across the watchlist) — Mon-Fri 12:00 WIB.
+#
+# Explicit `Asia/Jakarta` keeps the schedule host-TZ independent (WIB = UTC+07:00,
+# no DST). Persistent=false on purpose: a missed slot is not replayed, and a
+# holiday run exits 0 after IDX reports recordsTotal==0.
+
+[Unit]
+Description=broksum-rs MID_DAY capture (Mon-Fri 12:00 Asia/Jakarta)
+Documentation=man:systemd.timer(5) man:systemd.time(7)
+
+[Timer]
+# Mon-Fri 12:00:00 WIB (UTC+07:00)
+OnCalendar=Mon-Fri *-*-* 12:00:00 Asia/Jakarta
+AccuracySec=1s
+Persistent=false
+Unit=broksum-capture@mid-day.service
+
+[Install]
+WantedBy=timers.target

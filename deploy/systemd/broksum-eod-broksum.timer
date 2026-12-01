@@ -1,0 +1,20 @@
+# EOD_BROKSUM slot (S2 api.co.id per-symbol broker summary) — Mon-Fri 16:30 WIB.
+#
+# After the 16:00 WIB close so the day's broker summary is final. In fallback_3a
+# mode the CLI makes zero api.co.id requests, logs the skip and exits 0.
+# Explicit `Asia/Jakarta`; Persistent=false — a missed EOD_BROKSUM is not worth
+# replaying hours later (the session data is already stale for intraday use).
+
+[Unit]
+Description=broksum-rs EOD_BROKSUM capture (Mon-Fri 16:30 Asia/Jakarta)
+Documentation=man:systemd.timer(5) man:systemd.time(7)
+
+[Timer]
+# Mon-Fri 16:30:00 WIB (UTC+07:00)
+OnCalendar=Mon-Fri *-*-* 16:30:00 Asia/Jakarta
+AccuracySec=1s
+Persistent=false
+Unit=broksum-capture@eod-broksum.service
+
+[Install]
+WantedBy=timers.target

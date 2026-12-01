@@ -1,0 +1,14 @@
+HTTP/2 200 
+date: Wed, 18 Nov 2026 12:57:25 GMT
+content-type: text/plain
+alt-svc: h3=":443"; ma=86400
+cache-control: public, max-age=14400, must-revalidate
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-nextjs-cache: HIT
+last-modified: Wed, 18 Nov 2026 12:57:25 GMT
+cf-cache-status: EXPIRED
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=J7wGwQpVuJkaKlzGSlpK8xbVlQQXWCZM2zfcKduNhEJcn%2Bqi199CWU4TMAXK0NM7ZhnxjZfR9N3ye4eSz1bFHZjZZh4UMpsIj7HnZYybtg2skj9lZnOdlA%2FogloRNwtEtTK5Pg%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a5c7240b9e40fe07-SIN
+

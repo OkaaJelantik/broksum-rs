@@ -1,0 +1,10 @@
+HTTP/1.1 200 200
+Date: Wed, 18 Nov 2026 13:01:28 GMT
+Server: Apache
+Accept-Ranges: bytes
+ETag: W/"28-1569215481729"
+Last-Modified: Mon, 23 Sep 2019 05:11:21 GMT
+Content-Length: 28
+Vary: Accept-Encoding,User-Agent
+Content-Type: text/plain
+

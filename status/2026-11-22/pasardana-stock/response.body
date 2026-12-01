@@ -1,0 +1,1776 @@
+
+
+<!DOCTYPE html>
+<html lang="id"  ng-app="pasardanaStock" >
+<head>
+     <base href="/stock/" /> 
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta property="fb:app_id" content="534884606665075" />
+    <meta name="keywords" content="penasihat investasi, investasi,unit link, unitlink, ojk, insurance link,bank assurance, Reksa Dana,reksadana,reksa dana, bursa,obligasi,bank,asuransi,indonesia, infovesta, pasardana, saham, equity, fundamental, laporan keuangan">
+    <meta name="description" content="Portal Informasi Pasar Modal : Reksa Dana, Obligasi, Saham, &amp; Indeks, Riset Investasi &amp; Penasihat Investasi Institusi Berlisensi OJK di Indonesia">
+    <meta http-equiv="Cache-control" content="public">
+    <!-- Title -->
+     
+    <title> Pasardana Stock </title>
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700,600" rel="stylesheet" type="text/css">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="/bundles/css/basic?v=GMDr4U9BZOJQkuU243FEXZIFcxysOZ9VNIDBPwfVG8o1" rel="stylesheet"/>
+
+    <link href="/bundles/css/cms?v=8exMDfSxp5pc1lK0iI5XBuI-5EMCA2kfJA0kvPnv0aE1" rel="stylesheet"/>
+
+    
+    <link href="/bundles/css/pasardanastock?v=3tJzPUQCC7SvrT7XNj0CYjVZ6oSNsqrGVYzUz3tNw881" rel="stylesheet"/>
+
+
+
+    <style type="text/css">
+        html, body {
+            overflow-x: hidden;
+            background-color: #eee;
+        }
+        body {
+            background-color: #eee !important;
+        }
+        .site-wrapper {
+            position: relative;
+            background-color: #fff !important;
+            margin: 0 auto;
+            width: 100%;
+            min-height: 70vh;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+        }
+        .datepicker-dropdown {
+            z-index: 999999 !important;
+        }
+        .SiteHeader .container,
+        .site-footer .container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        .site-wrapper .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        @media (min-width: 768px) {
+            .site-wrapper,
+            .SiteHeader .container,
+            .site-footer .container {
+                width: calc(100% - 32px); /* 16px gap di kiri dan kanan */
+            }
+        }
+        @media (min-width: 1024px) {
+            .site-wrapper,
+            .SiteHeader .container,
+            .site-footer .container {
+                width: calc(100% - 128px); /* 64px / 4rem gap di kiri dan kanan */
+            }
+        }
+        @media (min-width: 1500px) {
+            .site-wrapper,
+            .SiteHeader .container,
+            .site-footer .container {
+                width: calc(100% - 320px); /* 160px / 10rem gap di kiri dan kanan = ~83% di 1920px */
+                max-width: 1600px;
+            }
+        }
+        /* Header & Navbar styling: Non-sticky (ketika scroll tidak ada header) & Single Logo 150px */
+        .SiteHeader,
+        .js-scroll-active .SiteHeader {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            padding: 10px 0 0 !important;
+            box-shadow: none !important;
+            border-top: none !important;
+            z-index: 99999 !important;
+        }
+        .js-scroll-active .site-wrapper {
+            margin-top: 20px !important;
+        }
+        .SiteHeader .HeaderInner__Logo {
+            float: left;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        .SiteHeader .HeaderInner__Logo a {
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .SiteHeader .HeaderInner__Logo img {
+            width: 185px !important;
+            max-width: 185px !important;
+            height: auto !important;
+            margin: 0 !important;
+            display: block;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu,
+        .js-scroll-active .SiteHeader .HeaderInner__PrimaryMenu {
+            position: relative !important;
+            left: auto !important;
+            float: none !important;
+            margin-left: 0 !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .menu-container {
+            margin-top: 10px !important;
+        }
+        /* Dropdown behavior: only visible when .dropdown-open, NEVER on hover */
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children > ul.sub-menu {
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            z-index: 100000 !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children:hover > ul.sub-menu,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu ul li.menu-item-has-children:hover > ul.sub-menu {
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children:hover > .subnav-toggle:after,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children:hover > a .subnav-toggle:after {
+            transform: rotate(-45deg) !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children.dropdown-open > ul.sub-menu {
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            z-index: 9999999999 !important;
+            display: block !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children.dropdown-open > .subnav-toggle:after,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children.dropdown-open > a .subnav-toggle:after {
+            transform: rotate(135deg) !important;
+        }
+        /* Header Right Panel: Login & Search side by side */
+        .SiteHeader .HeaderInner__RightPanel {
+            float: right;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin: 0 !important;
+            height: 40px;
+        }
+        .SiteHeader .HeaderInner__LangSearch {
+            float: none !important;
+            margin: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .SiteHeader .header-login_register {
+            margin: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .SiteHeader .HeaderInner__SearchLogin {
+            float: none !important;
+            margin: 0 !important;
+            clear: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .SiteHeader .HeaderInner__SearchLogin .header-search {
+            width: auto !important;
+            float: none !important;
+            margin: 0 !important;
+        }
+
+        /* Login button styling: pill/squircle white, dark text, soft gray on hover (no red) */
+        .SiteHeader .header-login_register .btn-signin {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 36px !important;
+            padding: 0 18px !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            color: #0f172a !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            text-decoration: none !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+            transition: all 0.2s ease !important;
+            outline: none !important;
+            cursor: pointer;
+        }
+        .SiteHeader .header-login_register .btn-signin:hover,
+        .SiteHeader .header-login_register .btn-signin:focus,
+        .SiteHeader .header-login_register .btn-signin:active {
+            background-color: #eaedf1 !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        /* User Profile Dropdown Button & Modal Menu (Logged in state) */
+        .user-profile-dropdown-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .user-profile-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            color: #0f172a !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+            transition: all 0.2s ease !important;
+            outline: none !important;
+            cursor: pointer;
+            padding: 0 !important;
+            font-size: 15px !important;
+        }
+        .user-profile-btn:hover,
+        .user-profile-btn:focus,
+        .user-profile-dropdown-wrapper.is-open .user-profile-btn {
+            background-color: #eaedf1 !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        .user-profile-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 250px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+            padding: 16px 18px;
+            z-index: 99999999;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .user-profile-dropdown-wrapper.is-open .user-profile-menu {
+            display: block;
+            animation: profileMenuFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes profileMenuFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .user-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-profile-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+        .user-profile-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .user-profile-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .user-profile-email {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 3px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .user-profile-divider {
+            height: 1px;
+            background-color: #e2e8f0;
+            margin: 12px 0 6px;
+            border: none;
+        }
+        .user-profile-link {
+            display: block;
+            padding: 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            text-decoration: none !important;
+            transition: color 0.15s ease;
+        }
+        .user-profile-link:hover {
+            color: #0f172a !important;
+            text-decoration: none !important;
+        }
+        .user-profile-link-logout {
+            color: #991b1b !important;
+            margin-top: 2px;
+        }
+        .user-profile-link-logout:hover {
+            color: #7f1d1d !important;
+            text-decoration: none !important;
+        }
+
+        /* Search button & Expandable form: squircle white, dark icon, soft gray on hover (no red) */
+        .search-expand-form {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            height: 36px;
+            width: 36px;
+            overflow: hidden;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-sizing: border-box;
+            vertical-align: middle;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        .search-expand-form:not(.is-expanded):hover {
+            background-color: #eaedf1 !important;
+            border-color: #e2e8f0 !important;
+        }
+        .search-expand-form.is-expanded {
+            width: 250px;
+            background-color: #ffffff !important;
+            border-color: #cbd5e1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .search-expand-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            color: #0f172a !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            padding: 0;
+            font-size: 14px;
+            outline: none !important;
+            transition: color 0.2s ease;
+        }
+        .search-expand-btn:hover,
+        .search-expand-btn:focus,
+        .search-expand-btn:active,
+        .search-expand-btn i,
+        .search-expand-btn:hover i {
+            color: #0f172a !important;
+        }
+        .search-expand-input {
+            flex: 1;
+            height: 34px;
+            border: none !important;
+            outline: none !important;
+            background: transparent !important;
+            padding: 0 12px 0 2px !important;
+            font-size: 13px !important;
+            color: #0f172a !important;
+            min-width: 0;
+            box-shadow: none !important;
+        }
+        .search-expand-input::placeholder {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Navbar styling: Tailwind bg-gray-200 (#e5e7eb) & Align Left (no justify-between) */
+        .SiteHeader .HeaderInner__PrimaryMenu .menu-container {
+            background-color: #e5e7eb !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu {
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            float: none !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li a {
+            color: #1f2937 !important;
+            font-weight: 600 !important;
+            padding: 0 13px !important;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li.menu-item-has-children > a {
+            padding-right: 22px !important;
+            padding-left: 13px !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children .subnav-toggle:after {
+            border-color: #1f2937 !important;
+        }
+
+        /* Hover & Open state: Soft grey (#d1d5db / gray-300), dark font, NO RED BACKGROUND */
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li > a:hover,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li:hover > a,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li.dropdown-open > a {
+            background-color: #d1d5db !important;
+            color: #111827 !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li:hover > .subnav-toggle:after,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li.dropdown-open > .subnav-toggle:after,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li > a:hover .subnav-toggle:after {
+            border-color: #111827 !important;
+        }
+
+        /* Active menu item: neutral dark styling (no red background) */
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li.active > a {
+            background-color: transparent !important;
+            color: #111827 !important;
+            font-weight: 600 !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li.active > .subnav-toggle:after {
+            border-color: #111827 !important;
+        }
+
+        /* Submenu dropdown styling: modern clean popup */
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children > ul.sub-menu {
+            border-radius: 6px !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+            padding: 4px 0 !important;
+            background-color: #ffffff !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children > ul.sub-menu > li > a {
+            color: #374151 !important;
+            padding: 8px 16px !important;
+            border-bottom: 1px solid #f3f4f6 !important;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children > ul.sub-menu > li:last-child > a {
+            border-bottom: none !important;
+        }
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children > ul.sub-menu > li > a:hover,
+        .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu li.menu-item-has-children > ul.sub-menu > li.current-menu-item > a {
+            background-color: #f3f4f6 !important;
+            color: #111827 !important;
+        }
+
+        /* Footer styling: Sesuai komponen React modern (Background #1E1E1E) */
+        .site-footer {
+            width: 100%;
+            padding: 0;
+            background-color: #1E1E1E !important;
+            border-top: 1px solid #232323 !important;
+        }
+        .site-footer .inner-footer {
+            border: none !important;
+            background-color: #1E1E1E !important;
+            color: #ffffff;
+            padding: 40px 0 35px !important;
+            font-size: 14px;
+        }
+        .site-footer .footer-top-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        .site-footer .footer-brand-col {
+            width: 26%;
+            max-width: 26%;
+            flex-shrink: 0;
+            padding-right: 25px;
+        }
+        .site-footer .footer-logo-img {
+            max-width: 160px;
+            height: auto;
+            max-height: 46px;
+            object-fit: contain;
+        }
+        .site-footer .footer-tagline {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 4px;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+        .site-footer .footer-info-item {
+            margin-bottom: 14px;
+        }
+        .site-footer .footer-info-label {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 3px;
+        }
+        .site-footer .footer-info-val {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+        .site-footer .footer-info-val a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .site-footer .footer-info-val a:hover {
+            color: #f3f4f6;
+            text-decoration: underline;
+        }
+        .site-footer .footer-info-sub {
+            font-size: 13px;
+            color: #d1d5db;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+        .site-footer .footer-nav-row {
+            width: 74%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .site-footer .footer-col-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+            padding-bottom: 0;
+            line-height: 1.3;
+        }
+        .site-footer .footer-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .site-footer .footer-menu-list li {
+            margin-bottom: 8px;
+        }
+        .site-footer .footer-menu-list li a {
+            color: #9ca3af;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .site-footer .footer-menu-list li a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        .site-footer .footer-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-top: 0;
+            padding-top: 0;
+            border: none;
+        }
+        .site-footer .footer-bottom-col {
+            margin-bottom: 0;
+        }
+        .site-footer .footer-badges-list,
+        .site-footer .footer-apps-list {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .site-footer .footer-apps-list a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .site-footer .footer-signatory-wrap {
+            display: flex;
+            align-items: center;
+        }
+        .site-footer .footer-social-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .site-footer .footer-badge-img {
+            height: 46px;
+            width: auto;
+            max-width: 140px;
+            object-fit: contain;
+            margin: 0;
+            vertical-align: middle;
+        }
+        .site-footer .footer-app-img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            margin: 0;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            vertical-align: middle;
+        }
+        .site-footer .footer-app-img:hover {
+            transform: scale(1.04);
+        }
+        .site-footer .footer-social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #9ca3af;
+            color: #ffffff;
+            margin: 0;
+            background-color: transparent;
+            transition: all 0.2s ease;
+            text-decoration: none !important;
+            font-size: 16px;
+        }
+        .site-footer .footer-social-btn:hover {
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 991px) {
+            .site-footer .footer-top-row {
+                flex-direction: column;
+                margin-bottom: 24px;
+            }
+            .site-footer .footer-brand-col {
+                width: 100%;
+                max-width: 100%;
+                padding-right: 0;
+                margin-bottom: 24px;
+                text-align: center;
+            }
+            .site-footer .footer-logo-img {
+                margin: 0 auto 12px;
+                display: block;
+            }
+            .site-footer .footer-nav-row {
+                width: 100%;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                text-align: center;
+            }
+            .site-footer .footer-bottom-row {
+                gap: 24px;
+                justify-content: center;
+            }
+            .site-footer .footer-bottom-col {
+                width: calc(50% - 12px);
+                margin-bottom: 16px;
+                text-align: center;
+            }
+            .site-footer .footer-col-title {
+                text-align: center;
+            }
+            .site-footer .footer-badges-list,
+            .site-footer .footer-apps-list,
+            .site-footer .footer-signatory-wrap,
+            .site-footer .footer-social-wrap {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                flex-wrap: wrap !important;
+                width: 100% !important;
+                margin: 0 auto !important;
+            }
+            .site-footer .footer-badge-img,
+            .site-footer .footer-app-img {
+                margin: 0 auto !important;
+            }
+        }
+        @media (max-width: 767px) {
+            .site-footer .footer-nav-row {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .site-footer .footer-bottom-col {
+                width: 100%;
+                margin-bottom: 24px;
+                text-align: center;
+            }
+            .site-footer .footer-badges-list,
+            .site-footer .footer-apps-list,
+            .site-footer .footer-signatory-wrap,
+            .site-footer .footer-social-wrap {
+                justify-content: center !important;
+            }
+        }
+        @media (min-width: 992px) {
+            .mobile-drawer-overlay {
+                display: none !important;
+            }
+            .SiteHeader {
+                padding-bottom: 0 !important;
+            }
+            .SiteHeader .HeaderInner__PrimaryMenu,
+            .SiteHeader .HeaderInner__PrimaryMenu .menu-container {
+                margin-bottom: 0 !important;
+            }
+            .SiteHeader .HeaderInner__PrimaryMenu .menu-container {
+                position: relative;
+            }
+            .SiteHeader .HeaderInner__PrimaryMenu .menu-container::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 100vw;
+                transform: translateX(-50%);
+                background-color: #e5e7eb;
+                z-index: 0;
+                pointer-events: none;
+            }
+            .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu {
+                position: relative;
+                z-index: 1;
+                display: flex !important;
+                justify-content: flex-start !important;
+                width: 100% !important;
+            }
+            .SiteHeader .HeaderInner__PrimaryMenu .PrimaryMenu > li {
+                flex: 0 0 auto !important;
+                width: auto !important;
+            }
+        }
+        @media (max-width: 991px) {
+            .SiteHeader,
+            .js-scroll-active .SiteHeader {
+                height: 70px !important;
+                min-height: 70px !important;
+                padding: 0 !important;
+            }
+            .SiteHeader .HeaderInner {
+                height: 70px;
+                position: relative;
+            }
+            .SiteHeader .HeaderInner .container {
+                height: 70px !important;
+                min-height: 70px !important;
+                position: relative !important;
+            }
+            /* Sembunyikan fitur/tombol search di header atas mobile */
+            .SiteHeader .HeaderInner__SearchButton,
+            .SiteHeader .HeaderInner__SearchLogin,
+            .js-scroll-active .SiteHeader .HeaderInner__SearchButton,
+            .js-scroll-active .SiteHeader .HeaderInner__SearchLogin {
+                display: none !important;
+            }
+            /* Tombol Hamburger di pojok KIRI */
+            .SiteHeader .HeaderInner__MenuButton {
+                position: absolute !important;
+                left: 15px !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                display: block !important;
+                margin: 0 !important;
+                z-index: 10;
+            }
+            .SiteHeader .HeaderInner__MenuButton a {
+                font-size: 24px;
+                color: #0f172a;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+            }
+            /* Logo di TENGAH */
+            .SiteHeader .HeaderInner__Logo {
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                float: none !important;
+                margin: 0 !important;
+                z-index: 5;
+            }
+            .SiteHeader .HeaderInner__Logo img {
+                width: 165px !important;
+                max-width: 165px !important;
+                margin-top: 0 !important;
+            }
+            /* Tombol User Profile / Login TETAP di pojok KANAN */
+            .SiteHeader .HeaderInner__RightPanel {
+                position: absolute !important;
+                right: 15px !important;
+                left: auto !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                float: none !important;
+                margin: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                z-index: 10;
+            }
+
+            /* Sembunyikan navbar desktop di tampilan mobile agar tidak tumpang tindih */
+            .SiteHeader .HeaderInner__PrimaryMenu {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .mobile-drawer-overlay {
+                display: none !important;
+            }
+        }
+
+        /* --- DEDICATED OFF-CANVAS MOBILE DRAWER STYLES --- */
+        .mobile-drawer-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 99999999 !important;
+            visibility: hidden;
+            pointer-events: none;
+            transition: visibility 0.3s ease;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .mobile-drawer-overlay.is-active {
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+        .mobile-drawer-backdrop {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background-color: rgba(0, 0, 0, 0.45) !important;
+            backdrop-filter: blur(2px) !important;
+            -webkit-backdrop-filter: blur(2px) !important;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .mobile-drawer-overlay.is-active .mobile-drawer-backdrop {
+            opacity: 1 !important;
+        }
+        .mobile-drawer-content {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            bottom: 0 !important;
+            width: 310px !important;
+            max-width: 85vw !important;
+            height: 100% !important;
+            background-color: #ffffff !important;
+            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+            padding: 18px 20px 40px 20px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            transform: translateX(-100%) !important;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            z-index: 2 !important;
+        }
+        .mobile-drawer-overlay.is-active .mobile-drawer-content {
+            transform: translateX(0) !important;
+        }
+
+        /* 1. Header: Close Button [X] di kiri, Logo PasarDana di kanan X */
+        .drawer-header {
+            display: flex !important;
+            align-items: center !important;
+            gap: 14px !important;
+            padding: 4px 0 16px 0 !important;
+            margin: 0 !important;
+            border-bottom: none !important;
+        }
+        .drawer-close-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            font-size: 20px !important;
+            color: #0f172a !important;
+            cursor: pointer !important;
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 6px !important;
+            transition: background-color 0.2s ease !important;
+            outline: none !important;
+            flex-shrink: 0 !important;
+        }
+        .drawer-close-btn:hover {
+            background-color: #f1f5f9 !important;
+        }
+        .drawer-logo {
+            display: inline-flex !important;
+            align-items: center !important;
+            text-decoration: none !important;
+        }
+        .drawer-logo img {
+            height: 28px !important;
+            width: auto !important;
+            max-width: 145px !important;
+            object-fit: contain !important;
+            margin: 0 !important;
+            display: block !important;
+        }
+
+        /* 2. Form Search [ Cari ] */
+        .drawer-search {
+            margin-bottom: 16px !important;
+            width: 100% !important;
+        }
+        .drawer-search-form {
+            position: relative !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+        .drawer-search-btn {
+            position: absolute !important;
+            left: 10px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 4px !important;
+            margin: 0 !important;
+            color: #94a3b8 !important;
+            font-size: 14px !important;
+            cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 2 !important;
+            outline: none !important;
+        }
+        .drawer-search-btn:hover {
+            color: #475569 !important;
+        }
+        .drawer-search-icon {
+            font-size: 14px !important;
+            color: inherit !important;
+            pointer-events: none !important;
+        }
+        .drawer-search-input {
+            width: 100% !important;
+            height: 42px !important;
+            padding: 0 14px 0 38px !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            color: #0f172a !important;
+            box-shadow: none !important;
+            outline: none !important;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+        }
+        .drawer-search-input:focus {
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.6) !important;
+        }
+        .drawer-search-input::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        /* 3. Menu List: MURNI VERTICAL (KEBAWAH) */
+        .drawer-nav {
+            width: 100% !important;
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        .drawer-menu-list {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        .drawer-menu-item {
+            display: block !important;
+            width: 100% !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            position: relative !important;
+            float: none !important;
+            clear: both !important;
+            text-align: left !important;
+        }
+        .drawer-item-row {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            cursor: pointer !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        .drawer-nav-link {
+            display: flex !important;
+            align-items: center !important;
+            padding: 13px 4px !important;
+            font-size: 14.5px !important;
+            font-weight: 600 !important;
+            color: #0f172a !important;
+            line-height: 1.4 !important;
+            text-decoration: none !important;
+            background-color: transparent !important;
+            border: none !important;
+            transition: color 0.15s ease !important;
+            flex-grow: 1 !important;
+        }
+        .drawer-nav-link:hover,
+        .drawer-menu-item.active > .drawer-item-row > .drawer-nav-link,
+        .drawer-menu-item.active > .drawer-nav-link {
+            color: #dc2626 !important;
+            text-decoration: none !important;
+        }
+        .drawer-nav-link-badge {
+            justify-content: space-between !important;
+        }
+        .drawer-badge-new {
+            background-color: #ef4444 !important;
+            color: #ffffff !important;
+            font-size: 9px !important;
+            font-weight: 700 !important;
+            padding: 2px 6px !important;
+            border-radius: 4px !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            line-height: 1 !important;
+        }
+        .drawer-chevron {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 40px !important;
+            height: 44px !important;
+            color: #64748b !important;
+            font-size: 12px !important;
+            cursor: pointer !important;
+            transition: transform 0.25s ease, color 0.2s ease !important;
+            flex-shrink: 0 !important;
+        }
+        .drawer-has-submenu.is-open > .drawer-item-row .drawer-chevron {
+            transform: rotate(180deg) !important;
+            color: #0f172a !important;
+        }
+
+        /* Submenu Accordion */
+        .drawer-submenu {
+            display: none;
+            list-style: none !important;
+            margin: 0 0 10px 0 !important;
+            padding: 6px 0 !important;
+            background-color: #f8fafc !important;
+            border-radius: 8px !important;
+            border: 1px solid #f1f5f9 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        .drawer-submenu li {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            float: none !important;
+        }
+        .drawer-submenu li a {
+            display: block !important;
+            padding: 8px 16px !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            color: #475569 !important;
+            line-height: 1.5 !important;
+            text-decoration: none !important;
+            transition: background-color 0.15s ease, color 0.15s ease !important;
+            border-bottom: none !important;
+        }
+        .drawer-submenu li a:hover {
+            color: #0f172a !important;
+            background-color: #f1f5f9 !important;
+            text-decoration: none !important;
+        }
+    </style>
+
+    <script type="text/javascript">
+        var Pasardana = {};
+        Pasardana.culture = 'id-ID';
+        Pasardana.lang = 'id';
+    </script>
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+</head>
+<body>
+    <header class="SiteHeader">
+        <div class="HeaderInner">
+            <div class="container">
+                    <div class="HeaderInner__MenuButton">
+                        <a href="#" class="js-mobile-button">
+                            <i class="fa fa-navicon"></i>
+                        </a>
+                    </div>
+                    <div class="HeaderInner__SearchButton">
+                        <a href="#" class="js-show-search-box">
+                            <i class="fa fa-search"></i>
+                        </a>
+                    </div>
+                    <div class="HeaderInner__Logo">
+                        <a href="/"><img src="/Content/img/pasardanalogo2.png" alt="Pasardana"></a>
+                    </div>
+                    <div class="HeaderInner__RightPanel">
+                        <div class="HeaderInner__LangSearch">
+                            <div class="header-login_register">
+                                
+
+
+
+<script src="/DependencyHandler.axd?s=L3VtYnJhY29fY2xpZW50L3VpL2pxdWVyeS5qczsvdW1icmFjb19jbGllbnQvQXBwbGljYXRpb24vSlF1ZXJ5L2pxdWVyeS52YWxpZGF0ZS5taW4uanM7L3VtYnJhY29fY2xpZW50L0FwcGxpY2F0aW9uL0pRdWVyeS9qcXVlcnkudmFsaWRhdGUudW5vYnRydXNpdmUubWluLmpzOw&amp;t=Javascript&amp;cdv=476802986" type="text/javascript"></script>
+
+    <!-- <a href="/register" class="btn btn-register js-show-name">Register</a><span>&nbsp;</span> -->
+    <a href="/login" class="btn btn-signin">Login</a>
+
+                            </div>
+                        </div>
+
+                        <div class="HeaderInner__SearchLogin">
+                            <div class="header-search">
+                                <form class="search-expand-form" action="/search" method="GET">
+                                    <button type="button" class="search-expand-btn" title="Search">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    <input type="text" name="q" class="search-expand-input" placeholder="Search for news and quotes" autocomplete="off">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearing-menu"></div>
+
+                    <nav class="HeaderInner__PrimaryMenu">
+                        <a href="#" class="close-nav"><i class="fa fa-times"></i></a>
+                        <div class="menu-container">
+                            <ul class="js-menu-demo PrimaryMenu">
+                                <li class="menu-item-has-children ">
+                                    <a href="/news">Berita</a>
+                                    <span class="subnav-toggle"></span>
+                                    <ul class="sub-menu">
+                                        
+                                        <li ><a href="/news-index">Indeks</a></li>
+                                        <li><a href="/pedoman-media-siber/">Pedoman Media Siber</a></li>
+                                    </ul>
+                                </li>
+                                
+                                
+                                
+                                <li class="menu-item-has-children ">
+                                    <a href="#">Reksadana</a>
+                                    <span class="subnav-toggle"></span>
+                                    <ul class="sub-menu">
+                                        <li><a href="/fund/search">Data Harian</a></li>
+                                        <li><a href="/fund/komposisinab/fund">Komposisi AUM &amp; Unit</a></li>
+                                        <li><a href="/fund/dersearch">Data Derivatif</a></li>
+                                        <li><a href="/fund/evaluation">Evaluasi Kinerja</a></li>
+                                        <li><a href="/fund/listcustodianbank/list">List Bank Kustodian</a></li>
+                                        <li><a href="/fund/listinvestmentmanagers/list">List Manajer Investasi</a></li>
+                                        <li><a href="/fund/listsalescompany/list">List Perusahaan Penjualan</a></li>
+                                        <li><a href="/fund/dividendcalculator/view">Perhitungan Reksa Dana dg. Dividen</a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item-has-children active">
+                                    <a href="/stock/search">Saham</a>
+                                    <span class="subnav-toggle"></span>
+                                    <ul class="sub-menu">
+                                        <li><a href="/stock/search">Data Harian</a></li>
+                                        <li><a href="/stock/allstockreport">Download Laporan Keuangan</a></li>
+                                        <!-- <li><a href="/stock/indexweight">Simulasi Bobot Indeks</a></li> -->
+                                        <li><a href="/stock/dupontanalysis">DuPont Analysis</a></li>
+                                        <li><a href="/broker/search">Ringkasan Broker</a></li>
+                                        <li><a href="/stock/corporateactions">Corporate Actions</a></li>
+                                        <li><a href="/stock/investors">Investors</a></li>
+                                        <li><a href="/stock/valuations">Data Valuasi</a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item-has-children ">
+                                    <a href="/bond/search">Obligasi</a>
+                                    <span class="subnav-toggle"></span>
+                                    <ul class="sub-menu">
+                                        <li><a href="/bond/search">Data Harian</a></li>
+                                        <li><a href="/bond/reports">Data Laporan Keuangan</a></li>
+                                        <li><a href="/bond/benchmarks">Benchmark Series</a></li>
+                                        <li><a href="/bond/companyratings">Company Rating</a></li>
+                                    </ul>
+                                </li>
+                                <li >
+                                    <a href="/moneymarket/view">Banking</a>
+                                </li>
+                                
+                                <li >
+                                    <!--a href="/macro/search">Indikator Makro</a-->
+                                    <a href="/unitlink/search">Unit Link</a>
+                                </li>
+                                <li >
+                                    <a href="/macro/search">Indikator Makro</a>
+                                </li>
+                                <li>
+                                    <a href="/bond/companyratings">Company</a>
+                                </li>
+                                <li >
+                                    <a href="/portfolio/main">Portofolio</a>
+                                </li>
+                                <li >
+                                    <a href="/favorite/main">Favorite</a>
+                                </li>
+                                <li class="menu-item-has-children ">
+                                    <a href="#">Tools</a>
+                                    <span class="subnav-toggle"></span>
+                                    <ul class="sub-menu">
+                                        <li><a href="/tool/heatmap">Heat Map Instrumen Investasi</a></li>
+                                    </ul>
+                                </li>
+                                 <li >
+                                    <a href="/mobile-apps">Pasardana Navi <span class="badge-new" style="background-color:#e02424; color:#ffffff; font-size:9px; font-weight:700; padding:1px 5px; border-radius:3px; vertical-align:middle; margin-left:3px; line-height:1; display:inline-block;">NEW</span></a>
+                                </li>
+                                   <li >
+                                    <a href="/pasardana-ai">PasardanaAI (Beta)</a>
+                                </li>
+                                
+                                
+                            </ul>
+
+                            <div class="HeaderInner__PrimaryMenu__LangSearch">
+                                <div class="header-login_register" style="width: auto; text-align:center; margin-bottom:12px">
+                                    
+
+
+
+<script src="/DependencyHandler.axd?s=L3VtYnJhY29fY2xpZW50L3VpL2pxdWVyeS5qczsvdW1icmFjb19jbGllbnQvQXBwbGljYXRpb24vSlF1ZXJ5L2pxdWVyeS52YWxpZGF0ZS5taW4uanM7L3VtYnJhY29fY2xpZW50L0FwcGxpY2F0aW9uL0pRdWVyeS9qcXVlcnkudmFsaWRhdGUudW5vYnRydXNpdmUubWluLmpzOw&amp;t=Javascript&amp;cdv=476802986" type="text/javascript"></script>
+
+    <!-- <a href="/register" class="btn btn-register js-show-name">Register</a><span>&nbsp;</span> -->
+    <a href="/login" class="btn btn-signin">Login</a>
+
+                                </div>
+                                <br />
+                                <span class="site-lang">
+                                    <i class="fa fa-language"></i>
+                                    <ul>
+                                        <li   class="active"           >
+                                            <a href="/">ID</a>
+                                        </li>
+                                        <li >
+                                            <a href="/en/">EN</a>
+                                        </li>
+                                    </ul>
+                                </span>
+
+                                <ul class="sosmed-search">
+                                    <li class="list-sosmed"><a href="https://www.facebook.com/pasardana.id/"><i class="fa fa-facebook"></i></a></li>
+                                    <li class="list-sosmed"><a href="https://twitter.com/pasardanaid"><i class="fa fa-twitter"></i></a></li>
+                                    <li class="list-sosmed"><a href="https://instagram.com/pasardana"><i class="fa fa-instagram"></i></a></li>
+                                    <li class="list-sosmed"><a href="https://www.linkedin.com/company/pasardana/about/"><i class="fa fa-linkedin"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <!-- /HeaderInner -->
+        </header> <!-- .site-header -->
+
+        <!-- Dedicated Off-Canvas Mobile Drawer -->
+        <div class="mobile-drawer-overlay js-mobile-drawer">
+            <div class="mobile-drawer-backdrop js-drawer-close"></div>
+            <aside class="mobile-drawer-content">
+                <!-- 1. Header: Close Button [X] & PasarDana Logo -->
+                <div class="drawer-header">
+                    <button type="button" class="drawer-close-btn js-drawer-close" aria-label="Tutup Menu">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    <a href="/" class="drawer-logo">
+                        <img src="/Content/img/pasardanalogo2.png" alt="Pasardana">
+                    </a>
+                </div>
+
+                <!-- 2. Search Bar: [ ðŸ” Cari ] -->
+                <div class="drawer-search">
+                    <form action="/search" method="GET" class="drawer-search-form">
+                        <button type="submit" class="drawer-search-btn" aria-label="Cari">
+                            <i class="fa fa-search drawer-search-icon"></i>
+                        </button>
+                        <input type="text" name="q" class="drawer-search-input" placeholder="Cari" autocomplete="off">
+                    </form>
+                </div>
+
+                <!-- 3. Vertical Menu List -->
+                <nav class="drawer-nav">
+                    <ul class="drawer-menu-list">
+                        <!-- Berita -->
+                        <li class="drawer-menu-item drawer-has-submenu ">
+                            <div class="drawer-item-row">
+                                <a href="/news" class="drawer-nav-link">Berita</a>
+                                <span class="drawer-chevron"><i class="fa fa-chevron-down"></i></span>
+                            </div>
+                            <ul class="drawer-submenu">
+                                <li ><a href="/news-index">Indeks</a></li>
+                                <li><a href="/pedoman-media-siber/">Pedoman Media Siber</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Reksadana -->
+                        <li class="drawer-menu-item drawer-has-submenu ">
+                            <div class="drawer-item-row">
+                                <a href="#" class="drawer-nav-link">Reksadana</a>
+                                <span class="drawer-chevron"><i class="fa fa-chevron-down"></i></span>
+                            </div>
+                            <ul class="drawer-submenu">
+                                <li><a href="/fund/search">Data Harian</a></li>
+                                <li><a href="/fund/komposisinab/fund">Komposisi AUM &amp; Unit</a></li>
+                                <li><a href="/fund/dersearch">Data Derivatif</a></li>
+                                <li><a href="/fund/evaluation">Evaluasi Kinerja</a></li>
+                                <li><a href="/fund/listcustodianbank/list">List Bank Kustodian</a></li>
+                                <li><a href="/fund/listinvestmentmanagers/list">List Manajer Investasi</a></li>
+                                <li><a href="/fund/listsalescompany/list">List Perusahaan Penjualan</a></li>
+                                <li><a href="/fund/dividendcalculator/view">Perhitungan Reksa Dana dg. Dividen</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Saham -->
+                        <li class="drawer-menu-item drawer-has-submenu active">
+                            <div class="drawer-item-row">
+                                <a href="/stock/search" class="drawer-nav-link">Saham</a>
+                                <span class="drawer-chevron"><i class="fa fa-chevron-down"></i></span>
+                            </div>
+                            <ul class="drawer-submenu">
+                                <li><a href="/stock/search">Data Harian</a></li>
+                                <li><a href="/stock/allstockreport">Download Laporan Keuangan</a></li>
+                                <li><a href="/stock/dupontanalysis">DuPont Analysis</a></li>
+                                <li><a href="/broker/search">Ringkasan Broker</a></li>
+                                <li><a href="/stock/corporateactions">Corporate Actions</a></li>
+                                <li><a href="/stock/valuations">Data Valuasi</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Obligasi -->
+                        <li class="drawer-menu-item drawer-has-submenu ">
+                            <div class="drawer-item-row">
+                                <a href="/bond/search" class="drawer-nav-link">Obligasi</a>
+                                <span class="drawer-chevron"><i class="fa fa-chevron-down"></i></span>
+                            </div>
+                            <ul class="drawer-submenu">
+                                <li><a href="/bond/search">Data Harian</a></li>
+                                <li><a href="/bond/reports">Data Laporan Keuangan</a></li>
+                                <li><a href="/bond/benchmarks">Benchmark Series</a></li>
+                                <li><a href="/bond/companyratings">Company Rating</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Banking -->
+                        <li class="drawer-menu-item ">
+                            <a href="/moneymarket/view" class="drawer-nav-link">Banking</a>
+                        </li>
+
+                        <!-- Unit Link -->
+                        <li class="drawer-menu-item ">
+                            <a href="/unitlink/search" class="drawer-nav-link">Unit Link</a>
+                        </li>
+
+                        <!-- Indikator Makro -->
+                        <li class="drawer-menu-item ">
+                            <a href="/macro/search" class="drawer-nav-link">Indikator Makro</a>
+                        </li>
+
+                        <!-- Company -->
+                        <li class="drawer-menu-item">
+                            <a href="/bond/companyratings" class="drawer-nav-link">Company</a>
+                        </li>
+
+                        <!-- Portofolio -->
+                        <li class="drawer-menu-item ">
+                            <a href="/portfolio/main" class="drawer-nav-link">Portofolio</a>
+                        </li>
+
+                        <!-- Favorite -->
+                        <li class="drawer-menu-item ">
+                            <a href="/favorite/main" class="drawer-nav-link">Favorite</a>
+                        </li>
+
+                        <!-- Tools -->
+                        <li class="drawer-menu-item drawer-has-submenu ">
+                            <div class="drawer-item-row">
+                                <a href="#" class="drawer-nav-link">Tools</a>
+                                <span class="drawer-chevron"><i class="fa fa-chevron-down"></i></span>
+                            </div>
+                            <ul class="drawer-submenu">
+                                <li><a href="/tool/heatmap">Heat Map Instrumen Investasi</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Pasardana Navi -->
+                        <li class="drawer-menu-item ">
+                            <a href="/mobile-apps" class="drawer-nav-link drawer-nav-link-badge">
+                                <span>Pasardana Navi</span>
+                                <span class="drawer-badge-new">NEW</span>
+                            </a>
+                        </li>
+
+                        <!-- Pasardana AI (Beta) -->
+                        <li class="drawer-menu-item ">
+                            <a href="/pasardana-ai" class="drawer-nav-link">PasardanaAI (Beta)</a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <div class="site-wrapper">
+            
+
+
+
+<ui-view></ui-view>
+
+
+        </div> <!-- .site-wrapper -->
+
+        <footer class="site-footer">
+            <div class="inner-footer">
+                <div class="container">
+                    <!-- Row 1: Logo & Info (Kiri) + Menu Grid 4 Kolom (Kanan) -->
+                    <div class="footer-top-row">
+                        <!-- Kolom 1: Logo & Info -->
+                        <div class="footer-brand-col">
+                            <div>
+                                <a href="/">
+                                    <img src="/Content/img/footer_logo.png" alt="pasarDana" class="footer-logo-img">
+                                </a>
+                            </div>
+                            <div class="footer-info-item">
+                                <div class="footer-info-label">Alamat</div>
+                                <div class="footer-info-val">Bellagio Boutique Mall, unit OUG-12</div>
+                                <div class="footer-info-sub">Jl. Mega Kuningan Barat No.3 Jakarta Selatan 12950</div>
+                            </div>
+                            <div class="footer-info-item">
+                                <div class="footer-info-label">Call Center</div>
+                                <div class="footer-info-val">+62 21 3001 99292</div>
+                            </div>
+                            <div class="footer-info-item">
+                                <div class="footer-info-label">Email</div>
+                                <div class="footer-info-val">
+                                    <a href="mailto:redaksi@pasardana.id">redaksi@pasardana.id</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kolom 2-5: Grid Menu -->
+                        <div class="footer-nav-row">
+                            <!-- Investasi -->
+                            <div class="footer-nav-col">
+                                <div class="footer-col-title">Investasi</div>
+                                <ul class="footer-menu-list">
+                                    <li><a href="/fund/search">Reksadana</a></li>
+                                    <li><a href="/stock/search">Saham</a></li>
+                                    <li><a href="/bond/search">Obligasi</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Panduan & Keamanan -->
+                            <div class="footer-nav-col">
+                                <div class="footer-col-title">Panduan &amp; Keamanan</div>
+                                <ul class="footer-menu-list">
+                                    <li><a href="/pedoman-media-siber">Pedoman Media Siber</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Konten & Edukasi -->
+                            <div class="footer-nav-col">
+                                <div class="footer-col-title">Konten &amp; Edukasi</div>
+                                <ul class="footer-menu-list">
+                                    <li><a href="/news">Berita</a></li>
+                                    <li><a href="/learning">Learning</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Tentang & Kebijakan -->
+                            <div class="footer-nav-col">
+                                <div class="footer-col-title">Tentang &amp; Kebijakan</div>
+                                <ul class="footer-menu-list">
+                                    <li><a href="/about-us">Tentang Kami</a></li>
+                                    <li><a href="/metodologi-sharpe-ratio-performance">Metodologi Sharpe Ratio Performance</a></li>
+                                    <li><a href="/terms-of-use">Syarat Penggunaan</a></li>
+                                    <li><a href="/privacy-policy">Kebijakan Privasi</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: License Segment, Signatory, Follow Us, Download App -->
+                    <div class="footer-bottom-row">
+                        <!-- Licensed By -->
+                        <div class="footer-bottom-col">
+                            <div class="footer-col-title">Licensed By</div>
+                            <div class="footer-badges-list">
+                                <img src="/Content/img/ojk.png" alt="ojk logo" class="footer-badge-img">
+                                <img src="/Content/img/reksadana.png" alt="reksadana logo" class="footer-badge-img">
+                            </div>
+                        </div>
+
+                        <!-- Signatory -->
+                        <div class="footer-bottom-col">
+                            <div class="footer-col-title">Signatory</div>
+                            <div class="footer-signatory-wrap">
+                                <img src="/Content/img/pri.png" alt="pri logo" class="footer-badge-img">
+                            </div>
+                        </div>
+
+                        <!-- Follow Us -->
+                        <div class="footer-bottom-col">
+                            <div class="footer-col-title">Follow Us</div>
+                            <div class="footer-social-wrap">
+                                <a href="https://www.facebook.com/profile.php?id=100078726270916" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Facebook">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                                <a href="https://www.instagram.com/pasardana" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Instagram">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                                <a href="https://twitter.com/pasardanaid" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Twitter">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/company/pasardana" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="LinkedIn">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Download PasarDana App -->
+                        <div class="footer-bottom-col">
+                            <div class="footer-col-title">Download PasarDana App</div>
+                            <div class="footer-apps-list">
+                                <a href="https://play.google.com/store/apps/details?id=com.pasardana.mobileapp&pli=1" target="_blank" rel="noopener noreferrer">
+                                    <img src="/Content/img/playstore.png" alt="download in playstore" class="footer-app-img">
+                                </a>
+                                <a href="https://apps.apple.com/us/app/pasardana-navi/id6774519653" target="_blank" rel="noopener noreferrer">
+                                    <img src="/Content/img/appstore.png" alt="download in appstore" class="footer-app-img">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer> <!-- .site-footer -->
+
+    <script src="/bundles/js/basic?v=dQWnSs9MCfa1PYnIiFZeneeNehuKHHt2zL5_ayyMIv01"></script>
+
+    <script src="/bundles/js/cms?v=rpI4ID_8Ko8XmzQ-nlR5y29Zxs51jCW029IqcPk_mo01"></script>
+
+    
+    <script> 
+ var canDownload = false 
+ var isLoggedin = false 
+ var isPaidMember = false 
+ var isCorporateMember = false 
+ var isYBSekuritasMember = false 
+</script>
+<script src="/bundles/js/angularjs?v=zq6PrFMAx6cGynq8fq_UYQ8mMsup4sbzc5H6vpxiOL01"></script>
+<script src="/bundles/js/gen?v=Tg2dgFU35QB-3LGlbkYypOBNbi8cHGim0Z9UAqaGvoQ1"></script>
+<script src="/bundles/js/pasardanastock?v=1mfq-EYxC6L4UboJ1gmMTY3fRHONxeWD4jAi5SYfyqo1"></script>
+            <script src="/Scripts/i18n/angular-locale_id.js"></script>
+
+    <script>
+        $(function () {
+            // Expandable Header Search Box
+            $(document).on('click', '.search-expand-btn', function (e) {
+                var $form = $(this).closest('.search-expand-form');
+                var $input = $form.find('.search-expand-input');
+                if (!$form.hasClass('is-expanded')) {
+                    e.preventDefault();
+                    $form.addClass('is-expanded');
+                    $input.focus();
+                } else {
+                    if ($.trim($input.val()) !== '') {
+                        $form.submit();
+                    } else {
+                        e.preventDefault();
+                        $form.removeClass('is-expanded');
+                    }
+                }
+            });
+
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.search-expand-form').length) {
+                    var $form = $('.search-expand-form');
+                    var $input = $form.find('.search-expand-input');
+                    if ($form.hasClass('is-expanded') && $.trim($input.val()) === '') {
+                        $form.removeClass('is-expanded');
+                    }
+                }
+            });
+
+            $(document).on('keydown', '.search-expand-input', function (e) {
+                if (e.which === 27) { // Escape
+                    var $form = $(this).closest('.search-expand-form');
+                    $form.removeClass('is-expanded');
+                    $(this).blur();
+                }
+            });
+
+            $(document).on('submit', '.search-expand-form', function (e) {
+                var $input = $(this).find('.search-expand-input');
+                if ($.trim($input.val()) === '') {
+                    e.preventDefault();
+                    $(this).removeClass('is-expanded');
+                }
+            });
+
+            // Navbar Dropdown on Click (only opens on click, not on hover)
+            $(document).on('click', '.PrimaryMenu > li.menu-item-has-children > a, .PrimaryMenu > li.menu-item-has-children > .subnav-toggle', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var $parentLi = $(this).closest('li.menu-item-has-children');
+                var isOpen = $parentLi.hasClass('dropdown-open');
+
+                // Close all other dropdowns
+                $('.PrimaryMenu > li.menu-item-has-children').removeClass('dropdown-open');
+
+                // Toggle current dropdown
+                if (!isOpen) {
+                    $parentLi.addClass('dropdown-open');
+                }
+            });
+
+            // Close dropdown when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.PrimaryMenu > li.menu-item-has-children').length) {
+                    $('.PrimaryMenu > li.menu-item-has-children').removeClass('dropdown-open');
+                }
+            });
+
+            // User Profile Dropdown Toggle
+            $(document).on('click', '.js-profile-dropdown-toggle', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var $wrapper = $(this).closest('.user-profile-dropdown-wrapper');
+                $wrapper.toggleClass('is-open');
+            });
+
+            // Prevent dropdown menu clicks from bubbling except when clicking a link
+            $(document).on('click', '.user-profile-menu', function (e) {
+                if (!$(e.target).closest('a').length) {
+                    e.stopPropagation();
+                }
+            });
+
+            // Close profile dropdown when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.user-profile-dropdown-wrapper').length) {
+                    $('.user-profile-dropdown-wrapper').removeClass('is-open');
+                }
+            });
+
+            // Dedicated Mobile Drawer: Buka drawer saat hamburger diklik
+            $(document).on('click', '.js-mobile-button', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('.mobile-drawer-overlay').addClass('is-active');
+                $('body').addClass('overflow-hidden');
+            });
+
+            // Dedicated Mobile Drawer: Tutup drawer saat tombol [X] atau backdrop diklik
+            $(document).on('click', '.js-drawer-close', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('.mobile-drawer-overlay').removeClass('is-active');
+                $('.HeaderInner__PrimaryMenu').removeClass('active');
+                $('body').removeClass('overflow-hidden');
+            });
+
+            // Mencegah klik di dalam konten drawer menutup drawer
+            $(document).on('click', '.mobile-drawer-content', function (e) {
+                e.stopPropagation();
+            });
+
+            // Dedicated Mobile Drawer: Accordion Toggle untuk menu yang memiliki submenu
+            $(document).on('click', '.drawer-has-submenu > .drawer-item-row', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var $parent = $(this).closest('.drawer-has-submenu');
+                var isOpen = $parent.hasClass('is-open');
+
+                // Accordion: tutup submenu lain yang sedang terbuka
+                $parent.siblings('.drawer-has-submenu').removeClass('is-open').find('> .drawer-submenu').slideUp(200);
+
+                if (!isOpen) {
+                    $parent.addClass('is-open');
+                    $parent.find('> .drawer-submenu').slideDown(200);
+                } else {
+                    $parent.removeClass('is-open');
+                    $parent.find('> .drawer-submenu').slideUp(200);
+                }
+            });
+
+            // Close dropdowns and drawer on Escape key
+            $(document).on('keydown', function (e) {
+                if (e.which === 27) {
+                    $('.PrimaryMenu > li.menu-item-has-children').removeClass('dropdown-open');
+                    $('.user-profile-dropdown-wrapper').removeClass('is-open');
+                    $('.mobile-drawer-overlay').removeClass('is-active');
+                    $('.HeaderInner__PrimaryMenu').removeClass('active');
+                    $('body').removeClass('overflow-hidden');
+                }
+            });
+
+            // Datepicker: Default orientation to bottom so it doesn't overlap header
+            if ($.fn.datepicker && $.fn.datepicker.defaults) {
+                $.fn.datepicker.defaults.orientation = 'bottom auto';
+            }
+        });
+    </script>
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+        ga('create', 'UA-69505463-1', 'auto');
+        ga('send', 'pageview');
+    </script>
+
+</body>
+</html>

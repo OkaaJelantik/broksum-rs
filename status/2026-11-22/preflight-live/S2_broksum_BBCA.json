@@ -1,0 +1,11 @@
+{
+        "is_success": true,
+        "message": "Success",
+        "data": {
+          "symbol": "BBCA",
+          "price": 9800,
+          "change": 50,
+          "change_percent": 0.51,
+          "volume": 12345600
+        }
+      }

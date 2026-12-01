@@ -1,0 +1,22 @@
+HTTP/2 200 
+date: Sat, 21 Nov 2026 17:49:58 GMT
+content-type: text/html; charset=utf-8
+cf-cache-status: DYNAMIC
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+set-cookie: auth.strategy=local; Path=/; Secure
+set-cookie: __cf_bm=AKA3iwxUmwH5Gqnl3_F9I1nH6MzfPpopbgUO6nmqp_U-1795283397.8233292-1.0.1.1-tJ7PUL5K8bOnWkY92pPcDQooHl8WI25PdllzSfUrHDiUz54i7hDCVkhIdbao0OQHvMwXzPP4P9NUFfpwcdcu47U6pUJ3YK1W1m93N9iXWXEDmUsIMyQTiR1.P0AAsspc; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=idx.id; Expires=Sat, 21 Nov 2026 18:19:58 GMT
+vary: Accept-Encoding
+cdn-cache-control: no-store, no-cache
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: strict-origin-when-cross-origin;
+x-served-by: app1
+age: 0
+cache-control: no-cache
+pragma: no-cache
+x-cache: MISS
+x-cache-hits: 0
+server: cloudflare
+cf-ray: a5e188b46bab582b-CGK
+

@@ -1,0 +1,20 @@
+# PRE_CLOSE slot (S1 api.co.id orderbook across the watchlist) — Mon-Fri 15:55 WIB.
+#
+# Five minutes before the 16:00 WIB close, this is the last intraday snapshot and
+# the third snapshot the 3B analytics needs (with PRE_OPEN and MID_DAY) to avoid
+# INCOMPLETE_DATA. Explicit `Asia/Jakarta`; Persistent=false so a missed run is
+# never replayed late.
+
+[Unit]
+Description=broksum-rs PRE_CLOSE capture (Mon-Fri 15:55 Asia/Jakarta)
+Documentation=man:systemd.timer(5) man:systemd.time(7)
+
+[Timer]
+# Mon-Fri 15:55:00 WIB (UTC+07:00)
+OnCalendar=Mon-Fri *-*-* 15:55:00 Asia/Jakarta
+AccuracySec=1s
+Persistent=false
+Unit=broksum-capture@pre-close.service
+
+[Install]
+WantedBy=timers.target

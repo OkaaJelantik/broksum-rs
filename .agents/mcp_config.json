@@ -1,0 +1,12 @@
+{
+	"mcpServers": {
+		"figcraft": {
+			"command": "/usr/bin/figcraft-cli",
+			"args": [
+				"mcp",
+				"--attach",
+				"7979"
+			]
+		}
+	}
+}

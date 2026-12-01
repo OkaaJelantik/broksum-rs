@@ -1,0 +1,18 @@
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+content-length: 175
+date: Sat, 21 Nov 2026 17:49:52 GMT
+access-control-max-age: 86400
+x-cache-level: hit1
+vary: Accept
+vary: Origin
+server: tv
+via: 76.164.232.95:443, 1.1 15bc6f37e38ce6cf8c23bb02ca0d029c.cloudfront.net (CloudFront)
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+access-control-allow-headers: Referer,Accept
+access-control-allow-methods: GET, POST
+access-control-allow-credentials: true
+x-cache: Miss from cloudfront
+x-amz-cf-pop: CGK50-P4
+x-amz-cf-id: 8QtJrGztg8J6NJ_pXfzMgVq9HNeDSFsIE6rXyjB15Sv0BlnRXvGueg==
+

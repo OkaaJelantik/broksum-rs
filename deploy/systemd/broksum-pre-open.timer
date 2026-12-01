@@ -1,0 +1,25 @@
+# PRE_OPEN slot (S1 api.co.id orderbook across the watchlist) — Mon-Fri 08:55 WIB.
+#
+# Explicit `Asia/Jakarta` in OnCalendar so the host system timezone is irrelevant
+# (systemd >= 235 accepts a trailing timezone). WIB has no DST, so the wall clock
+# time is stable year-round.
+#
+# Persistent=false: a missed slot is NOT replayed on the next boot. A stale
+# intraday orderbook snapshot is worthless for the 3B analytics, and replaying
+# EOD_IDX hours late would fight the IDX 300s cache window and market calendar.
+# This is deliberate holiday-safety: on a holiday the CLI receives
+# recordsTotal==0, logs a non-trading day and exits 0, so the timer stays healthy.
+
+[Unit]
+Description=broksum-rs PRE_OPEN capture (Mon-Fri 08:55 Asia/Jakarta)
+Documentation=man:systemd.timer(5) man:systemd.time(7)
+
+[Timer]
+# Mon-Fri 08:55:00 WIB (UTC+07:00)
+OnCalendar=Mon-Fri *-*-* 08:55:00 Asia/Jakarta
+AccuracySec=1s
+Persistent=false
+Unit=broksum-capture@pre-open.service
+
+[Install]
+WantedBy=timers.target

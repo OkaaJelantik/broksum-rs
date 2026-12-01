@@ -1,0 +1,27 @@
+User-Agent: *
+Allow: /
+Allow: /cdn-cgi/image/
+Disallow: /forex
+Disallow: /indeks
+Disallow: /komoditas
+Disallow: /cdn-cgi/
+
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+User-Agent: ChatGPT-User
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+User-Agent: Claude-SearchBot
+Allow: /
+
+User-Agent: Claude-User
+Allow: /
+
+Sitemap: https://ajaib.co.id/sitemap.xml

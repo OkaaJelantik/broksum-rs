@@ -1,0 +1,36 @@
+{
+  "mode": "hybrid_3b",
+  "verified_at_wib": "2026-11-22T07:37:04+07:00",
+  "detail": {
+    "base_url": "https://use.api.co.id",
+    "decided_at_wib": "2026-11-22T07:37:04+07:00",
+    "decision": "hybrid_3b",
+    "env": "dev",
+    "http_statuses": [
+      200,
+      200
+    ],
+    "orderbook_depth_levels": 0,
+    "preflight": "api_co_id_two_hit",
+    "probes": [
+      {
+        "body_excerpt": "{ \"is_success\": true, \"message\": \"Success\", \"data\": { \"symbol\": \"BBCA\", \"price\": 9800, \"change\": 50, \"change_percent\": 0.51, \"volume\": 12345600 } }",
+        "captured_at_wib": "2026-11-22T07:37:04+07:00",
+        "depth_levels": 0,
+        "records_total": null,
+        "source": "S1",
+        "status": 200
+      },
+      {
+        "body_excerpt": "{ \"is_success\": true, \"message\": \"Success\", \"data\": { \"symbol\": \"BBCA\", \"price\": 9800, \"change\": 50, \"change_percent\": 0.51, \"volume\": 12345600 } }",
+        "captured_at_wib": "2026-11-22T07:37:04+07:00",
+        "depth_levels": 0,
+        "records_total": null,
+        "source": "S2",
+        "status": 200
+      }
+    ],
+    "reason": "both probes returned HTTP 200 with valid JSON (S1 depth levels: 0)",
+    "symbol": "BBCA"
+  }
+}

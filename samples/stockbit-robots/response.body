@@ -1,0 +1,24 @@
+User-agent: *
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /assets/
+Disallow: /charting/
+Disallow: /build/
+Disallow: /mockups/
+Disallow: /system/
+Disallow: /node_modules/
+Disallow: /upload/
+Disallow: /company/chartTimeSpan/
+Disallow: /company/indexes/
+Disallow: /fundachart.html
+
+# Certain social media sites are whitelisted to allow crawlers to access page markup when links to /assets/img are shared. 
+User-agent: Twitterbot
+Allow: /assets/img/
+
+Allow: /
+Allow: /symbol/*
+Allow: /post/*
+
+Sitemap: http://sitemap.stockbit.com/stockbit.symbol.xml
+Sitemap: http://sitemap.stockbit.com/stockbit.stream.xml

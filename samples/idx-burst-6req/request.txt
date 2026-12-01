@@ -1,0 +1,9 @@
+# captured 2026-11-18T21:00:34+08:00
+# 6 GET beruntun tanpa jeda ke GetBrokerSummary (date=20261118)
+---
+req1 status=200 time=0.106221s cf-cache-status: HIT 
+req2 status=200 time=0.111567s cf-cache-status: HIT 
+req3 status=200 time=0.114304s cf-cache-status: HIT 
+req4 status=200 time=0.120993s cf-cache-status: HIT 
+req5 status=200 time=0.103449s cf-cache-status: HIT 
+req6 status=200 time=0.102589s cf-cache-status: HIT 

@@ -1,0 +1,5 @@
+# captured 2026-11-18T21:01:32+08:00
+GET https://www.indopremier.com/robots.txt
+Auth: none
+---
+response: HTTP 404

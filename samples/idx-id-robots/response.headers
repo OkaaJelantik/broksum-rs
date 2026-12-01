@@ -1,0 +1,18 @@
+HTTP/2 404 
+date: Wed, 18 Nov 2026 12:59:52 GMT
+content-type: text/plain
+expires: 0
+vary: Accept-Encoding
+cdn-cache-control: no-store, no-cache
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: strict-origin-when-cross-origin;
+set-cookie: __cf_bm=qFoNTISf4aO9_NV2GGfJVprzW3IbYofIYFyd5FWkL9A-1795006792.3259017-1.0.1.1-csY2iI.M4yQvCRAACONCHPjE1mCOhb86FxJSuTrx4IhhqQMjPFJwyu.arHellsvxv2eALTAeQpRJn7fcByrFs4.g0jbK77p91907l940PNocufZGCHMPnti6.CabvfEn; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=idx.id; Expires=Wed, 18 Nov 2026 13:29:52 GMT
+cache-control: no-cache
+pragma: no-cache
+x-cache: HIT
+cf-cache-status: BYPASS
+server: cloudflare
+cf-ray: a5c727a40d76b5eb-CGK
+
