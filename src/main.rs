@@ -9,13 +9,15 @@
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use broksum_rs::analytics::{self, AnalyzeMode, OutputFormat};
 use broksum_rs::capture::{self, Slot};
-use broksum_rs::config::{self, AppConfig, Env};
+use broksum_rs::config::{self, AppConfig, Env, Mode};
+use broksum_rs::demo_seed;
 use broksum_rs::preflight;
 use broksum_rs::warehouse;
+use broksum_rs::web::{self, ServeConfig};
 
 #[derive(Debug, Parser)]
 #[command(
@@ -39,6 +41,10 @@ enum Command {
     Load(LoadArgs),
     /// Run the analytical classification view
     Analyze(AnalyzeArgs),
+    /// Start the local read-only Web Dashboard API and SPA server
+    Serve(ServeArgs),
+    /// Generate an isolated offline demo bundle from local fixtures (0 API quota)
+    SeedDemo(SeedDemoArgs),
 }
 
 #[derive(Debug, Args)]
@@ -94,6 +100,38 @@ struct AnalyzeArgs {
     /// Output format
     #[arg(long, value_enum, default_value_t = FormatArg::Table)]
     format: FormatArg,
+}
+
+#[derive(Debug, Args)]
+struct ServeArgs {
+    /// Host address to bind (default 127.0.0.1 for local-only access)
+    #[arg(long, default_value = "127.0.0.1")]
+    host: String,
+    /// HTTP port to bind
+    #[arg(long, default_value_t = 8080)]
+    port: u16,
+    /// Analytics mode override: auto follows pipeline_state.json
+    #[arg(long, value_enum, default_value_t = AnalyzeModeArg::Auto)]
+    mode: AnalyzeModeArg,
+    /// DuckDB database path override
+    #[arg(long)]
+    db: Option<String>,
+    /// Warehouse directory override (pipeline_state.json, quota_state.json)
+    #[arg(long)]
+    warehouse_dir: Option<String>,
+    /// Staging directory override
+    #[arg(long)]
+    staging_dir: Option<String>,
+    /// Static SPA directory served at runtime
+    #[arg(long, default_value = "./web/dist")]
+    static_dir: String,
+}
+
+#[derive(Debug, Args)]
+struct SeedDemoArgs {
+    /// Output directory for isolated demo bundle (refuses production warehouse/staging)
+    #[arg(long, default_value = "demo_data")]
+    out_dir: String,
 }
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
@@ -186,6 +224,8 @@ async fn main() -> anyhow::Result<()> {
         Command::Capture(args) => run_capture(args).await,
         Command::Load(args) => run_load(args),
         Command::Analyze(args) => run_analyze(args),
+        Command::Serve(args) => run_serve(args).await,
+        Command::SeedDemo(args) => run_seed_demo(args),
     }
 }
 
@@ -294,4 +334,49 @@ fn print_load_report(report: &warehouse::LoadReport) {
     for (table, count) in &report.table_counts {
         println!("  {table:<30} {count}");
     }
+}
+
+async fn run_serve(args: ServeArgs) -> anyhow::Result<()> {
+    let mut cfg = AppConfig::load_default(Env::Dev)?;
+    if let Some(w) = &args.warehouse_dir {
+        cfg.warehouse_dir = PathBuf::from(w);
+        if args.db.is_none() {
+            cfg.db_path = cfg.warehouse_dir.join("idx_dw.duckdb");
+        }
+    }
+    if let Some(d) = &args.db {
+        cfg.db_path = PathBuf::from(d);
+    }
+    if let Some(s) = &args.staging_dir {
+        cfg.staging_dir = PathBuf::from(s);
+    }
+    let mode_override = match args.mode {
+        AnalyzeModeArg::Auto => None,
+        AnalyzeModeArg::Hybrid3b => Some(Mode::Hybrid3b),
+        AnalyzeModeArg::Fallback3a => Some(Mode::Fallback3a),
+    };
+    web::serve(
+        cfg,
+        ServeConfig {
+            host: args.host,
+            port: args.port,
+            mode_override,
+            static_dir: PathBuf::from(args.static_dir),
+        },
+    )
+    .await
+}
+
+fn run_seed_demo(args: SeedDemoArgs) -> anyhow::Result<()> {
+    let cfg = AppConfig::load_default(Env::Dev)?;
+    let report = demo_seed::seed_demo(&cfg, Path::new(&args.out_dir))?;
+    println!("demo bundle seeded at: {}", report.out_dir.display());
+    println!("database: {}", report.db_path.display());
+    println!("staging: {}", report.staging_dir.display());
+    println!("dates loaded: {}", report.dates_loaded.join(", "));
+    println!("row counts:");
+    for (table, count) in &report.table_counts {
+        println!("  {table:<30} {count}");
+    }
+    Ok(())
 }

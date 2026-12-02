@@ -16,3 +16,8 @@
 # Logs / OS noise
 *.log
 .DS_Store
+
+# Web Dashboard & isolated demo bundle
+/demo_data/
+/web/node_modules/
+/web/dist/

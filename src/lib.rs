@@ -14,7 +14,9 @@
 pub mod analytics;
 pub mod capture;
 pub mod config;
+pub mod demo_seed;
 pub mod http;
 pub mod preflight;
 pub mod staging;
 pub mod warehouse;
+pub mod web;

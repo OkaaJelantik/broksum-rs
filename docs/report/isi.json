@@ -1,0 +1,504 @@
+{
+ "blocks": [
+  {
+   "h1": "BAB I\nPENDAHULUAN"
+  },
+  {
+   "h2": "Latar Belakang"
+  },
+  {
+   "p": "Bursa Efek Indonesia menyediakan data perdagangan lewat dua channel yang sifatnya berbeda. Channel pertama adalah situs publik IDX yang menerbitkan daily summary setelah sesi berakhir, yaitu stock summary per saham dan broker summary per anggota bursa. Channel kedua adalah api.co.id, layanan berlangganan yang menyediakan orderbook snapshot dan broker summary secara intraday. Keduanya tidak saling melengkapi secara otomatis: format payload berbeda, waktu terbit berbeda, rate limit dan kuotanya berbeda, dan granularitas datanya pun tidak sama. Padahal untuk menilai perilaku satu saham dalam satu hari, keduanya perlu dibaca bersama."
+  },
+  {
+   "p": "Persoalan yang muncul bukan di analisis, melainkan di capture. Kuota langganan api.co.id dibatasi per bulan sehingga setiap request harus diperhitungkan. Endpoint publik IDX dilindungi anti-bot dan cache, sehingga request berulang bisa ditolak atau mengembalikan data lama. Jendela capture intraday sempit karena hanya ada tiga snapshot dalam satu sesi. Di sisi lain, network error pada satu slot tidak boleh membuat data yang sudah masuk hari itu hilang atau rusak sebagian."
+  },
+  {
+   "p": "Proyek ini membangun sebuah command-line tool bernama `broksum-rs` yang menangani rangkaian tersebut end-to-end: capture data mentah dari kedua channel, menyimpannya apa adanya ke filesystem, load ke data warehouse DuckDB, lalu mengeksposnya sebagai analytical view. Seluruh rangkaian berjalan sebagai satu binary Rust yang dijadwalkan oleh lima timer systemd, tanpa daemon yang hidup terus-menerus. Laporan ini memusatkan pembahasan pada arsitektur sistem tersebut, yaitu bagaimana data di-capture, bagaimana alur kerjanya, dan bagaimana modul saling memanggil."
+  },
+  {
+   "h2": "Tujuan"
+  },
+  {
+   "p": "Tujuan dari proyek ini adalah sebagai berikut."
+  },
+  {
+   "ol": [
+    "Merancang pipeline capture data pasar yang menggabungkan satu channel berbayar berkuota dengan dua endpoint publik tanpa melampaui batas kuota bulanan.",
+    "Menerapkan strategi capture berjenjang yang memilih jalur hybrid ketika kredensial berbayar tersedia dan turun ke jalur fallback ketika kredensial ditolak, tanpa menggagalkan proses.",
+    "Menyusun data warehouse berbentuk star schema di atas raw file yang tidak pernah diubah, sehingga setiap angka pada fact table bisa ditelusuri kembali ke file sumbernya.",
+    "Menjamin ketahanan proses lewat atomic write, manifest, dan transaksi saat load, sehingga eksekusi ulang tidak menggandakan baris."
+   ]
+  },
+  {
+   "h1": "BAB II\nMETODOLOGI",
+   "h2": "BAB II\nMETODOLOGI"
+  },
+  {
+   "h2": "Gambaran Umum Arsitektur"
+  },
+  {
+   "p": "Sistem ini berbentuk satu binary dengan empat subcommand, yaitu `preflight`, `capture`, `load`, dan `analyze`. Tidak ada daemon yang berjalan terus-menerus. Setiap subcommand dijalankan sebagai proses terpisah oleh systemd, menyelesaikan satu tugas, lalu keluar. Konsekuensinya, semua state yang harus bertahan antar-eksekusi disimpan sebagai file, bukan sebagai variabel di memori. Ada tiga state file: `pipeline_state.json` yang menyimpan mode aktif hasil preflight, `quota_state.json` yang mencatat jumlah paid request per bulan, dan `_manifest.jsonl` yang mencatat setiap raw file yang berhasil ditulis."
+  },
+  {
+   "p": "Gambar 2.1 memperlihatkan pembagian tanggung jawab tersebut. CLI di `main.rs` hanya membaca argumen dan meneruskan ke satu fungsi per subcommand. Preflight ditangani `preflight.rs`, capture ditangani `capture.rs` yang memakai dua HTTP client terpisah, penulisan file ditangani `staging.rs`, load ke database ditangani `warehouse.rs`, dan penyajian hasil ditangani `analytics.rs`. Modul `config.rs` dibaca oleh semua tahap karena di dalamnya diselesaikan path direktori, watchlist, dan batas kuota."
+  },
+  {
+   "img": "fig/fig1_arsitektur.png",
+   "width": 8600,
+   "caption": "Gambar 2.1 Arsitektur sistem broksum-rs"
+  },
+  {
+   "p": "Pemisahan yang paling menentukan adalah pemisahan antara capture dan load. `capture` tidak pernah menulis ke database, dan `load` tidak pernah melakukan network request. Dengan begitu, kegagalan di satu sisi tidak menular ke sisi lain, dan load bisa diulang kapan saja tanpa menghabiskan kuota.",
+   "noindent": true
+  },
+  {
+   "h2": "Sumber Data"
+  },
+  {
+   "p": "Sistem membaca empat sumber yang diberi kode S1 sampai S4. Kode ini dipakai konsisten di seluruh sistem, mulai dari nama file di direktori staging, kolom pada dimension table sumber, sampai log message, sehingga satu raw file bisa langsung dikenali asalnya."
+  },
+  {
+   "table": {
+    "caption": "Tabel 2.1 Sumber data yang dibaca sistem",
+    "widths": [
+     620,
+     2140,
+     1240,
+     2266,
+     2760
+    ],
+    "rows": [
+     [
+      "Kode",
+      "Endpoint",
+      "Pemilik",
+      "Isi",
+      "Peran dalam sistem"
+     ],
+     [
+      "S1",
+      "`/idx/v2/orderbook`",
+      "api.co.id",
+      "Bid/ask depth per emiten pada satu titik waktu",
+      "Tiga snapshot intraday: `pre_open`, `mid_day`, `pre_close`"
+     ],
+     [
+      "S2",
+      "`/idx/v2/broker-summary`",
+      "api.co.id",
+      "Agregat transaksi per broker code per emiten",
+      "Satu snapshot pada akhir sesi (`eod_broksum`)"
+     ],
+     [
+      "S3",
+      "`GetStockSummary`",
+      "idx.co.id",
+      "Daily summary seluruh saham tercatat",
+      "Dasar klasifikasi harian dan daftar emiten (`eod_idx`)"
+     ],
+     [
+      "S4",
+      "`GetBrokerSummary`",
+      "idx.co.id",
+      "Broker summary tingkat market",
+      "Pelengkap sisi broker untuk hari yang sama"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Dua sumber pertama berbayar dan berkuota, dua sumber terakhir gratis tetapi dilindungi anti-bot. Perbedaan sifat ini membuat sistem tidak bisa memperlakukan keempatnya dengan cara yang sama. Request ke S1 dan S2 melewati quota counter, sedangkan request ke S3 dan S4 melewati cache layer dan cookie handling.",
+   "noindent": true
+  },
+  {
+   "h2": "Preflight Kredensial dan Pemilihan Mode"
+  },
+  {
+   "p": "Sebelum capture rutin dijalankan, kredensial api.co.id diuji lebih dahulu lewat subcommand `preflight`. Subcommand ini tidak mengambil data yang akan dianalisis; ia hanya memastikan apakah API key yang tersedia masih diterima. Caranya, dua request dikirim berurutan ke S1 lalu ke S2 memakai emiten pertama pada watchlist. Dua request itu dihitung sebagai pemakaian kuota dan dicatat pada `quota_state.json`, karena keduanya tetap mengenai server penyedia."
+  },
+  {
+   "p": "Hasil kedua probe dipilah menjadi tiga kemungkinan, dan tiap kemungkinan menghasilkan keputusan yang berbeda. Tabel 2.2 merangkumnya."
+  },
+  {
+   "table": {
+    "caption": "Tabel 2.2 Keputusan mode berdasarkan hasil preflight",
+    "widths": [
+     3100,
+     1500,
+     4426
+    ],
+    "rows": [
+     [
+      "Hasil probe",
+      "Mode",
+      "Perilaku sistem"
+     ],
+     [
+      "Kedua probe menjawab 200",
+      "`hybrid_3b`",
+      "Seluruh slot dijalankan, termasuk tiga slot api.co.id dan satu slot `eod_broksum`"
+     ],
+     [
+      "Salah satu probe menjawab 401 atau 403",
+      "`fallback_3a`",
+      "Slot api.co.id dilewati sepenuhnya, nol request dikirim, proses keluar dengan exit code 0"
+     ],
+     [
+      "Network error atau timeout",
+      "tidak berubah",
+      "Mode lama dipertahankan, proses berhenti dengan error message dan tidak menurunkan mode"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Perbedaan antara baris kedua dan baris ketiga penting. Penolakan kredensial adalah jawaban yang pasti, sehingga sistem boleh memutuskan berhenti memakai jalur berbayar. Sebaliknya, network error bukan jawaban, sehingga menurunkannya ke `fallback_3a` akan menghapus data intraday hanya karena satu koneksi gagal. Karena itu, kegagalan yang tidak pasti dibiarkan menggantung: mode tidak diubah dan pengguna diminta mengulang preflight. Keputusan yang sah disimpan ke `pipeline_state.json` bersama alasannya, sehingga subcommand berikutnya membaca mode tersebut tanpa perlu mengulang probe.",
+   "noindent": true
+  },
+  {
+   "p": "Jalur `fallback_3a` bukan jalur yang lebih sederhana, melainkan jalur dengan cakupan lebih sempit. Pada mode ini sistem hanya mengandalkan S3 dan S4 yang terbit sekali sehari, sehingga tidak ada snapshot intraday sama sekali. Konsekuensinya, klasifikasi harian tetap berjalan tetapi label yang bergantung pada tiga snapshot akan bertanda data tidak lengkap. Perilaku ini disengaja agar laporan tetap keluar dan penanda missing data terlihat jelas, bukan tersembunyi."
+  },
+  {
+   "h2": "Alur Kerja Sistem"
+  },
+  {
+   "p": "Alur kerja terbagi menjadi tiga tahap yang dipisahkan oleh batas proses. Gambar 2.2 memperlihatkan urutannya beserta dua jalur menyimpang yang mungkin terjadi di tengah jalan."
+  },
+  {
+   "img": "fig/fig2_alur.png",
+   "width": 8600,
+   "caption": "Gambar 2.2 Alur kerja tiga tahap beserta jalur menyimpang"
+  },
+  {
+   "p": "Tahap pertama adalah preflight. Tahap ini membaca API key dari env file, memeriksa sisa kuota, mengirim dua probe, memilah responsnya, lalu menuliskan keputusan. Tahap ini dijalankan sekali untuk satu set kredensial, bukan setiap hari, karena hasilnya berlaku sampai kredensial berubah.",
+   "noindent": true
+  },
+  {
+   "p": "Tahap kedua adalah capture. Satu proses menangani satu slot. Proses membaca mode aktif, lalu memeriksa apakah slot yang diminta memang membutuhkan paid key. Slot `pre_open`, `mid_day`, dan `pre_close` membutuhkannya; slot `eod_idx` tidak. Jika mode sedang `fallback_3a` dan slot membutuhkan key, proses berhenti lebih awal tanpa mengirim request dan keluar dengan exit code 0 agar penjadwal tidak menandainya sebagai kegagalan. Jika mode mengizinkan, proses menyusun daftar emiten, mengambil payload satu per satu, menulis tiap payload ke temporary file lalu me-rename-nya secara atomic, dan menambahkan satu baris ke manifest setelah file benar-benar berada di tempatnya."
+  },
+  {
+   "p": "Di dalam tahap ini juga ada satu jalur menyimpang yang sah, yaitu non-trading day. Endpoint IDX tetap menjawab dengan struktur yang benar, tetapi `recordsTotal` bernilai nol dan array datanya kosong. Kombinasi itu dikenali sebagai hari tanpa perdagangan, bukan sebagai kegagalan, sehingga file tetap disimpan dan load berikutnya menandai tanggal tersebut sebagai non-trading day."
+  },
+  {
+   "p": "Tahap ketiga adalah load dan analyze, yang bisa dijalankan kapan saja tanpa bergantung pada jadwal. Load membuka satu transaksi, mendaftarkan raw file sebagai temporary view, menjalankan script ETL berurutan, lalu memutuskan commit atau rollback. Analyze membaca tabel hasil dan mencetak satu analytical view ke layar dalam bentuk tabel atau JSON."
+  },
+  {
+   "p": "Rangkaian tersebut bisa dijalankan sekaligus dengan menambahkan opsi `--and-load` pada subcommand `capture`, sehingga satu pemanggilan oleh timer langsung menghasilkan data yang siap dianalisis. Pemisahan tahap tetap dipertahankan di dalamnya: load dipanggil sebagai fungsi tersendiri setelah capture selesai, bukan dicampur ke dalamnya."
+  },
+  {
+   "h2": "Penjadwalan, Kuota, dan Batas Permintaan"
+  },
+  {
+   "p": "Penjadwalan diserahkan ke systemd lewat satu templated service unit dan lima timer. Setiap timer menetapkan timezone secara eksplisit, sehingga timezone host tidak berpengaruh. Tabel 2.3 memuat kelima slot tersebut."
+  },
+  {
+   "table": {
+    "caption": "Tabel 2.3 Slot capture dan waktunya",
+    "widths": [
+     1500,
+     1400,
+     6126
+    ],
+    "rows": [
+     [
+      "Slot",
+      "Waktu WIB",
+      "Keterangan"
+     ],
+     [
+      "`pre_open`",
+      "08:55",
+      "Orderbook snapshot sebelum pembukaan, saat antrean masih terbentuk"
+     ],
+     [
+      "`mid_day`",
+      "12:00",
+      "Snapshot tengah sesi pertama"
+     ],
+     [
+      "`pre_close`",
+      "15:55",
+      "Snapshot menjelang penutupan"
+     ],
+     [
+      "`eod_broksum`",
+      "16:30",
+      "Broker summary per emiten setelah sesi berakhir"
+     ],
+     [
+      "`eod_idx`",
+      "21:55",
+      "Stock summary dan broker summary tingkat market dari IDX"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Semua timer ditandai tidak persistent. Artinya, jika host mati pada waktu yang dijadwalkan, slot tersebut tidak diulang saat host hidup kembali. Keputusan ini diambil karena snapshot intraday yang terlewat sudah tidak menggambarkan titik waktu yang dimaksud, sedangkan capture ulang pada pagi berikutnya berisiko mengambil tanggal yang salah. Khusus slot `eod_idx`, waktu 21:55 dipilih agar berada di luar cache window lima menit pada endpoint IDX sekaligus memastikan daily summary sudah terbit.",
+   "noindent": true
+  },
+  {
+   "p": "Sisi kuota dihitung sebelum proses berjalan, bukan sesudahnya. Berdasarkan watchlist bawaan yang berisi lima belas emiten, satu trading day membutuhkan empat paid request per emiten, yaitu tiga orderbook snapshot dan satu broker summary. Lima trading day berarti tiga ratus request per minggu, sementara batas langganan adalah lima ratus per bulan dan sistem menetapkan internal cap empat ratus lima puluh. Cap itu memberi ruang untuk preflight ulang dan capture ulang satu hari yang gagal tanpa menyentuh batas penyedia. Sebelum setiap request dikirim, sisa kapasitas diperiksa; setiap attempt yang dikirim, termasuk retry dan attempt yang gagal di level transport, langsung dicatat sebagai satu pemakaian. Pencatatan dilakukan saat request dikirim, bukan saat response diterima, karena penyedia menghitung request yang sampai ke servernya."
+  },
+  {
+   "p": "Request delay ditetapkan 2.500 milidetik, jauh di bawah batas tiga puluh request per menit. Delay ini ditegakkan di dalam HTTP client dengan memegang lock selama proses sleep, sehingga tetap berlaku walaupun dua request dipanggil berurutan. Untuk endpoint publik IDX, sistem menerapkan lapisan tambahan berupa file cache selama tiga ratus detik. Jika file untuk tanggal dan jenis yang sama masih fresh, request tidak dikirim sama sekali; ini membuat load ulang dan capture ulang tidak menambah beban ke server IDX."
+  },
+  {
+   "h2": "Struktur Direktori dan Tanggung Jawab Modul"
+  },
+  {
+   "p": "Struktur direktori disusun mengikuti tahapan, bukan mengikuti jenis file. Direktori `src/` memuat satu file per tanggung jawab, sedangkan direktori `sql/` memuat script yang dieksekusi berurutan. Gambaran ringkasnya sebagai berikut."
+  },
+  {
+   "code": "broksum-rs/\n  config/          config template + env file template\n  deploy/systemd/  service unit + lima timer\n  sql/             00 schema, 10-13 ETL per sumber, 20-21 analytical view\n  src/             main, config, preflight, staging, http/, capture,\n                   warehouse, analytics\n  tests/           fixtures/ + integration test offline\n  staging/         raw file per tanggal (tidak pernah diubah)\n  warehouse/       idx_dw.duckdb + pipeline_state + quota_state"
+  },
+  {
+   "p": "Sebagai gambaran konkret, satu tanggal pada direktori staging berisi file berikut. Nama file menyandikan sumber, slot, dan emiten, sehingga isi direktori bisa dibaca tanpa membuka manifest.",
+   "noindent": true
+  },
+  {
+   "code": "staging/20261120/\n  idx_public/\n    stock_summary_eod.json\n    broker_summary_eod.json\n  api_co_id/\n    orderbook_pre_open_BBCA.json\n    orderbook_mid_day_BBCA.json\n    orderbook_pre_close_BBCA.json\n    broker_summary_eod_BBCA.json\n  _manifest.jsonl"
+  },
+  {
+   "p": "Pemisahan direktori mengikuti channel, bukan mengikuti slot. Dengan cara ini, file dari penyedia berbayar tetap bisa dibedakan dari file publik walaupun tanggalnya sama, dan pengarsipan bisa dilakukan per channel.",
+   "noindent": true
+  },
+  {
+   "p": "File `main.rs` sengaja dibuat tipis. Isinya hanya pembacaan argumen, setup logging ke stderr, dan pemanggilan satu fungsi per subcommand. Log ditulis ke stderr agar output `analyze --format json` tetap bersih dan bisa di-pipe ke tool lain. File `lib.rs` mendaftarkan modul dengan urutan yang mencerminkan dependensinya, yaitu config, preflight, HTTP client, staging, capture, warehouse, lalu analytics. Urutan ini membuat setiap modul hanya boleh memanggil modul yang berada di atasnya."
+  },
+  {
+   "table": {
+    "caption": "Tabel 2.4 Tanggung jawab tiap modul",
+    "widths": [
+     2200,
+     6826
+    ],
+    "rows": [
+     [
+      "Modul",
+      "Tanggung jawab"
+     ],
+     [
+      "`config.rs`",
+      "Resolusi path config file, normalisasi watchlist, validasi nilai, serta baca/tulis pipeline state dan quota state"
+     ],
+     [
+      "`preflight.rs`",
+      "Mengirim dua probe, memilah respons menjadi keputusan mode, dan menyimpan keputusan beserta alasannya"
+     ],
+     [
+      "`http/idx.rs`",
+      "HTTP client endpoint publik IDX: file cache, ambil cookie anti-bot, penanganan error code server, dan deteksi non-trading day"
+     ],
+     [
+      "`http/api_co_id.rs`",
+      "HTTP client layanan berbayar: API key header, request delay, retry berjenjang, dan hard stop saat key ditolak"
+     ],
+     [
+      "`staging.rs`",
+      "Penulisan raw file secara atomic, append baris manifest, dan pemeriksaan cache freshness"
+     ],
+     [
+      "`capture.rs`",
+      "Menjalankan satu slot: memilih sumber sesuai mode, menyusun nama file, memanggil HTTP client, dan menyerahkan hasilnya ke staging"
+     ],
+     [
+      "`warehouse.rs`",
+      "Mendaftarkan raw file sebagai temporary view, menjalankan embedded ETL dalam satu transaksi, dan melaporkan row count"
+     ],
+     [
+      "`analytics.rs`",
+      "Refresh analytical view lalu menjalankan query klasifikasi sesuai mode dan tanggal"
+     ],
+     [
+      "`sql/`",
+      "Script schema, ETL per sumber, dan analytical view; di-embed ke binary saat build sehingga tidak perlu file terpisah saat runtime"
+     ],
+     [
+      "`deploy/systemd/`",
+      "Templated service unit dan lima timer yang memanggil binary pada slot yang ditentukan"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Satu konsekuensi dari penanaman script SQL ke binary perlu dicatat. Karena `sql/` dibaca saat kompilasi, binary yang sudah di-build tidak membutuhkan direktori `sql/` lagi ketika dijalankan, tetapi setiap perubahan script menuntut rebuild. Trade-off ini dipilih agar hasil build bisa dipindahkan ke mesin penjadwal sebagai satu file tunggal.",
+   "noindent": true
+  },
+  {
+   "h2": "Model Data Warehouse"
+  },
+  {
+   "p": "Data warehouse disusun sebagai star schema dengan lima dimension table dan empat fact table. Dimension table menyimpan konteks, fact table menyimpan kejadian. Semua fact table memakai date key, sehingga penambahan hari baru tidak mengubah struktur."
+  },
+  {
+   "table": {
+    "caption": "Tabel 2.5 Tabel pada data warehouse",
+    "widths": [
+     2900,
+     1700,
+     4426
+    ],
+    "rows": [
+     [
+      "Tabel",
+      "Jenis",
+      "Isi"
+     ],
+     [
+      "`Dim_Date`",
+      "dimension",
+      "Satu baris per tanggal, memuat flag trading day"
+     ],
+     [
+      "`Dim_Stock`",
+      "dimension",
+      "Daftar saham beserta nama perusahaan dan flag watchlist"
+     ],
+     [
+      "`Dim_Broker`",
+      "dimension",
+      "Broker code beserta nama anggotanya"
+     ],
+     [
+      "`Dim_Source`",
+      "dimension",
+      "Keempat sumber data dengan kodenya"
+     ],
+     [
+      "`Dim_TimeSlot`",
+      "dimension",
+      "Slot capture beserta urutannya dalam satu hari"
+     ],
+     [
+      "`Fact_StockDailySummary`",
+      "fact",
+      "Daily summary per saham: harga, volume, nilai, dan foreign flow"
+     ],
+     [
+      "`Fact_OrderbookSnapshot`",
+      "fact",
+      "Satu baris per price level per sisi per slot"
+     ],
+     [
+      "`Fact_StockBrokerSummary`",
+      "fact",
+      "Agregat beli dan jual per broker per saham"
+     ],
+     [
+      "`Fact_MarketBrokerSummary`",
+      "fact",
+      "Agregat beli dan jual per broker pada tingkat market"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Data warehouse ini di-rebuild, bukan diubah bertahap. File database boleh dihapus dan dibuat ulang dari direktori staging kapan saja, karena satu-satunya source of truth adalah raw file bertanggal. Sifat ini membuat sistem aman terhadap perubahan schema saat pengembangan: cukup hapus database lama, jalankan load untuk seluruh tanggal yang tersedia, dan hasilnya kembali konsisten.",
+   "noindent": true
+  },
+  {
+   "p": "Fact table orderbook menyimpan setiap price level pada setiap sisi secara terpisah, termasuk harga dan jumlah lot. Karena penyedia bisa mengirim depth yang tidak seimbang antara bid dan ask, jumlah baris mengikuti sisi yang lebih panjang dan sisi yang lebih pendek dibiarkan NULL. Nilai NULL itu tidak diisi dengan estimasi, sehingga ratio yang dihitung dari data semacam ini hanya memakai level yang benar-benar ada. Waktu snapshot dinormalkan ke timezone Jakarta dengan memperhatikan penanda zona pada payload, agar snapshot yang dikirim dalam UTC tidak bergeser dua kali."
+  },
+  {
+   "h2": "Ketahanan dan Idempotensi"
+  },
+  {
+   "p": "Ada empat mekanisme yang menjaga agar kegagalan di tengah jalan tidak menghasilkan setengah data. Pertama, penulisan raw file dilakukan dengan menulis ke temporary file, memaksa isinya turun ke disk, lalu me-rename ke nama akhir. Temporary file dihapus jika proses gagal, sehingga direktori staging tidak pernah berisi file yang tampak lengkap tetapi terpotong."
+  },
+  {
+   "p": "Kedua, setiap file yang berhasil ditulis dicatat sebagai satu baris pada `_manifest.jsonl` yang memuat sepuluh field, antara lain tanggal, slot, sumber, waktu capture, HTTP status code, dan jumlah record. Manifest ini menjadi audit trail: pertanyaan seperti file mana yang datang dari request yang gagal bisa dijawab tanpa membuka isi filenya."
+  },
+  {
+   "p": "Ketiga, load berjalan di dalam satu transaksi. Jika satu script ETL gagal, seluruh perubahan di-rollback dan database kembali ke state sebelum load dimulai. Pesan kegagalan menyebutkan bahwa tidak ada baris yang berubah, sehingga pengguna tidak perlu menebak apakah partial load sudah masuk."
+  },
+  {
+   "p": "Keempat, ETL ditulis secara idempoten. Pendaftaran dimension memakai insert yang mengabaikan key yang sudah ada, dan fact table diisi dengan mengganti seluruh baris untuk tanggal yang sedang diproses. Karena itu, menjalankan load dua kali untuk tanggal yang sama menghasilkan jumlah baris yang sama, bukan dua kali lipat."
+  },
+  {
+   "p": "Pada sisi capture, kegagalan ditangani berbeda menurut jenisnya. Penolakan API key berhenti keras (hard stop): sisa emiten pada slot itu tidak dihubungi lagi, tetapi file yang sudah tersimpan dipertahankan dan manifestnya tetap utuh. Network error atau error code sementara di-retry dengan delay yang meningkat sampai tiga attempt. Jika setelah itu masih gagal, proses melaporkan partial failure sambil menyebutkan emiten yang belum berhasil di-capture, sehingga capture ulang bisa dilakukan hanya untuk bagian yang kurang."
+  },
+  {
+   "h2": "Snapshot Keluaran Sistem"
+  },
+  {
+   "p": "Sebagai gambaran output, sistem dijalankan pada satu tanggal uji dengan raw file yang telah disiapkan untuk satu emiten. Load melaporkan lima script ETL yang diterapkan, tidak ada script yang dilewati, dan jumlah baris pada tiap tabel seperti pada Tabel 2.6."
+  },
+  {
+   "table": {
+    "caption": "Tabel 2.6 Jumlah baris hasil load satu tanggal uji",
+    "widths": [
+     5000,
+     4026
+    ],
+    "rows": [
+     [
+      "Tabel",
+      "Baris"
+     ],
+     [
+      "`Dim_Date`",
+      "1"
+     ],
+     [
+      "`Dim_Stock`",
+      "945"
+     ],
+     [
+      "`Dim_Broker`",
+      "88"
+     ],
+     [
+      "`Dim_TimeSlot`",
+      "4"
+     ],
+     [
+      "`Dim_Source`",
+      "4"
+     ],
+     [
+      "`Fact_StockDailySummary`",
+      "945"
+     ],
+     [
+      "`Fact_OrderbookSnapshot`",
+      "144"
+     ],
+     [
+      "`Fact_StockBrokerSummary`",
+      "68"
+     ],
+     [
+      "`Fact_MarketBrokerSummary`",
+      "88"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Output load dan analyze untuk tanggal tersebut, dipotong pada bagian yang relevan, tampak seperti berikut."
+  },
+  {
+   "code": "$ broksum-rs load --date 20261120\n  applied scripts: 00_schema.sql, 10_etl_idx_stock.sql,\n    11_etl_idx_broker.sql, 12_etl_api_orderbook.sql,\n    13_etl_api_broksum.sql\n  skipped: 0\n\n$ broksum-rs analyze --mode 3b --date 20261120\n  BBCA  POTENTIAL_FAKE_BID  slots=3  bid_dominant=3\n        ratio=2.2711  close=5500.00  prev=5600.00\n  ADRO  INCOMPLETE_DATA    slots=0  bid_dominant=0"
+  },
+  {
+   "p": "Dua hal bisa dibaca dari angka tersebut. Dimension table saham berisi sembilan ratus empat puluh lima baris karena seluruh saham pada daily summary didaftarkan, bukan hanya emiten yang masuk watchlist. Sebaliknya, fact table orderbook hanya berisi seratus empat puluh empat baris karena raw file yang tersedia pada uji itu hanya mencakup satu emiten untuk tiga slot.",
+   "noindent": true
+  },
+  {
+   "p": "Pada output analyze, emiten yang memiliki ketiga orderbook snapshot memperoleh label yang menyatakan dominasi sisi bid, sedangkan emiten lain memperoleh label `INCOMPLETE_DATA`. Emiten pertama pada uji ini menghasilkan bid/ask ratio 2,2711 pada ketiga slot, dengan tiga dari tiga slot didominasi bid, sehingga label yang keluar adalah `POTENTIAL_FAKE_BID`. Angka ini berasal dari fixture, bukan dari perdagangan sesungguhnya, dan karena itu hanya dipakai untuk memastikan jalur perhitungan berjalan end-to-end. Pada pemakaian nyata, nilai yang sama dihitung dari payload yang di-capture langsung oleh penjadwal."
+  },
+  {
+   "h2": "Lingkungan Pengembangan dan Pengujian"
+  },
+  {
+   "p": "Sistem dibangun dengan Rust edisi 2021 sebagai satu crate yang menghasilkan binary dan library sekaligus. Library dipisahkan dari binary agar setiap modul bisa di-test tanpa menjalankan program utuh. Dependency pihak ketiga dibatasi pada enam kebutuhan: argument parsing, HTTP client dengan TLS dan cookie, datetime dengan timezone, serialisasi, error handling, dan embedded database engine."
+  },
+  {
+   "p": "Test dijalankan sepenuhnya offline. Tidak ada satu pun test yang menghubungi internet: HTTP client di-test terhadap mock server, sedangkan load di-test terhadap fixture di direktori `tests/fixtures/`. Fixture untuk sumber berbayar disusun dari cuplikan payload nyata agar bentuk datanya tidak menyimpang. Jumlah seluruh test adalah seratus empat puluh enam, terdiri atas tiga puluh tiga unit test di dalam modul dan seratus tiga belas integration test pada direktori `tests/`."
+  },
+  {
+   "p": "Satu catatan operasional ikut memengaruhi cara pengembangan. Dependency pada embedded database engine membuat proses build berat, sehingga build dijalankan lewat wrapper yang membatasi job menjadi satu dan mencegah dua build berjalan bersamaan. Wrapper itu juga menolak perintah yang memicu full rebuild. Tanpa batasan tersebut, build paralel pernah menghabiskan memori mesin pengembangan, dan full rebuild memakan waktu jauh lebih lama daripada menjalankan test."
+  }
+ ]
+}

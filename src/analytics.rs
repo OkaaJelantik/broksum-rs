@@ -248,14 +248,8 @@ pub struct MarketRow {
 // View creation
 // ---------------------------------------------------------------------------
 
-/// Create/replace both analytics views in `conn`'s warehouse.
-///
-/// Idempotent: the SQL scripts use `CREATE OR REPLACE VIEW`, and the Star Schema
-/// itself is initialised first (`warehouse::init_schema` is also idempotent), so
-/// this can be called on every `analyze` run and repeatedly within one process.
-pub fn ensure_views(conn: &Connection) -> Result<()> {
-    warehouse::init_schema(conn)
-        .context("cannot initialise the Star Schema before creating the analytics views")?;
+/// Create/replace both analytics views in `conn`'s warehouse without re-running `init_schema`.
+pub fn ensure_views_only(conn: &Connection) -> Result<()> {
     for (script, sql) in [
         (ANALYTICS_3B_SCRIPT, ANALYTICS_3B_SQL),
         (ANALYTICS_3A_SCRIPT, ANALYTICS_3A_SQL),
@@ -265,6 +259,17 @@ pub fn ensure_views(conn: &Connection) -> Result<()> {
         tracing::debug!(script, "created/replaced analytics view script");
     }
     Ok(())
+}
+
+/// Create/replace both analytics views in `conn`'s warehouse.
+///
+/// Idempotent: the SQL scripts use `CREATE OR REPLACE VIEW`, and the Star Schema
+/// itself is initialised first (`warehouse::init_schema` is also idempotent), so
+/// this can be called on every `analyze` run and repeatedly within one process.
+pub fn ensure_views(conn: &Connection) -> Result<()> {
+    warehouse::init_schema(conn)
+        .context("cannot initialise the Star Schema before creating the analytics views")?;
+    ensure_views_only(conn)
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,50 @@
+digraph alur {
+  graph [rankdir=LR, bgcolor=white, fontname="Liberation Sans", fontsize=9,
+         nodesep=0.16, ranksep=0.42, pad=0.10, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=8.5,
+         fillcolor=white, color="#333333", penwidth=0.9, margin="0.07,0.04", width=1.15];
+  edge  [fontname="Liberation Sans", fontsize=7.5, color="#333333", arrowsize=0.5];
+
+  subgraph cluster_a {
+    label="tahap 1 · preflight — sekali per kredensial";
+    fontname="Liberation Sans"; fontsize=8; color="#888888"; style="dashed"; margin=7;
+    a1 [label="baca kunci\ncek sisa kuota"];
+    a2 [label="probe S1 lalu S2\nke api.co.id"];
+    a3 [label="pilah jawaban\n200 atau 401/403"];
+    a4 [label="simpan verdict\npipeline_state.json"];
+    a1 -> a2 -> a3 -> a4;
+  }
+
+  subgraph cluster_b {
+    label="tahap 2 · capture — satu proses per slot";
+    fontname="Liberation Sans"; fontsize=8; color="#888888"; style="dashed"; margin=7;
+    b1 [label="baca mode\naktif"];
+    b2 [label="gerbang mode\nslot butuh kunci?"];
+    b3 [label="ambil payload\nper emiten atau pasar"];
+    b4 [label="tulis .tmp\nlalu rename"];
+    b5 [label="catat baris\n_manifest.jsonl"];
+    b1 -> b2;
+    b2 -> b3 [label="3B"];
+    b3 -> b4 -> b5;
+  }
+
+  subgraph cluster_c {
+    label="tahap 3 · load dan analyze — kapan saja";
+    fontname="Liberation Sans"; fontsize=8; color="#888888"; style="dashed"; margin=7;
+    c1 [label="buka transaksi\nDuckDB"];
+    c2 [label="JSON jadi view\n00 lalu 10-13"];
+    c3 [label="COMMIT atau\nROLLBACK"];
+    c4 [label="analyze\nview 20 / 21"];
+    c1 -> c2 -> c3 -> c4;
+  }
+
+  skip  [label="fallback_3a:\nnol permintaan", shape=note, fillcolor="#eeeeee"];
+  libur [label="recordsTotal 0:\nhari bursa libur", shape=note, fillcolor="#eeeeee"];
+
+  a4 -> b1 [label="mode", constraint=false];
+  b2 -> skip [style=dashed, label="3A", constraint=false];
+  b3 -> libur [style=dashed, constraint=false];
+  b5 -> c1 [label="--and-load", constraint=false];
+  a1 -> b1 [style=invis];
+  b1 -> c1 [style=invis];
+}

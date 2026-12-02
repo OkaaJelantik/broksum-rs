@@ -1,0 +1,49 @@
+digraph arsitektur {
+  graph [rankdir=TB, bgcolor=white, fontname="Liberation Sans", fontsize=9,
+         nodesep=0.22, ranksep=0.32, pad=0.12];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=9,
+         fillcolor=white, color="#333333", penwidth=1.0, margin="0.10,0.05", width=1.6];
+  edge  [fontname="Liberation Sans", fontsize=7.5, color="#333333", arrowsize=0.55];
+
+  pemicu [label="systemd --user · 5 timer Senin-Jumat WIB", fillcolor="#f0f0f0", width=3.4];
+  cli    [label="main.rs · antarmuka perintah", width=3.4];
+  cfg    [label="config.rs · config.toml", fillcolor="#f7f7f7"];
+
+  preflight [label="preflight.rs\nuji dua probe"];
+  capture   [label="capture.rs\npenjadwal slot"];
+  warehouse [label="warehouse.rs\nETL SQL tertanam"];
+  analytics [label="analytics.rs\nview klasifikasi"];
+
+  h_idx   [label="http/idx.rs\nklien IDX publik"];
+  h_api   [label="http/api_co_id.rs\nklien api.co.id"];
+  staging [label="staging.rs\ntulisan atomik"];
+
+  idx [label="IDX Public REST\nS3, S4", shape=cylinder, fillcolor="#eef3fa"];
+  api [label="api.co.id\nS1, S2", shape=cylinder, fillcolor="#eef3fa"];
+  raw [label="staging/YYYYMMDD/\nJSON mentah + manifest", shape=folder, fillcolor="#f4f4f4"];
+  dw  [label="warehouse/\nidx_dw.duckdb", shape=cylinder, fillcolor="#f4f4f4"];
+
+  { rank=same; pemicu; }
+  { rank=same; cli; cfg; }
+  { rank=same; preflight; capture; warehouse; analytics; }
+  { rank=same; h_idx; h_api; staging; }
+  { rank=same; idx; api; raw; }
+  { rank=same; dw; }
+
+  pemicu -> cli [label="satu proses"];
+  cli -> cfg [style=dashed, label="muat"];
+  cli -> preflight [label="1x verifikasi"];
+  cli -> capture [label="per slot"];
+  cli -> warehouse [label="load"];
+  cli -> analytics [label="analyze"];
+  preflight -> h_api;
+  capture -> h_idx [label="S3, S4"];
+  capture -> h_api [label="S1, S2"];
+  capture -> staging [label="byte apa adanya"];
+  h_idx -> idx;
+  h_api -> api;
+  staging -> raw;
+  raw -> warehouse [label="baca JSON"];
+  warehouse -> dw;
+  dw -> analytics [style=dashed, label="baca tabel", constraint=false];
+}

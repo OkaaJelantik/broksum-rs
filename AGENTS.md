@@ -3,10 +3,13 @@
 Dokumen ini adalah panduan resmi tim agentic dan blueprint operasional untuk mengeksekusi change OpenSpec [`idx-dw-pipeline`](openspec/changes/idx-dw-pipeline/proposal.md) menggunakan pola **Orchestrator–Worker** (misalnya lewat `swarm`, subagent, atau harness agentic).
 
 Dokumen referensi proyek:
-- Product Requirements: `PRD.md`
+- Product Requirements (Pipeline DW): `PRD.md`
+- Product & UI/UX Handover (Web Dashboard): `DESIGN.md`
+- Aesthetic & Taste Design Context (Anti-Candy / Anti-Slop): `.impeccable.md`
+- Full Spec Web Dashboard (PRD/MVP, API Contract & Harness): `docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`
 - Tech Stack & Constraints: `STACK.md`
 - Scraping & API Catalog: `catalog.md`
-- OpenSpec Change: `openspec/changes/idx-dw-pipeline/` (`proposal.md`, `specs/`, `design.md`, `tasks.md`)
+- OpenSpec Change (Pipeline DW): `openspec/changes/idx-dw-pipeline/` (`proposal.md`, `specs/`, `design.md`, `tasks.md`)
 
 ---
 
@@ -174,3 +177,33 @@ Agar Worker 2 (`ingestor-http`) dan Worker 3 (`warehouse-sql`) bisa bekerja para
 
 - **Tim Penuh (1 Orchestrator + 4–5 Worker):** Ideal bila Anda ingin kecepatan paralel maksimal di Wave 2 (HTTP ingestor, DuckDB/SQL ETL+Analytics, dan `systemd` selesai bersamaan dalam 1 siklus paralel) serta review terpisah oleh `qa-verifier`.
 - **Mode Ringkas (1 Orchestrator + 2 Worker):** Jika ingin hemat konteks/biaya token, gabungkan **Worker A** (`bootstrap-config` + `ingestor-http` + `ops-systemd`) dan **Worker B** (`warehouse-sql` + `analytics`), sementara Orchestrator merangkap integrasi dan verifikasi E2E.
+
+---
+
+## 7. Fase Lanjutan: Web Dashboard (Tahap 2 Prototyping & Tahap 3 Implementasi)
+
+Pipeline `idx-dw-pipeline` telah selesai dan terverifikasi aktif di mode **`hybrid_3b`** (`warehouse/pipeline_state.json`). Pengembangan **Web Dashboard** bersifat *additive* (tidak menggantikan CLI/Star Schema existing) dengan arsitektur terpilih **Opsi 1** (`broksum-rs serve` + React/TypeScript SPA).
+
+- **Acuan Utama:** [`DESIGN.md`](DESIGN.md) (ringkasan UI/UX, token warna/tipografi, & wireframe 5 frame FigCraft), [`.impeccable.md`](.impeccable.md) (arah estetika minimalis, background bersih, anti-candy, kalibrasi `21stExample.md`, & larangan *anti-slop*), dan [`docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`](docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md) (PRD/MVP lengkap, kontrak API `/api/v1/*`, konkurensi DuckDB, & acceptance criteria).
+
+### Tahap 2 — Prototyping UI (FigCraft)
+- **Workspace:** `prototype/` menggunakan `scripts/prototype` (`figcraft --control 7979`) dan skill `figcraft-*`.
+- **Deliverable:** 5 frame desktop `1440×900` (`01_Dashboard_Per_Saham`, `02_Radar_Anomali`, `03_Market_Explorer`, `04_DW_Pipeline_Health`, `05_State_Fallback_3A`) yang mematuhi token warna semantik, tipografi (`Schibsted Grotesk` + `JetBrains Mono`), background polos anti-candy, larangan *anti-slop*, & aturan edge-case di `DESIGN.md` + `.impeccable.md`.
+- **Gate:** Persetujuan user atas prototipe sebelum masuk Tahap 3 implementasi.
+
+### Tahap 3 — Matriks Kepemilikan File Web Dashboard (Orchestrator–Worker)
+
+| Peran | Mode Workspace | File yang Dimiliki (Exclusive Write) | Fokus Pekerjaan |
+|---|---|---|---|
+| **Orchestrator** | `inherit` | `Cargo.toml` (Wave 1 lock `axum`, `tower-http`), `src/main.rs` (wiring `serve` & `seed-demo`), merge | Kunci crate di Wave 1, siapkan kontrak DTO/mock, integrasikan `web/dist`. |
+| **Worker A (`web-api-rust`)** | `share` | `src/web/*`, `src/demo_seed.rs`, update kecil `src/warehouse.rs` (lock-retry di `connect` + materialize views saat `load`), `tests/integration_web_api.rs` | `broksum-rs serve` (ephemeral RO DuckDB + retry, runtime `ServeDir`), 10 endpoint `GET /api/v1/*`, `seed-demo --out-dir`. |
+| **Worker B (`web-ui-spa`)** | `share` | `web/**` (Vite + React + TypeScript + Tailwind + Charts + tests) | Implementasi 4 halaman sesuai prototipe `prototype/` & kontrak JSON spec. |
+| **Worker C (`qa-web-verifier`)** | `inherit` / `share` | `tests/integration_web_e2e.rs`, laporan audit | Verifikasi 3B/3A/unverified, uji konkurensi `load` vs `serve`, holiday/sentinel `999999.0`, audit 0 live network & 0 secret leak. |
+
+> [!CAUTION]
+> **Guardrails Khusus Web Dashboard (Tambahan atas Bagian 4):**
+> 1. **Wajib `./scripts/cargo.sh`:** Dilarang menjalankan `cargo check`, `cargo run`, atau `cargo build --bin` langsung (memicu rebuild C++ DuckDB ~20 menit & OOM). Gunakan hanya `./scripts/cargo.sh build --all-targets` dan `./scripts/cargo.sh test`.
+> 2. **Tanpa `rust-embed` di MVP:** Layani `./web/dist` saat runtime via `tower-http::services::ServeDir` agar iterasi UI tidak pernah me-rebuild Rust/DuckDB.
+> 3. **Nol Panggilan Eksternal dari Web:** Semua endpoint `/api/v1/*` bersifat `GET` *read-only* terhadap DuckDB & file state lokal.
+> 4. **Isolasi Demo Bundle:** `seed-demo --out-dir <dir>` wajib menolak path `warehouse` / `staging` produksi.
+

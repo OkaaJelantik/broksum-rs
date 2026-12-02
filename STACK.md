@@ -25,3 +25,11 @@
   - **IDX (`S3`, `S4`):** Send plain request first without cookies; only fetch `__cf_bm` from homepage and retry once if `HTTP 403`. On `HTTP 200` with `recordsTotal: 0`, treat as non-trading day and exit cleanly (no retry). Never poll faster than 5 minutes.
   - **`api.co.id` (`S1`, `S2`):** Enforce 2–3s delay between requests (stay well under 30 req/min); exponential backoff on `429`/`5xx`; hard-stop on `401`.
 - **Dev Workflow:** Capture 1–2 real payloads into `tests/fixtures/` and run all parser, ETL, and DuckDB schema tests strictly against local fixtures.
+
+### 3. Web Presentation Layer (Additive — Approved Option 1)
+- **Local OLAP API Server:** Rust `broksum-rs serve` (`axum` + `tower-http` `fs`/`cors`/`trace`, default bind `127.0.0.1:8080`)
+  - Opens `warehouse/idx_dw.duckdb` using ephemeral `AccessMode::ReadOnly` connections (`open → query → close` in `spawn_blocking`) with bounded bidirectional lock-retry alongside `warehouse::connect`, ensuring `systemd` scheduled `load` jobs are never blocked.
+  - Serves static SPA assets at runtime from `--static-dir` (default `./web/dist`) via `tower-http::services::ServeDir` (no compile-time `rust-embed`, protecting the `./scripts/cargo.sh` DuckDB build cache).
+- **Frontend SPA (`web/`):** React + TypeScript + Vite + Tailwind CSS + charting library (Apache ECharts / Recharts). Reads strictly from `/api/v1/*` (zero direct external API calls).
+- **Offline Demo Seeder:** `broksum-rs seed-demo --out-dir <dir>` builds an isolated demo bundle strictly from `tests/fixtures/` for zero-quota development, prototyping, and demos.
+- **Full Spec & UI Handover:** See `DESIGN.md` and `docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`.

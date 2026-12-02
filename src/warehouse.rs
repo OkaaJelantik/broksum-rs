@@ -40,7 +40,7 @@ const S1_SCRIPT: &str = "sql/12_etl_api_orderbook.sql";
 const S2_SCRIPT: &str = "sql/13_etl_api_broksum.sql";
 
 /// Persistent warehouse tables, in creation order (used for row-count reports).
-const WAREHOUSE_TABLES: [&str; 9] = [
+pub const WAREHOUSE_TABLES: [&str; 9] = [
     "Dim_Date",
     "Dim_TimeSlot",
     "Dim_Stock",
@@ -91,13 +91,45 @@ pub struct LoadReport {
     pub skipped_reasons: Vec<String>,
 }
 
-/// Open (creating parent directories) the embedded DuckDB warehouse file.
+/// Returns `true` when `err` is a DuckDB file-lock contention error.
+pub fn is_duckdb_lock_error(err: &duckdb::Error) -> bool {
+    let msg = err.to_string().to_ascii_lowercase();
+    msg.contains("could not set lock")
+        || msg.contains("conflicting lock")
+        || msg.contains("database is locked")
+        || msg.contains("lock on file")
+}
+
+/// Open (creating parent directories) the embedded DuckDB warehouse file with
+/// bounded lock-retry (~5s total) so scheduled `load` runs succeed alongside
+/// ephemeral read-only `serve` requests.
 pub fn connect(db_path: &Path) -> Result<Connection> {
     if let Some(parent) = db_path.parent() {
         if !parent.as_os_str().is_empty() {
             std::fs::create_dir_all(parent).with_context(|| {
                 format!("cannot create warehouse directory {}", parent.display())
             })?;
+        }
+    }
+    let backoff_ms: [u64; 9] = [50, 100, 150, 250, 400, 500, 650, 800, 1000];
+    let pid = u64::from(std::process::id());
+    for (attempt, delay) in backoff_ms.iter().enumerate() {
+        match Connection::open(db_path) {
+            Ok(conn) => return Ok(conn),
+            Err(err) if is_duckdb_lock_error(&err) => {
+                let jitter = (pid ^ (attempt as u64 + 1)) % 35;
+                tracing::debug!(
+                    attempt = attempt + 1,
+                    delay_ms = delay + jitter,
+                    db = %db_path.display(),
+                    "duckdb write lock busy, retrying"
+                );
+                std::thread::sleep(std::time::Duration::from_millis(delay + jitter));
+            }
+            Err(err) => {
+                return Err(err)
+                    .with_context(|| format!("cannot open DuckDB warehouse {}", db_path.display()));
+            }
         }
     }
     Connection::open(db_path)
@@ -236,6 +268,11 @@ pub fn load(
                 api_dir.display()
             ));
         }
+
+        // Persist analytics views inside the write transaction so read-only
+        // `broksum-rs serve` can query `vw_*` without needing write access.
+        // Intentionally not added to `applied_scripts` to preserve ETL report parity.
+        crate::analytics::ensure_views_only(&conn)?;
 
         Ok(())
     })();
