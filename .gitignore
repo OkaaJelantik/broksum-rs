@@ -21,3 +21,9 @@
 /demo_data/
 /web/node_modules/
 /web/dist/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# LibreOffice / Office lock files
+**/.~lock.*#
