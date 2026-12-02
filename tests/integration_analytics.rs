@@ -69,6 +69,7 @@ impl AnalyticsStage {
             idx_base_url: "https://www.idx.co.id".to_string(),
             request_delay_ms: 2500,
             idx_cache_secs: 300,
+            web: broksum_rs::config::WebConfig::default(),
         }
     }
 

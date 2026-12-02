@@ -114,6 +114,7 @@ fn e2e_config(root: &Path, api_base: &str, idx_base: &str) -> AppConfig {
         idx_base_url: idx_base.to_string(),
         request_delay_ms: 0,
         idx_cache_secs: config::DEFAULT_IDX_CACHE_SECS,
+        web: config::WebConfig::default(),
     }
 }
 

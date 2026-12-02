@@ -11,8 +11,9 @@ use std::path::PathBuf;
 use std::sync::MutexGuard;
 
 use broksum_rs::config::{
-    self, AppConfig, Env, Mode, PipelineState, QuotaLedger, DEFAULT_MONTHLY_QUOTA_LIMIT,
-    DEFAULT_REQUEST_DELAY_MS,
+    self, AppConfig, Env, Mode, PipelineState, QuotaLedger, WebConfig,
+    DEFAULT_MONTHLY_QUOTA_LIMIT, DEFAULT_REQUEST_DELAY_MS, DEFAULT_WEB_HOST, DEFAULT_WEB_PORT,
+    DEFAULT_WEB_STATIC_DIR,
 };
 use common::{workspace_path, EnvVar};
 use serde_json::json;
@@ -50,6 +51,7 @@ fn test_config(tmp: &TempDir, mode: Mode) -> AppConfig {
         idx_base_url: "https://www.idx.co.id".to_string(),
         request_delay_ms: 0,
         idx_cache_secs: 300,
+        web: WebConfig::default(),
     }
 }
 
@@ -87,6 +89,7 @@ fn config_example_loads_with_spec_defaults() {
     assert_eq!(cfg.request_delay_ms, 2500);
     assert_eq!(cfg.request_delay_ms, DEFAULT_REQUEST_DELAY_MS);
     assert_eq!(cfg.idx_cache_secs, 300);
+    assert_eq!(cfg.web, WebConfig::default());
 
     // Derived runtime paths.
     assert_eq!(
@@ -150,6 +153,7 @@ fn config_example_toml_holds_no_credentials() {
         "idx_base_url",
         "request_delay_ms",
         "idx_cache_secs",
+        "web",
     ];
     for key in table.keys() {
         assert!(
@@ -488,4 +492,47 @@ fn config_pipeline_state_absent_or_empty() {
 
     std::fs::write(&absent, "{not json").unwrap();
     assert!(config::load_pipeline_state(&absent).is_err());
+}
+
+#[test]
+fn config_web_section_defaults_and_validation() {
+    // Omitting [web] keeps existing guiless config files backward-compatible.
+    let omitted = load_toml("watchlist = [\"BBCA\"]\n", Env::Dev).expect("omitted [web] loads");
+    assert_eq!(omitted.web.host, DEFAULT_WEB_HOST);
+    assert_eq!(omitted.web.port, DEFAULT_WEB_PORT);
+    assert_eq!(omitted.web.static_dir, PathBuf::from(DEFAULT_WEB_STATIC_DIR));
+
+    // Explicit [web] parses and trims host.
+    let explicit = load_toml(
+        "watchlist = [\"BBCA\"]\n\n[web]\nhost = \" 0.0.0.0 \"\nport = 9090\nstatic_dir = \"custom/dist\"\n",
+        Env::Dev,
+    )
+    .expect("explicit [web] loads");
+    assert_eq!(explicit.web.host, "0.0.0.0");
+    assert_eq!(explicit.web.port, 9090);
+    assert_eq!(explicit.web.static_dir, PathBuf::from("custom/dist"));
+
+    // Invalid port = 0 or empty host must be rejected.
+    assert!(load_toml("watchlist = [\"BBCA\"]\n[web]\nport = 0\n", Env::Dev).is_err());
+    assert!(load_toml("watchlist = [\"BBCA\"]\n[web]\nhost = \"   \"\n", Env::Dev).is_err());
+}
+
+#[test]
+fn config_web_resolve_cli_overrides_precedence() {
+    let base = WebConfig {
+        host: "127.0.0.1".to_string(),
+        port: 9000,
+        static_dir: PathBuf::from("from_toml"),
+    };
+    let inherited = base.resolve(None, None, None);
+    assert_eq!(inherited, base);
+
+    let overridden = base.resolve(
+        Some("0.0.0.0".to_string()),
+        Some(9090),
+        Some(PathBuf::from("from_cli")),
+    );
+    assert_eq!(overridden.host, "0.0.0.0");
+    assert_eq!(overridden.port, 9090);
+    assert_eq!(overridden.static_dir, PathBuf::from("from_cli"));
 }

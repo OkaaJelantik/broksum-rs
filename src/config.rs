@@ -47,6 +47,12 @@ pub const HITS_PER_STOCK_PER_DAY: u64 = 4;
 pub const DEFAULT_TRADING_DAYS: u64 = 5;
 /// Soft floor below which the inter-request delay is logged as a warning.
 pub const MIN_REQUEST_DELAY_MS: u64 = 2000;
+/// Default local bind address for `broksum-rs serve`.
+pub const DEFAULT_WEB_HOST: &str = "127.0.0.1";
+/// Default HTTP port for `broksum-rs serve`.
+pub const DEFAULT_WEB_PORT: u16 = 8080;
+/// Default static SPA directory served at runtime by `broksum-rs serve`.
+pub const DEFAULT_WEB_STATIC_DIR: &str = "./web/dist";
 
 /// Default cross-sector watchlist (15 issuers): 15 * 4 * 5 = 300 hits/week,
 /// leaving a 150-hit buffer under the 450 monthly cap.
@@ -167,6 +173,47 @@ impl FromStr for Mode {
     }
 }
 
+/// Local Web Dashboard server configuration (`[web]` in `config.toml`).
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WebConfig {
+    /// Host address to bind (default `127.0.0.1` for local-only access).
+    #[serde(default = "default_web_host")]
+    pub host: String,
+    /// HTTP port to bind (default `8080`).
+    #[serde(default = "default_web_port")]
+    pub port: u16,
+    /// Static SPA directory served at runtime (default `./web/dist`).
+    #[serde(default = "default_web_static_dir")]
+    pub static_dir: PathBuf,
+}
+
+impl Default for WebConfig {
+    fn default() -> Self {
+        Self {
+            host: default_web_host(),
+            port: default_web_port(),
+            static_dir: default_web_static_dir(),
+        }
+    }
+}
+
+impl WebConfig {
+    /// Apply explicit CLI flag overrides on top of `[web]` configuration defaults.
+    pub fn resolve(
+        &self,
+        host: Option<String>,
+        port: Option<u16>,
+        static_dir: Option<PathBuf>,
+    ) -> Self {
+        Self {
+            host: host.unwrap_or_else(|| self.host.clone()),
+            port: port.unwrap_or(self.port),
+            static_dir: static_dir.unwrap_or_else(|| self.static_dir.clone()),
+        }
+    }
+}
+
 /// Fully resolved application configuration.
 ///
 /// Constructed via [`AppConfig::load`] / [`AppConfig::load_default`] (which also
@@ -196,6 +243,8 @@ pub struct AppConfig {
     pub request_delay_ms: u64,
     /// IDX staged-payload reuse window (seconds), matching `max-age=300`.
     pub idx_cache_secs: u64,
+    /// Local Web Dashboard server settings (`[web]`).
+    pub web: WebConfig,
 }
 
 impl AppConfig {
@@ -293,7 +342,10 @@ impl AppConfig {
             idx_base_url,
             request_delay_ms,
             idx_cache_secs,
+            mut web,
         } = raw;
+
+        web.host = web.host.trim().to_string();
 
         let mut watchlist: Vec<String> = Vec::with_capacity(raw_watchlist.len());
         for entry in raw_watchlist {
@@ -322,6 +374,7 @@ impl AppConfig {
             idx_base_url: idx_base_url.trim().trim_end_matches('/').to_string(),
             request_delay_ms,
             idx_cache_secs,
+            web,
         }
     }
 
@@ -381,6 +434,12 @@ impl AppConfig {
         if self.idx_cache_secs == 0 {
             tracing::warn!("idx_cache_secs is 0: every IDX capture will hit the network");
         }
+        if self.web.host.trim().is_empty() {
+            bail!("config web.host cannot be empty");
+        }
+        if self.web.port == 0 {
+            bail!("config web.port must be a positive port number (1-65535)");
+        }
         Ok(())
     }
 
@@ -432,6 +491,8 @@ struct RawConfig {
     request_delay_ms: u64,
     #[serde(default = "default_idx_cache_secs")]
     idx_cache_secs: u64,
+    #[serde(default)]
+    web: WebConfig,
 }
 
 impl Default for RawConfig {
@@ -447,6 +508,7 @@ impl Default for RawConfig {
             idx_base_url: default_idx_base_url(),
             request_delay_ms: DEFAULT_REQUEST_DELAY_MS,
             idx_cache_secs: DEFAULT_IDX_CACHE_SECS,
+            web: WebConfig::default(),
         }
     }
 }
@@ -481,6 +543,18 @@ fn default_request_delay_ms() -> u64 {
 
 fn default_idx_cache_secs() -> u64 {
     DEFAULT_IDX_CACHE_SECS
+}
+
+fn default_web_host() -> String {
+    DEFAULT_WEB_HOST.to_string()
+}
+
+fn default_web_port() -> u16 {
+    DEFAULT_WEB_PORT
+}
+
+fn default_web_static_dir() -> PathBuf {
+    PathBuf::from(DEFAULT_WEB_STATIC_DIR)
 }
 
 /// Trim + upper-case an IDX ticker.

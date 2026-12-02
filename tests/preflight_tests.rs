@@ -51,6 +51,7 @@ fn test_config(base_url: &str, root: &Path) -> AppConfig {
         idx_base_url: "https://idx.invalid.example".to_string(),
         request_delay_ms: 0,
         idx_cache_secs: 300,
+        web: config::WebConfig::default(),
     }
 }
 

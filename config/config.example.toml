@@ -64,3 +64,10 @@ request_delay_ms = 2500
 # IDX `cache-control: public, max-age=300` -> reuse a staged IDX payload that
 # is younger than this many seconds instead of re-polling.
 idx_cache_secs = 300
+
+# Local read-only Web Dashboard server (`broksum-rs serve`).
+# CLI flags (`--host`, `--port`, `--static-dir`) override values set here.
+[web]
+host = "127.0.0.1"
+port = 8080
+static_dir = "./web/dist"

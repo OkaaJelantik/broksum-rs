@@ -1,11 +1,14 @@
-//! `broksum-rs` CLI entrypoint (zero-daemon `oneshot` binary).
+//! `broksum-rs` CLI entrypoint (Data Warehouse pipeline + Local Web Dashboard).
 //!
-//! Every `systemd --user` timer—or manual terminal run—invokes one of four
-//! subcommands and exits immediately once finished:
-//! - `preflight` -> [`broksum_rs::preflight`] (2-hit `api.co.id` tier check)
-//! - `capture --slot <slot>` -> [`broksum_rs::capture`] (fetch & stage raw JSON)
-//! - `load` -> [`broksum_rs::warehouse`] (idempotent DuckDB Star Schema ETL)
-//! - `analyze` -> [`broksum_rs::analytics`] (print anomaly table or JSON)
+//! Subcommands are grouped into two layers:
+//! 1. **Data Pipeline & Warehouse (`oneshot` / `systemd --user`):**
+//!    - `preflight` -> [`broksum_rs::preflight`] (2-hit `api.co.id` tier check)
+//!    - `capture --slot <slot>` -> [`broksum_rs::capture`] (fetch & stage raw JSON)
+//!    - `load` -> [`broksum_rs::warehouse`] (idempotent DuckDB Star Schema ETL)
+//!    - `analyze` -> [`broksum_rs::analytics`] (print anomaly table or JSON)
+//! 2. **Web Presentation & Demo Seeder (Local Read-Only):**
+//!    - `serve` -> [`broksum_rs::web`] (Axum `/api/v1/*` + runtime SPA `ServeDir`)
+//!    - `seed-demo` -> [`broksum_rs::demo_seed`] (offline demo bundle from fixtures)
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
 
@@ -104,12 +107,12 @@ struct AnalyzeArgs {
 
 #[derive(Debug, Args)]
 struct ServeArgs {
-    /// Host address to bind (default 127.0.0.1 for local-only access)
-    #[arg(long, default_value = "127.0.0.1")]
-    host: String,
-    /// HTTP port to bind
-    #[arg(long, default_value_t = 8080)]
-    port: u16,
+    /// Host address to bind (defaults to `[web].host` in config.toml, or `127.0.0.1`)
+    #[arg(long)]
+    host: Option<String>,
+    /// HTTP port to bind (defaults to `[web].port` in config.toml, or `8080`)
+    #[arg(long)]
+    port: Option<u16>,
     /// Analytics mode override: auto follows pipeline_state.json
     #[arg(long, value_enum, default_value_t = AnalyzeModeArg::Auto)]
     mode: AnalyzeModeArg,
@@ -122,9 +125,9 @@ struct ServeArgs {
     /// Staging directory override
     #[arg(long)]
     staging_dir: Option<String>,
-    /// Static SPA directory served at runtime
-    #[arg(long, default_value = "./web/dist")]
-    static_dir: String,
+    /// Static SPA directory served at runtime (defaults to `[web].static_dir`, or `./web/dist`)
+    #[arg(long)]
+    static_dir: Option<String>,
 }
 
 #[derive(Debug, Args)]
@@ -355,13 +358,18 @@ async fn run_serve(args: ServeArgs) -> anyhow::Result<()> {
         AnalyzeModeArg::Hybrid3b => Some(Mode::Hybrid3b),
         AnalyzeModeArg::Fallback3a => Some(Mode::Fallback3a),
     };
+    let resolved_web = cfg.web.resolve(
+        args.host,
+        args.port,
+        args.static_dir.map(PathBuf::from),
+    );
     web::serve(
         cfg,
         ServeConfig {
-            host: args.host,
-            port: args.port,
+            host: resolved_web.host,
+            port: resolved_web.port,
             mode_override,
-            static_dir: PathBuf::from(args.static_dir),
+            static_dir: resolved_web.static_dir,
         },
     )
     .await
