@@ -13,4 +13,4 @@ Indeks referensi teknis untuk pipeline Data Warehouse mikrostruktur IDX & Web Da
 | | [`prd-pipeline.md`](prd-pipeline.md) | Aturan bisnis pipeline, budget kuota, ETL normalisasi, klasifikasi 5 label, Star Schema |
 | | [`data-catalog.md`](data-catalog.md) | Hasil probing `S1–S4`, alasan penolakan sumber lain, matriks respons HTTP & skrip probe |
 | **Artefak & Bukti** | [`samples/`](../samples/README.md) · [`status/2026-11-22/REPORT.md`](../status/2026-11-22/REPORT.md) | Sampel mentah & uji ulang status sumber |
-| | [`prototype/exports/`](../prototype/exports/) · `docs/report/Laporan.docx` | 5 frame prototipe `1440×900` & laporan akademik |
+| | [`prototype/exports/`](../prototype/exports/) | 5 frame prototipe `1440×900` |
