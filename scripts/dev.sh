@@ -2,9 +2,9 @@
 # Runner terpadu backend + frontend untuk broksum-rs (offline-safe).
 #
 # Penggunaan:
-#   ./scripts/dev.sh up [--demo] [--mode auto|3b|3a] [--port 8080]
-#   ./scripts/dev.sh dev [--demo] [--mode auto|3b|3a] [--port 8080]
-#   ./scripts/dev.sh demo [--mode auto|3b|3a] [--port 8080] [--host 127.0.0.1] [--reseed] [--rebuild]
+#   ./scripts/dev.sh up [--demo] [--release] [--mode auto|3b|3a] [--port 8080]
+#   ./scripts/dev.sh dev [--demo] [--release] [--mode auto|3b|3a] [--port 8080]
+#   ./scripts/dev.sh demo [--release] [--mode auto|3b|3a] [--port 8080] [--host 127.0.0.1] [--reseed] [--rebuild]
 #   ./scripts/dev.sh check
 #
 # Alias singkat: `./scripts/up` (atau `up` jika direnv/.envrc aktif).
@@ -13,8 +13,17 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+USE_RELEASE=false
 BIN_PATH="$ROOT_DIR/target/debug/broksum-rs"
 API_PID=""
+
+set_profile() {
+  if [ "$USE_RELEASE" = "true" ]; then
+    BIN_PATH="$ROOT_DIR/target/release/broksum-rs"
+  else
+    BIN_PATH="$ROOT_DIR/target/debug/broksum-rs"
+  fi
+}
 
 cleanup() {
   local pid="${API_PID:-}"
@@ -30,9 +39,9 @@ print_help() {
 broksum-rs — Runner Terpadu Backend & Frontend
 
 Penggunaan:
-  scripts/dev.sh up   [--demo] [--mode auto|3b|3a] [--port 8080]
-  scripts/dev.sh dev  [--demo] [--mode auto|3b|3a] [--port 8080]
-  scripts/dev.sh demo [--mode auto|3b|3a] [--port 8080] [--host 127.0.0.1] [--reseed] [--rebuild]
+  scripts/dev.sh up   [--demo] [--release] [--mode auto|3b|3a] [--port 8080]
+  scripts/dev.sh dev  [--demo] [--release] [--mode auto|3b|3a] [--port 8080]
+  scripts/dev.sh demo [--release] [--mode auto|3b|3a] [--port 8080] [--host 127.0.0.1] [--reseed] [--rebuild]
   scripts/dev.sh check
 
 Subcommand:
@@ -41,6 +50,9 @@ Subcommand:
   demo      Menyiapkan `demo_data/` + build produksi `web/dist` lalu menyajikan 1 port via `broksum-rs serve`.
   check     Menjalankan seluruh test Rust (`./scripts/cargo.sh test`), Vitest, dan build TypeScript/Vite.
 
+Opsi Umum:
+  --release Gunakan binary `target/release/broksum-rs` (default: `target/debug/broksum-rs`).
+
 Alias singkat:
   ./scripts/up [opsi]   (atau cukup `up [opsi]` saat PATH_add scripts dari .envrc aktif)
 EOF
@@ -48,9 +60,15 @@ EOF
 
 ensure_backend_bin() {
   local force="${1:-false}"
+  set_profile
   if [ "$force" = "true" ] || [ ! -x "$BIN_PATH" ]; then
-    echo "==> Membangun binary backend via scripts/cargo.sh build --all-targets..."
-    ./scripts/cargo.sh build --all-targets
+    if [ "$USE_RELEASE" = "true" ]; then
+      echo "==> Membangun binary backend release via scripts/cargo.sh build --release --all-targets..."
+      ./scripts/cargo.sh build --release --all-targets
+    else
+      echo "==> Membangun binary backend via scripts/cargo.sh build --all-targets..."
+      ./scripts/cargo.sh build --all-targets
+    fi
   fi
 }
 
@@ -86,6 +104,7 @@ cmd_up() {
   while [ $# -gt 0 ]; do
     case "$1" in
       --demo) use_demo=true; shift ;;
+      --release) USE_RELEASE=true; shift ;;
       --mode) mode="${2:?--mode butuh nilai}"; shift 2 ;;
       --port) port="${2:?--port butuh nilai}"; shift 2 ;;
       -h|--help) print_help; exit 0 ;;
@@ -132,6 +151,7 @@ cmd_demo() {
 
   while [ $# -gt 0 ]; do
     case "$1" in
+      --release) USE_RELEASE=true; shift ;;
       --mode) mode="${2:?--mode butuh nilai}"; shift 2 ;;
       --port) port="${2:?--port butuh nilai}"; shift 2 ;;
       --host) host="${2:?--host butuh nilai}"; shift 2 ;;
