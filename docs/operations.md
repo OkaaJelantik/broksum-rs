@@ -1,4 +1,4 @@
-# Panduan Operasional & Referensi CLI (`broksum-rs`)
+# Panduan Operasional & Referensi CLI (BroksumID / `broksum-rs`)
 
 Referensi operasional untuk capture pipeline, ETL DuckDB, server web lokal, dan penjadwalan `systemd --user`.
 

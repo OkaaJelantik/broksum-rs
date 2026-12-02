@@ -1,4 +1,4 @@
-# Desain Produk & Sistem Visual Web Dashboard (`broksum-rs`)
+# Desain Produk & Sistem Visual Web Dashboard (BroksumID)
 
 **Status:** Terimplementasi (`src/web/` & `web/`).  
 **Referensi terkait:** [`architecture.md`](architecture.md) · [`api.md`](api.md) · Prototipe `1440×900`: [`../prototype/exports/`](../prototype/exports/) (`01_Dashboard_Per_Saham` s.d. `05_State_Fallback_3A`).
@@ -20,7 +20,7 @@ Lapisan presentasi **OLAP & Analitik Anomali** (*additive*, read-only, 0 panggil
 
 ## 2. Arsitektur Informasi (Global Shell + 4 Halaman)
 
-- **Top Bar (`56px`):** Brand `broksum-rs` + 4 tab navigasi + Quick Search `⌘K` + Pemilih Tanggal (`Dim_Date` + penanda libur) + Rentang (`5H|10H|30H|Semua`) + Mode Badge (`HYBRID 3B` / `FALLBACK 3A`) + Freshness (`HH:MM WIB · X/5`) + Toggle Light/Dark.
+- **Top Bar (`56px`):** Brand `BroksumID` + 4 tab navigasi + Quick Search `⌘K` + Pemilih Tanggal (`Dim_Date` + penanda libur) + Rentang (`5H|10H|30H|Semua`) + Mode Badge (`HYBRID 3B` / `FALLBACK 3A`) + Freshness (`HH:MM WIB · X/5`) + Toggle Light/Dark.
 
 | Rute | Halaman | Mode `hybrid_3b` | Degradasi `fallback_3a` |
 |---|---|---|---|

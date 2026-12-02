@@ -1,4 +1,4 @@
-# PRD: Pipeline Data Warehouse IDX (`broksum-rs`)
+# PRD: Pipeline Data Warehouse IDX (BroksumID)
 
 **Status:** Terimplementasi (`hybrid_3b` aktif; lapisan Web Dashboard terpisah di [`architecture.md`](architecture.md) & [`design.md`](design.md)).  
 **Pendekatan:** Hybrid Multi-Source **Opsi 3B** (`api.co.id` + IDX Publik) dengan degradasi otomatis **Opsi 3A** (Pure IDX).

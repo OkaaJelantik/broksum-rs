@@ -1,8 +1,8 @@
-# broksum-rs
+# BroksumID
 
 **Pipeline Data Warehouse Mikrostruktur IDX & Web Dashboard OLAP Lokal**
 
-`broksum-rs` menggabungkan **pipeline *data capture* Rust + Embedded DuckDB Star Schema** (*zero-daemon*, Pure-SQL ETL idempoten) dengan **server REST API *read-only* lokal (`axum`) dan SPA React/TypeScript** untuk menganalisis kontras antara **"Niat (Antrean Orderbook Intraday)"** dan **"Realisasi (Broker Summary & Arus Asing EOD)"** di Bursa Efek Indonesia (IDX).
+**BroksumID** (CLI binary: `broksum-rs`) menggabungkan **pipeline *data capture* Rust + Embedded DuckDB Star Schema** (*zero-daemon*, Pure-SQL ETL idempoten) dengan **server REST API *read-only* lokal (`axum`) dan SPA React/TypeScript** untuk menganalisis kontras antara **"Niat (Antrean Orderbook Intraday)"** dan **"Realisasi (Broker Summary & Arus Asing EOD)"** di Bursa Efek Indonesia (IDX).
 
 - **Mode Adaptif Ganda:**
   - **`hybrid_3b` (Opsi 3B):** Mengintegrasikan orderbook intraday multi-level hingga 48 level (`S1`) + broker summary per saham (`S2`) dari `api.co.id` dengan ringkasan 945 emiten (`S3`) + 88 broker nasional (`S4`) dari IDX publik → menghasilkan 5 klasifikasi anomali (`VALID_ACCUMULATION`, `POTENTIAL_FAKE_BID`, `POTENTIAL_FAKE_OFFER`, `INCOMPLETE_DATA`, `NEUTRAL`).

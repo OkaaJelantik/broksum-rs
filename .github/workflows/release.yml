@@ -67,7 +67,7 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          PKG="broksum-rs-${TAG}-linux-x86_64"
+          PKG="BroksumID-${TAG}-linux-x86_64"
           mkdir -p "dist/${PKG}/web" "dist/${PKG}/config" "dist/${PKG}/deploy"
           install -Dm755 target/release/broksum-rs "dist/${PKG}/broksum-rs"
           cp -r web/dist "dist/${PKG}/web/dist"
@@ -82,9 +82,9 @@ jobs:
       - name: Upload workflow artifact (dry-run / backup)
         uses: actions/upload-artifact@v4
         with:
-          name: broksum-rs-${{ steps.meta.outputs.tag }}-linux-x86_64
+          name: BroksumID-${{ steps.meta.outputs.tag }}-linux-x86_64
           path: |
-            dist/broksum-rs-*-linux-x86_64.tar.gz
+            dist/BroksumID-*-linux-x86_64.tar.gz
             dist/SHA256SUMS.txt
           retention-days: 14
 
@@ -95,12 +95,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          PKG="broksum-rs-${TAG}-linux-x86_64"
+          PKG="BroksumID-${TAG}-linux-x86_64"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "dist/${PKG}.tar.gz" dist/SHA256SUMS.txt --clobber
           else
             gh release create "$TAG" \
               "dist/${PKG}.tar.gz" dist/SHA256SUMS.txt \
-              --title "broksum-rs ${TAG}" \
+              --title "BroksumID ${TAG}" \
               --generate-notes
           fi

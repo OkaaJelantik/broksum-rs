@@ -1,4 +1,4 @@
-# Dokumentasi Proyek `broksum-rs`
+# Dokumentasi Proyek BroksumID
 
 Indeks referensi teknis untuk pipeline Data Warehouse mikrostruktur IDX & Web Dashboard OLAP lokal.
 

@@ -1,6 +1,6 @@
-# Arsitektur Sistem & Tech Stack (`broksum-rs`)
+# Arsitektur Sistem & Tech Stack (BroksumID)
 
-Arsitektur menyeluruh **broksum-rs**: pipeline batch Data Warehouse (*zero-daemon*, `systemd --user` / CLI) + server REST API read-only lokal (`axum`) & SPA React.
+Arsitektur menyeluruh **BroksumID** (binary CLI `broksum-rs`): pipeline batch Data Warehouse (*zero-daemon*, `systemd --user` / CLI) + server REST API read-only lokal (`axum`) & SPA React.
 
 ```mermaid
 flowchart LR

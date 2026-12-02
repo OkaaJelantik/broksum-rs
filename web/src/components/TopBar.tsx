@@ -90,7 +90,7 @@ export function TopBar() {
 						className="font-mono-code text-sm font-bold tracking-tight"
 						style={{ color: "var(--text-primary)" }}
 					>
-						broksum-rs
+						BroksumID
 					</span>
 				</NavLink>
 
