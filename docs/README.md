@@ -1,25 +1,16 @@
 # Dokumentasi Proyek `broksum-rs`
 
-Indeks dokumentasi utama untuk Data Warehouse mikrostruktur IDX & Web Dashboard OLAP lokal.
+Indeks referensi teknis untuk pipeline Data Warehouse mikrostruktur IDX & Web Dashboard OLAP lokal.
 
----
-
-## Arsitektur & Kontrak API
-- [**Arsitektur Sistem & Tech Stack**](architecture.md) — Alur data `S1–S4`, Star Schema DuckDB, backend `broksum-rs serve`, frontend SPA SVG kustom, konkurensi DuckDB, dan peta modul.
-- [**Kontrak REST API (`/api/v1/*`)**](api.md) — Spesifikasi 10 endpoint *read-only*, parameter query, representasi sentinel `RatioValue`, *tagged union* 3B/3A, dan penanganan lock/error.
-- [**Dokumentasi Frontend (`web/README.md`)**](../web/README.md) — Prasyarat Node.js, skrip Vite/Vitest, proxy `/api`, struktur komponen hasil modularisasi, dan sistem tema Light/Dark.
-
-## Operasional & Pengembangan
-- [**Panduan Operasional & Referensi CLI**](operations.md) — Instalasi, konfigurasi `config.toml` (termasuk blok `[web]`), env rahasia, gerbang preflight, jadwal 5 slot `systemd --user`, dan seluruh flag 6 subcommand CLI.
-- [**Konfigurasi Contoh (`config/config.example.toml`)**](../config/config.example.toml) — Templat konfigurasi lengkap.
-
-## Desain Produk & Data
-- [**Desain Produk & Sistem Visual Web Dashboard**](design.md) — Prinsip produk, kamus domain, peta 4 halaman MVP, template kalimat awam deterministik, sistem warna semantik, tipografi, dan tangkapan layar prototipe.
-- [**PRD Pipeline Data Warehouse Inti**](prd-pipeline.md) — Dokumen kebutuhan asli untuk *data capture*, kuota, aturan bisnis, dan model Star Schema.
-- [**Katalog Sumber Data IDX**](data-catalog.md) — Skor dan catatan hasil probing 12 sumber data bursa.
-
-## Bukti Riset, Prototipe & Laporan
-- [**Bukti Probing Mentah (`samples/`)**](../samples/README.md) — Sampel request/response hasil probing awal.
-- [**Verifikasi Status Sumber (`status/2026-11-22/REPORT.md`)**](../status/2026-11-22/REPORT.md) — Laporan verifikasi ulang sumber & hari non-bursa.
-- [**Ekspor Prototipe UI (`prototype/exports/`)**](../prototype/exports/) — 5 frame visual desktop (`1440×900`) untuk 4 halaman + state `fallback_3a`.
-- **Laporan Akademik (`docs/report/Laporan.docx`)** — Dokumen laporan tugas kuliah beserta aset grafiknya.
+| Kategori | Dokumen | Fokus |
+|---|---|---|
+| **Arsitektur & API** | [`architecture.md`](architecture.md) | Alur `S1–S4`, Star Schema DuckDB, Axum `ServeDir` + lock-retry, SPA SVG kustom, peta modul, cache `cargo.sh` |
+| | [`api.md`](api.md) | Kontrak 10 endpoint `GET /api/v1/*`, sentinel `RatioValue`, tagged union 3B/3A, error/503 |
+| | [`web/README.md`](../web/README.md) | Prasyarat Node.js, skrip Vite 8/Vitest 5, proxy `/api`, struktur komponen & tema |
+| **Operasional** | [`operations.md`](operations.md) | Build, `config.toml`, env rahasia, preflight 2-hit, 5 timer `systemd`, referensi CLI, troubleshooting |
+| | [`config/config.example.toml`](../config/config.example.toml) | Templat konfigurasi lengkap |
+| **Desain & Data** | [`design.md`](design.md) | Template kesimpulan awam, peta 4 halaman (3B/3A), token OKLCH/Hex, tipografi, edge-case UI |
+| | [`prd-pipeline.md`](prd-pipeline.md) | Aturan bisnis pipeline, budget kuota, ETL normalisasi, klasifikasi 5 label, Star Schema |
+| | [`data-catalog.md`](data-catalog.md) | Hasil probing `S1–S4`, alasan penolakan sumber lain, matriks respons HTTP & skrip probe |
+| **Artefak & Bukti** | [`samples/`](../samples/README.md) · [`status/2026-11-22/REPORT.md`](../status/2026-11-22/REPORT.md) | Sampel mentah & uji ulang status sumber |
+| | [`prototype/exports/`](../prototype/exports/) · `docs/report/Laporan.docx` | 5 frame prototipe `1440×900` & laporan akademik |
