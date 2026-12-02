@@ -101,13 +101,17 @@ def cell(text, width, header=False):
 
 
 def gambar(path, cx, name):
-    """Paragraf gambar terpusat; cx dalam EMU (1 dxa = 635 EMU)."""
+    """Gambar di dalam tabel 1x1 tanpa garis, sel terpusat; cx dalam EMU."""
+    cx = min(int(cx), W_CELL * 635)
     cy = int(cx * _rasio(path))
     rid = _media(path)
     n = list(MEDIA).index(str(path)) + 1
     sc = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
     sp = 'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"'
     return (
+        f'<w:tbl><w:tblPr><w:tblStyle w:val="TabelNormal"/>'
+        f'<w:tblW w:w="{W}" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="{W}"/></w:tblGrid>'
+        f'<w:tr><w:tc><w:tcPr><w:tcW w:w="{W}" w:type="dxa"/></w:tcPr>'
         '<w:p><w:pPr><w:pStyle w:val="Tabel"/><w:ind w:firstLine="0"/>'
         '<w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
         f'<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
@@ -118,7 +122,7 @@ def gambar(path, cx, name):
         f'<a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
         f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
         '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
-        '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'
+        '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p></w:tc></w:tr></w:tbl>'
     )
 
 
@@ -128,6 +132,8 @@ def _rasio(path):
     w, h = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
     return h / w
 
+
+W_CELL = W - 216  # lebar teks dikurangi margin sel kiri+kanan (108 dxa)
 
 MEDIA = {}
 
@@ -191,7 +197,7 @@ def render(blocks):
                 body += para(spec["caption"], "Keterangan")
             body += table(spec)
         elif "img" in b:
-            body += gambar(b["img"], int(b.get("width", 8600)) * 635, b.get("name", ""))
+            body += gambar(b["img"], int(b.get("width", 8600)) * 635, b.get("name", "")) + para()
             if b.get("caption"):
                 body += para(b["caption"], "Keterangan", '<w:jc w:val="center"/>')
         elif "code" in b:
