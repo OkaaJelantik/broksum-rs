@@ -3,8 +3,8 @@
 use anyhow::Result;
 use duckdb::{params, Connection};
 
-use crate::web::dto::*;
 use super::common::{compute_change_pct, resolve_target_date};
+use crate::web::dto::*;
 
 pub fn query_market_stocks(
     conn: &Connection,
@@ -105,7 +105,9 @@ pub fn query_market_stocks(
         })
         .collect();
 
-    let query_lc = q.map(|s| s.trim().to_ascii_lowercase()).filter(|s| !s.is_empty());
+    let query_lc = q
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty());
     let mut filtered: Vec<(Option<f64>, MarketStockItem)> = all
         .into_iter()
         .filter(|(_, item)| {
@@ -159,7 +161,11 @@ pub fn query_market_stocks(
                 .partial_cmp(&b.net_foreign_flow.unwrap_or(0.0))
                 .unwrap_or(std::cmp::Ordering::Equal),
         };
-        if asc { ord } else { ord.reverse() }
+        if asc {
+            ord
+        } else {
+            ord.reverse()
+        }
     });
 
     let total = filtered.len();
@@ -256,7 +262,9 @@ pub fn query_market_brokers(
     let top5_share_pct = sum_top(5);
     let top10_share_pct = sum_top(10);
 
-    let query_lc = q.map(|s| s.trim().to_ascii_lowercase()).filter(|s| !s.is_empty());
+    let query_lc = q
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty());
     let mut rows: Vec<MarketBrokerItem> = all_items
         .into_iter()
         .filter(|b| {
@@ -281,7 +289,11 @@ pub fn query_market_brokers(
                 .partial_cmp(&b.total_value)
                 .unwrap_or(std::cmp::Ordering::Equal),
         };
-        if asc { ord } else { ord.reverse() }
+        if asc {
+            ord
+        } else {
+            ord.reverse()
+        }
     });
 
     Ok(MarketBrokersResponse {
@@ -297,4 +309,3 @@ pub fn query_market_brokers(
         rows,
     })
 }
-

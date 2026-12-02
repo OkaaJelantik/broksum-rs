@@ -78,8 +78,13 @@ async fn web_api_serves_all_10_endpoints_with_exact_cli_parity_and_edge_cases() 
     assert_eq!(st, StatusCode::OK);
     assert_eq!(wl["mode"], "hybrid_3b");
 
-    let cli_json = analytics::run(&cfg, AnalyzeMode::Hybrid3b, Some("20261201"), OutputFormat::Json)
-        .unwrap();
+    let cli_json = analytics::run(
+        &cfg,
+        AnalyzeMode::Hybrid3b,
+        Some("20261201"),
+        OutputFormat::Json,
+    )
+    .unwrap();
     let cli_rows: Vec<Value> = serde_json::from_str(&cli_json).unwrap();
     let api_rows = wl["rows_3b"].as_array().unwrap();
     assert_eq!(api_rows.len(), cli_rows.len());
@@ -187,7 +192,11 @@ async fn fallback_3a_and_missing_warehouse_degrade_cleanly() {
     let tmp = TempDir::new().unwrap();
     let (_cfg, state_3a) = make_demo_state(&tmp, Some(Mode::Fallback3a));
 
-    let (st, wl) = get_json(state_3a.clone(), "/api/v1/watchlist/anomalies?date=20261201").await;
+    let (st, wl) = get_json(
+        state_3a.clone(),
+        "/api/v1/watchlist/anomalies?date=20261201",
+    )
+    .await;
     assert_eq!(st, StatusCode::OK);
     assert_eq!(wl["mode"], "fallback_3a");
     assert!(wl.get("rows_3b").is_none());

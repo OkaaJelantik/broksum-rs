@@ -269,10 +269,7 @@ pub enum StockOverviewResponse {
         detail_3a: Option<Overview3aDetail>,
     },
     #[serde(rename = "unverified")]
-    Unverified {
-        header: StockHeader,
-        notice: String,
-    },
+    Unverified { header: StockHeader, notice: String },
 }
 
 #[derive(Clone, Debug, Serialize)]

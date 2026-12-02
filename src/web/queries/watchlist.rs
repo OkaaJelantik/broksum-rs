@@ -5,9 +5,9 @@ use std::collections::BTreeMap;
 use anyhow::Result;
 use duckdb::{params, Connection};
 
+use super::common::{compute_change_pct, resolve_target_date};
 use crate::config::Mode;
 use crate::web::dto::*;
-use super::common::{compute_change_pct, resolve_target_date};
 
 pub fn query_watchlist_anomalies(
     conn: &Connection,
@@ -235,4 +235,3 @@ pub fn query_watchlist_anomalies(
         default_stock,
     })
 }
-

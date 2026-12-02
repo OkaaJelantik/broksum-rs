@@ -11,9 +11,8 @@ use std::path::PathBuf;
 use std::sync::MutexGuard;
 
 use broksum_rs::config::{
-    self, AppConfig, Env, Mode, PipelineState, QuotaLedger, WebConfig,
-    DEFAULT_MONTHLY_QUOTA_LIMIT, DEFAULT_REQUEST_DELAY_MS, DEFAULT_WEB_HOST, DEFAULT_WEB_PORT,
-    DEFAULT_WEB_STATIC_DIR,
+    self, AppConfig, Env, Mode, PipelineState, QuotaLedger, WebConfig, DEFAULT_MONTHLY_QUOTA_LIMIT,
+    DEFAULT_REQUEST_DELAY_MS, DEFAULT_WEB_HOST, DEFAULT_WEB_PORT, DEFAULT_WEB_STATIC_DIR,
 };
 use common::{workspace_path, EnvVar};
 use serde_json::json;
@@ -500,7 +499,10 @@ fn config_web_section_defaults_and_validation() {
     let omitted = load_toml("watchlist = [\"BBCA\"]\n", Env::Dev).expect("omitted [web] loads");
     assert_eq!(omitted.web.host, DEFAULT_WEB_HOST);
     assert_eq!(omitted.web.port, DEFAULT_WEB_PORT);
-    assert_eq!(omitted.web.static_dir, PathBuf::from(DEFAULT_WEB_STATIC_DIR));
+    assert_eq!(
+        omitted.web.static_dir,
+        PathBuf::from(DEFAULT_WEB_STATIC_DIR)
+    );
 
     // Explicit [web] parses and trims host.
     let explicit = load_toml(

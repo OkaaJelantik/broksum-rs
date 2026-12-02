@@ -1,6 +1,6 @@
 # `web/` — Frontend SPA `broksum-rs`
 
-Antarmuka web OLAP *read-only* untuk mengeksplorasi data warehouse IDX (`broksum-rs`), dibangun dengan **React 19 + TypeScript 5.9 + Vite 8 + Tailwind CSS 4** dan grafik **SVG kustom** tanpa library charting eksternal.
+Antarmuka web OLAP _read-only_ untuk mengeksplorasi data warehouse IDX (`broksum-rs`), dibangun dengan **React 19 + TypeScript 5.9 + Vite 8 + Tailwind CSS 4** dan grafik **SVG kustom** tanpa library charting eksternal.
 
 ---
 
@@ -27,7 +27,7 @@ Untuk menjalankan **backend API + frontend Vite** sekaligus dari root repo (otom
 
 ## 2. Integrasi Backend & Proxy Vite
 
-- Seluruh panggilan data dilakukan melalui [`src/api/client.ts`](src/api/client.ts) ke `/api/v1/*` (10 endpoint *read-only*, **0 panggilan API eksternal** dari browser).
+- Seluruh panggilan data dilakukan melalui [`src/api/client.ts`](src/api/client.ts) ke `/api/v1/*` (10 endpoint _read-only_, **0 panggilan API eksternal** dari browser).
 - Klien otomatis melakukan 1× retry (jeda 800 ms) apabila backend mengembalikan `HTTP 503` saat DuckDB sedang terkunci oleh proses `broksum-rs load`.
 - Saat mode development (`vite dev`), [`vite.config.ts`](vite.config.ts) meneruskan permintaan `/api/*` ke `process.env.VITE_API_TARGET ?? 'http://127.0.0.1:8080'`.
 - Saat mode produksi lokal (`broksum-rs serve`), binary Rust menyajikan isi `web/dist/` langsung pada port yang sama (`http://127.0.0.1:8080`).
@@ -69,8 +69,8 @@ web/src/
 ## 4. Sistem Desain & Ketahanan Kondisi Tepi
 
 - **Tema Ganda:** **Clean Daylight Light Mode** sebagai default (`[data-theme="light"]`) dan **Calm Obsidian Dark Mode** (`[data-theme="dark"]`) melalui CSS custom properties di [`src/styles/tokens.css`](src/styles/tokens.css).
-- **Tipografi:** `Schibsted Grotesk` (dengan `font-variant-numeric: tabular-nums` pada angka) dan `JetBrains Mono` khusus kode emiten/broker serta *orderbook depth ladder*.
+- **Tipografi:** `Schibsted Grotesk` (dengan `font-variant-numeric: tabular-nums` pada angka) dan `JetBrains Mono` khusus kode emiten/broker serta _orderbook depth ladder_.
 - **Ketahanan Edge-Case:**
-  - Sentinel rasio `999999.0` (*Offer = 0*) dirender sebagai `∞ (Offer 0)` dan dibatasi di atap grafik agar skala emiten lain tetap terbaca.
+  - Sentinel rasio `999999.0` (_Offer = 0_) dirender sebagai `∞ (Offer 0)` dan dibatasi di atap grafik agar skala emiten lain tetap terbaca.
   - `FirmName = NULL` otomatis jatuh ke `IDFirm` (tidak pernah mencetak `"null"`).
   - Mode `fallback_3a`, `unverified`, hari libur (`IsTradingDay = false`), serta warehouse kosong tampil dengan layar panduan informatif.

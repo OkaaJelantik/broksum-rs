@@ -358,11 +358,9 @@ async fn run_serve(args: ServeArgs) -> anyhow::Result<()> {
         AnalyzeModeArg::Hybrid3b => Some(Mode::Hybrid3b),
         AnalyzeModeArg::Fallback3a => Some(Mode::Fallback3a),
     };
-    let resolved_web = cfg.web.resolve(
-        args.host,
-        args.port,
-        args.static_dir.map(PathBuf::from),
-    );
+    let resolved_web = cfg
+        .web
+        .resolve(args.host, args.port, args.static_dir.map(PathBuf::from));
     web::serve(
         cfg,
         ServeConfig {

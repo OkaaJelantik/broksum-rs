@@ -96,12 +96,7 @@ impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         let body = Json(json!({ "error": self.message }));
         if self.retry_after {
-            (
-                self.status,
-                [(header::RETRY_AFTER, "1")],
-                body,
-            )
-                .into_response()
+            (self.status, [(header::RETRY_AFTER, "1")], body).into_response()
         } else {
             (self.status, body).into_response()
         }
@@ -182,7 +177,8 @@ async fn get_meta(State(state): State<Arc<AppState>>) -> Result<Json<MetaRespons
         }));
     }
     let cfg = state.cfg.clone();
-    let res = db::query_readonly(db_path, move |conn| queries::query_meta(conn, &cfg, mode)).await?;
+    let res =
+        db::query_readonly(db_path, move |conn| queries::query_meta(conn, &cfg, mode)).await?;
     Ok(Json(res))
 }
 
@@ -201,7 +197,8 @@ async fn get_dates(
     }
     let cfg = state.cfg.clone();
     let limit = q.limit.unwrap_or(60);
-    let res = db::query_readonly(db_path, move |conn| queries::query_dates(conn, &cfg, limit)).await?;
+    let res =
+        db::query_readonly(db_path, move |conn| queries::query_dates(conn, &cfg, limit)).await?;
     Ok(Json(res))
 }
 

@@ -3,15 +3,11 @@
 use anyhow::Result;
 use duckdb::{params, Connection};
 
+use super::common::inspect_date_slots;
 use crate::config::{AppConfig, Mode};
 use crate::web::dto::*;
-use super::common::inspect_date_slots;
 
-pub fn query_meta(
-    conn: &Connection,
-    cfg: &AppConfig,
-    mode: Mode,
-) -> Result<MetaResponse> {
+pub fn query_meta(conn: &Connection, cfg: &AppConfig, mode: Mode) -> Result<MetaResponse> {
     let latest: Option<(i32, Option<String>)> = conn
         .query_row(
             "SELECT DateKey, CAST(FullDate AS VARCHAR) FROM Dim_Date \
@@ -108,4 +104,3 @@ pub fn query_dates(conn: &Connection, cfg: &AppConfig, limit: usize) -> Result<D
     }
     Ok(DatesResponse { dates })
 }
-

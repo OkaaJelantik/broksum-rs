@@ -1,112 +1,116 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F7F8F8;
-  --bg-surface: #FDFEFE;
-  --bg-subtle: #EFF2F2;
-  --border-subtle: #E2E7E7;
-  --border-strong: #C7D0D0;
-  --text-primary: #141A1A;
-  --text-secondary: #4B5757;
-  --text-muted: #627070;
-  --accent-primary: #0F5C5E;
-  --accent-soft: #E8F3F3;
+	--bg-canvas: #f7f8f8;
+	--bg-surface: #fdfefe;
+	--bg-subtle: #eff2f2;
+	--border-subtle: #e2e7e7;
+	--border-strong: #c7d0d0;
+	--text-primary: #141a1a;
+	--text-secondary: #4b5757;
+	--text-muted: #627070;
+	--accent-primary: #0f5c5e;
+	--accent-soft: #e8f3f3;
 
-  --valid-ink: #116149;
-  --valid-bg: #EAF5F0;
-  --valid-border: #BFE0D1;
-  --valid-chart: #1B7F60;
+	--valid-ink: #116149;
+	--valid-bg: #eaf5f0;
+	--valid-border: #bfe0d1;
+	--valid-chart: #1b7f60;
 
-  --fake-bid-ink: #9E2A3B;
-  --fake-bid-bg: #FBEEF0;
-  --fake-bid-border: #ECC2C8;
-  --fake-bid-chart: #C23B4E;
+	--fake-bid-ink: #9e2a3b;
+	--fake-bid-bg: #fbeef0;
+	--fake-bid-border: #ecc2c8;
+	--fake-bid-chart: #c23b4e;
 
-  --fake-offer-ink: #8C5311;
-  --fake-offer-bg: #FBF3E6;
-  --fake-offer-border: #E8D0A8;
-  --fake-offer-chart: #C47B1B;
+	--fake-offer-ink: #8c5311;
+	--fake-offer-bg: #fbf3e6;
+	--fake-offer-border: #e8d0a8;
+	--fake-offer-chart: #c47b1b;
 
-  --incomplete-ink: #4A5557;
-  --incomplete-bg: #EEF1F2;
-  --incomplete-border: #D3DBDD;
-  --incomplete-chart: #7A878A;
+	--incomplete-ink: #4a5557;
+	--incomplete-bg: #eef1f2;
+	--incomplete-border: #d3dbdd;
+	--incomplete-chart: #7a878a;
 
-  --neutral-ink: #2C5473;
-  --neutral-bg: #EDF3F8;
-  --neutral-border: #C4D7E6;
-  --neutral-chart: #457396;
+	--neutral-ink: #2c5473;
+	--neutral-bg: #edf3f8;
+	--neutral-border: #c4d7e6;
+	--neutral-chart: #457396;
 
-  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans:
+		"Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #111616;
-  --bg-surface: #171D1D;
-  --bg-subtle: #1F2727;
-  --border-subtle: #293333;
-  --border-strong: #3A4747;
-  --text-primary: #ECF1F1;
-  --text-secondary: #A7B4B4;
-  --text-muted: #839292;
-  --accent-primary: #59AEB0;
-  --accent-soft: #162E2F;
+	--bg-canvas: #111616;
+	--bg-surface: #171d1d;
+	--bg-subtle: #1f2727;
+	--border-subtle: #293333;
+	--border-strong: #3a4747;
+	--text-primary: #ecf1f1;
+	--text-secondary: #a7b4b4;
+	--text-muted: #839292;
+	--accent-primary: #59aeb0;
+	--accent-soft: #162e2f;
 
-  --valid-ink: #5CC9A4;
-  --valid-bg: #122B23;
-  --valid-border: #1F4A3C;
-  --valid-chart: #38A883;
+	--valid-ink: #5cc9a4;
+	--valid-bg: #122b23;
+	--valid-border: #1f4a3c;
+	--valid-chart: #38a883;
 
-  --fake-bid-ink: #F08A96;
-  --fake-bid-bg: #30161A;
-  --fake-bid-border: #57252C;
-  --fake-bid-chart: #D95B6B;
+	--fake-bid-ink: #f08a96;
+	--fake-bid-bg: #30161a;
+	--fake-bid-border: #57252c;
+	--fake-bid-chart: #d95b6b;
 
-  --fake-offer-ink: #E6AE5C;
-  --fake-offer-bg: #2E2212;
-  --fake-offer-border: #543D1E;
-  --fake-offer-chart: #D99636;
+	--fake-offer-ink: #e6ae5c;
+	--fake-offer-bg: #2e2212;
+	--fake-offer-border: #543d1e;
+	--fake-offer-chart: #d99636;
 
-  --incomplete-ink: #A5B1B4;
-  --incomplete-bg: #212728;
-  --incomplete-border: #374143;
-  --incomplete-chart: #6E7B7E;
+	--incomplete-ink: #a5b1b4;
+	--incomplete-bg: #212728;
+	--incomplete-border: #374143;
+	--incomplete-chart: #6e7b7e;
 
-  --neutral-ink: #85B2D4;
-  --neutral-bg: #152533;
-  --neutral-border: #264159;
-  --neutral-chart: #5E8FB5;
+	--neutral-ink: #85b2d4;
+	--neutral-bg: #152533;
+	--neutral-border: #264159;
+	--neutral-chart: #5e8fb5;
 }
 
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 html,
 body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+	margin: 0;
+	padding: 0;
+	background-color: var(--bg-canvas);
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
 }
 
 .tnum {
-  font-variant-numeric: tabular-nums;
+	font-variant-numeric: tabular-nums;
 }
 
 .font-mono-code {
-  font-family: var(--font-mono);
+	font-family: var(--font-mono);
 }
 
 .panel-surface {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 10px;
 }
 
 .btn-transition {
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+	transition:
+		background-color 150ms ease-out,
+		border-color 150ms ease-out,
+		color 150ms ease-out;
 }

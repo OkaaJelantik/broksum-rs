@@ -101,7 +101,10 @@ async fn servedir_spa_fallback_and_api_404_separation() {
             .await
             .unwrap();
         let text = String::from_utf8_lossy(&body);
-        assert!(text.contains("broksum-spa-ok"), "missing SPA HTML at {path}");
+        assert!(
+            text.contains("broksum-spa-ok"),
+            "missing SPA HTML at {path}"
+        );
     }
 
     // Unknown /api/v1/* returns JSON 404, NOT index.html

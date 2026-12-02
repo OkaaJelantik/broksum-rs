@@ -3,9 +3,9 @@
 use anyhow::Result;
 use duckdb::{params, Connection};
 
+use super::common::{compute_change_pct, resolve_target_date};
 use crate::config::Mode;
 use crate::web::dto::*;
-use super::common::{compute_change_pct, resolve_target_date};
 
 pub fn query_stock_overview(
     conn: &Connection,
@@ -130,7 +130,10 @@ pub fn query_stock_overview(
         .ok();
 
     if mode == Mode::Fallback3a {
-        return Ok(Some(StockOverviewResponse::Fallback3a { header, detail_3a }));
+        return Ok(Some(StockOverviewResponse::Fallback3a {
+            header,
+            detail_3a,
+        }));
     }
 
     let detail_3b: Option<Overview3bDetail> = conn
@@ -498,4 +501,3 @@ pub fn query_stock_history(
         points,
     })
 }
-

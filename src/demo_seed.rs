@@ -18,9 +18,7 @@ use std::path::{Component, Path, PathBuf};
 use anyhow::{bail, Context, Result};
 use serde_json::{json, Value};
 
-use crate::config::{
-    self, AppConfig, Mode, PipelineState, DEFAULT_WATCHLIST,
-};
+use crate::config::{self, AppConfig, Mode, PipelineState, DEFAULT_WATCHLIST};
 use crate::staging::{self, ManifestEntry, RAW_VOLUME_UNIT_SHARES};
 use crate::warehouse;
 
@@ -261,16 +259,52 @@ fn build_s2_payload(code: &str, date_iso: &str, base_px: f64, profile: LabelProf
     // Brokers: ZZ is intentionally absent from S4 so Dim_Broker.FirmName stays NULL!
     let (buyers, sellers): (Vec<(&str, i64)>, Vec<(&str, i64)>) = match profile {
         LabelProfile::ValidAccum => (
-            vec![("YP", 38500), ("PD", 31200), ("XL", 26800), ("CC", 12400), ("SQ", 8100)],
-            vec![("AK", -14200), ("BK", -11500), ("ZP", -8500), ("KZ", -4200), ("ZZ", -2100)],
+            vec![
+                ("YP", 38500),
+                ("PD", 31200),
+                ("XL", 26800),
+                ("CC", 12400),
+                ("SQ", 8100),
+            ],
+            vec![
+                ("AK", -14200),
+                ("BK", -11500),
+                ("ZP", -8500),
+                ("KZ", -4200),
+                ("ZZ", -2100),
+            ],
         ),
         LabelProfile::FakeBid => (
-            vec![("YP", 7450), ("PD", 5890), ("XL", 5080), ("CC", 3420), ("SQ", 2910)],
-            vec![("AK", -18920), ("BK", -12640), ("ZP", -10330), ("KZ", -6150), ("ZZ", -4800)],
+            vec![
+                ("YP", 7450),
+                ("PD", 5890),
+                ("XL", 5080),
+                ("CC", 3420),
+                ("SQ", 2910),
+            ],
+            vec![
+                ("AK", -18920),
+                ("BK", -12640),
+                ("ZP", -10330),
+                ("KZ", -6150),
+                ("ZZ", -4800),
+            ],
         ),
         LabelProfile::FakeOffer => (
-            vec![("AZ", 21400), ("CP", 16300), ("AI", 11000), ("YP", 5200), ("PD", 3100)],
-            vec![("KZ", -7800), ("BK", -6200), ("CC", -5300), ("XL", -2900), ("ZZ", -1800)],
+            vec![
+                ("AZ", 21400),
+                ("CP", 16300),
+                ("AI", 11000),
+                ("YP", 5200),
+                ("PD", 3100),
+            ],
+            vec![
+                ("KZ", -7800),
+                ("BK", -6200),
+                ("CC", -5300),
+                ("XL", -2900),
+                ("ZZ", -1800),
+            ],
         ),
         LabelProfile::Incomplete => (
             vec![("YP", 900), ("PD", 700), ("XL", 500)],
@@ -331,7 +365,11 @@ fn adjust_s3_payload(base_s3: &Value, day_idx: usize) -> Value {
     let mut cloned = base_s3.clone();
     if let Some(arr) = cloned.get_mut("data").and_then(|v| v.as_array_mut()) {
         for item in arr.iter_mut() {
-            let Some(code) = item.get("StockCode").and_then(|v| v.as_str()).map(str::to_string) else {
+            let Some(code) = item
+                .get("StockCode")
+                .and_then(|v| v.as_str())
+                .map(str::to_string)
+            else {
                 continue;
             };
             if DEFAULT_WATCHLIST.contains(&code.as_str()) {
@@ -362,14 +400,7 @@ fn adjust_s3_payload(base_s3: &Value, day_idx: usize) -> Value {
                         25000.0,
                         412.50,
                     ),
-                    LabelProfile::Incomplete => (
-                        prev,
-                        18200.0,
-                        20000.0,
-                        9000.0,
-                        8000.0,
-                        0.0,
-                    ),
+                    LabelProfile::Incomplete => (prev, 18200.0, 20000.0, 9000.0, 8000.0, 0.0),
                     LabelProfile::Neutral => (
                         (prev * 1.003).round(),
                         42000.0,
@@ -523,7 +554,8 @@ pub fn seed_demo(cfg: &AppConfig, out_dir: &Path) -> Result<SeedDemoReport> {
                         // Intentionally omit mid_day for ITMG so INCOMPLETE_DATA appears
                         continue;
                     }
-                    let s1_val = build_s1_payload(code, slot_label, date_iso, base_px, prof, day_idx);
+                    let s1_val =
+                        build_s1_payload(code, slot_label, date_iso, base_px, prof, day_idx);
                     let s1_p = staging::orderbook_path(&staging_dir, date_key, slot_label, code);
                     staging::write_raw_atomic(&s1_p, &serde_json::to_vec(&s1_val)?)?;
                     let hhmmss = match slot_label {
@@ -569,7 +601,12 @@ pub fn seed_demo(cfg: &AppConfig, out_dir: &Path) -> Result<SeedDemoReport> {
             }
         }
 
-        let report = warehouse::load(&demo_cfg, Some(date_key), Some(&staging_dir), Some(&db_path))?;
+        let report = warehouse::load(
+            &demo_cfg,
+            Some(date_key),
+            Some(&staging_dir),
+            Some(&db_path),
+        )?;
         last_counts = report.table_counts;
         loaded_dates.push(date_key.to_string());
     }

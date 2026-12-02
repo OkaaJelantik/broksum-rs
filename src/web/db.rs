@@ -37,7 +37,10 @@ pub fn ensure_views_if_missing(db_path: &Path) -> Result<()> {
         .context("cannot configure DuckDB read-only mode")?;
     let missing = {
         let conn = Connection::open_with_flags(db_path, ro_cfg).with_context(|| {
-            format!("cannot open DuckDB {} to check analytics views", db_path.display())
+            format!(
+                "cannot open DuckDB {} to check analytics views",
+                db_path.display()
+            )
         })?;
         let count: i64 = conn
             .query_row(

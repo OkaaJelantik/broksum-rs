@@ -186,4 +186,3 @@ pub(super) fn inspect_date_slots(
         source: "duckdb_fallback".to_string(),
     }
 }
-

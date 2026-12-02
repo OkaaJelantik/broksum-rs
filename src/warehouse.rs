@@ -127,8 +127,9 @@ pub fn connect(db_path: &Path) -> Result<Connection> {
                 std::thread::sleep(std::time::Duration::from_millis(delay + jitter));
             }
             Err(err) => {
-                return Err(err)
-                    .with_context(|| format!("cannot open DuckDB warehouse {}", db_path.display()));
+                return Err(err).with_context(|| {
+                    format!("cannot open DuckDB warehouse {}", db_path.display())
+                });
             }
         }
     }

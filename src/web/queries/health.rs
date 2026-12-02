@@ -3,10 +3,10 @@
 use anyhow::Result;
 use duckdb::{params, Connection};
 
+use super::common::inspect_date_slots;
 use crate::config::{self, AppConfig, Mode, QuotaLedger, HITS_PER_STOCK_PER_DAY};
 use crate::warehouse;
 use crate::web::dto::*;
-use super::common::inspect_date_slots;
 
 pub fn read_pipeline_and_quota(cfg: &AppConfig, mode: Mode) -> (PipelineStatusDto, QuotaStatusDto) {
     let state = config::load_pipeline_state(&cfg.state_path())
@@ -18,10 +18,7 @@ pub fn read_pipeline_and_quota(cfg: &AppConfig, mode: Mode) -> (PipelineStatusDt
                 .detail
                 .get("orderbook_depth_levels")
                 .and_then(|v| v.as_u64());
-            let statuses = st
-                .detail
-                .get("http_statuses")
-                .and_then(|v| v.as_array());
+            let statuses = st.detail.get("http_statuses").and_then(|v| v.as_array());
             let s1_status = statuses.and_then(|a| a.first()).and_then(|v| v.as_u64());
             let s2_status = statuses.and_then(|a| a.get(1)).and_then(|v| v.as_u64());
             let reason = st
@@ -88,7 +85,9 @@ pub fn query_health_warehouse(
     days_limit: usize,
 ) -> Result<HealthWarehouseResponse> {
     let (pipeline, quota) = read_pipeline_and_quota(cfg, mode);
-    let db_size_bytes = std::fs::metadata(&cfg.db_path).map(|m| m.len()).unwrap_or(0);
+    let db_size_bytes = std::fs::metadata(&cfg.db_path)
+        .map(|m| m.len())
+        .unwrap_or(0);
 
     let mut table_counts = Vec::with_capacity(warehouse::WAREHOUSE_TABLES.len());
     for table in warehouse::WAREHOUSE_TABLES {
