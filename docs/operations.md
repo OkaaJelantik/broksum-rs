@@ -29,7 +29,7 @@ Aturan baku yang tertanam di kode:
 |---|---|
 | Linux + `systemd` ≥ 235 (`systemd --user`) | Dibutuhkan untuk `OnCalendar=` berzona waktu `Asia/Jakarta` (opsional jika hanya menjalankan CLI/demo manual). |
 | Rust toolchain (stable, edition 2021) + compiler C/C++17 | Crate `duckdb` dikompilasi dari sumber C++ (`bundled`). |
-| Node.js + npm (untuk Web Dashboard) | Dibutuhkan untuk membangun SPA di `web/` (`npm --prefix web run build`). |
+| Node.js `20.19+` / `22.12+` + npm (untuk Web Dashboard) | Dibutuhkan untuk membangun SPA Vite 8 di `web/` (`npm --prefix web run build`). |
 | API key `api.co.id` (Free tier) | Hanya dibutuhkan untuk `preflight` dan mode `hybrid_3b`. Mode demo offline (`seed-demo`) dan `fallback_3a` harian tidak membutuhkan key. |
 
 ```bash

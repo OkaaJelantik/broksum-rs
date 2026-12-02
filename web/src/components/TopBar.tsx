@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { useOlap, type RangeOption } from '../context/OlapContext';
 import { fmtDateKeyShort } from '../utils/format';
 

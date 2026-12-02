@@ -78,7 +78,7 @@ Embedded single-file OLAP database (`warehouse/idx_dw.duckdb`) memakai model Sta
 - **Nol Panggilan Eksternal & Demo Seeder:** Semua endpoint `GET /api/v1/*` murni *read-only* terhadap DuckDB dan state JSON lokal. Subcommand `broksum-rs seed-demo --out-dir <dir>` membangun bundle demo terisolasi dari `tests/fixtures/` dengan 0 kuota API (dan menolak path `warehouse` / `staging` produksi).
 
 ### 3.2. Frontend SPA (`web/`)
-- **Tech Stack:** React 19, TypeScript 5.7, Vite 6, Tailwind CSS 4, React Router 7, Vitest 3 + React Testing Library.
+- **Tech Stack:** React 19, TypeScript 5.9, Vite 8 (Rolldown), Tailwind CSS 4, React Router 7 (`react-router`), Vitest 5 + React Testing Library.
 - **Visualisasi SVG Kustom:** Seluruh grafik analitik (Rasio Bid/Offer 3 slot, *Orderbook Depth Ladder*, *Diverging Broker Chart*, *Multi-Day Trend Chart*, *Scatter Quadrant*, *Foreign Top-10*, dan *Top Brokers Bar*) dibangun langsung dengan **SVG kustom & HTML/CSS** tanpa library charting eksternal, sehingga ukuran bundle ringan dan kontrol token warna Light/Dark presisi.
 
 ---

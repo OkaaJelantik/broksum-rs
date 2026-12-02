@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { TopBar } from './components/TopBar';
 import { OlapProvider } from './context/OlapContext';

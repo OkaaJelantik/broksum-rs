@@ -1,10 +1,12 @@
 # `web/` — Frontend SPA `broksum-rs`
 
-Antarmuka web OLAP *read-only* untuk mengeksplorasi data warehouse IDX (`broksum-rs`), dibangun dengan **React 19 + TypeScript + Vite 6 + Tailwind CSS 4** dan grafik **SVG kustom** tanpa library charting eksternal.
+Antarmuka web OLAP *read-only* untuk mengeksplorasi data warehouse IDX (`broksum-rs`), dibangun dengan **React 19 + TypeScript 5.9 + Vite 8 + Tailwind CSS 4** dan grafik **SVG kustom** tanpa library charting eksternal.
 
 ---
 
 ## 1. Prasyarat & Perintah Utama
+
+Membutuhkan **Node.js `20.19+` atau `22.12+`** (syarat Vite 8 / Vitest 5).
 
 ```bash
 cd web
