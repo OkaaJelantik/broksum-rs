@@ -65,7 +65,13 @@ Untuk mencegah nilai sentinel SQL `999999.0` (saat `OfferVolumeLot = 0` dan `Bid
     "date_key": 20261201,
     "is_trading_day": true,
     "default_stock": "BBCA",
-    "summary_3a": { "total_stocks": 15, "bid_dominant_count": 6, "offer_dominant_count": 2, "total_net_foreign_flow": 125000.0 },
+    "summary_3a": {
+      "bid_dominant_count": 6,
+      "offer_dominant_count": 2,
+      "net_foreign_total": 125000.0,
+      "market_top_broker_id_firm": "YP",
+      "market_top_broker_share_pct": 12.4
+    },
     "rows_3a": [ ... ]
   }
   ```

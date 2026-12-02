@@ -14,6 +14,16 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 BIN_PATH="$ROOT_DIR/target/debug/broksum-rs"
+API_PID=""
+
+cleanup() {
+  local pid="${API_PID:-}"
+  API_PID=""
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    kill "$pid" 2>/dev/null || true
+    wait "$pid" 2>/dev/null || true
+  fi
+}
 
 print_help() {
   cat <<'EOF'
@@ -95,21 +105,16 @@ cmd_up() {
     echo "==> Sumber data: warehouse/ (lokal)"
   fi
 
-  local api_pid=""
-  cleanup() {
-    if [ -n "$api_pid" ] && kill -0 "$api_pid" 2>/dev/null; then
-      kill "$api_pid" 2>/dev/null || true
-      wait "$api_pid" 2>/dev/null || true
-    fi
-  }
-  trap cleanup EXIT INT TERM
+  trap cleanup EXIT
+  trap 'cleanup; exit 130' INT
+  trap 'cleanup; exit 143' TERM
 
   echo "==> Menyalakan API backend di http://127.0.0.1:$port ..."
   "$BIN_PATH" "${serve_args[@]}" &
-  api_pid=$!
+  API_PID=$!
 
   sleep 0.5
-  if ! kill -0 "$api_pid" 2>/dev/null; then
+  if ! kill -0 "$API_PID" 2>/dev/null; then
     echo "Backend broksum-rs serve gagal menyala." >&2
     exit 1
   fi
