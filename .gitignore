@@ -30,9 +30,25 @@
 
 # AI agent skills, MCP configs, & tool scratchpads
 /.agents/
+/.agent/
 /.dsh/
 /.archify/
 /.superpowers/
 /skills-lock.json
 /.impeccable.md
 /.gemini/
+/.claude/
+/.codex/
+/.cursor/
+/.windsurf/
+/.aider*
+/.continue/
+/.mcp.json
+/.serena/
+
+# Editor / IDE workspaces
+/.vscode/
+/.idea/
+
+# Report build output (regenerated from sources under docs/)
+/*.pdf
