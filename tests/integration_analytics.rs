@@ -6,7 +6,7 @@
 //! network), and then exercises `sql/20_analytics_3b.sql`,
 //! `sql/21_analytics_3a.sql` and the `broksum_rs::analytics` runner.
 //!
-//! The threshold values asserted here come verbatim from design.md Decision 6:
+//! The threshold values asserted here come verbatim from `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md` Decision 6:
 //! `BidOfferRatio >= 2.0` / `<= 0.5`, the `999999.0` zero-offer sentinel, Top-3
 //! broker concentration, and the label precedence
 //! `INCOMPLETE_DATA > VALID_ACCUMULATION > POTENTIAL_FAKE_BID >

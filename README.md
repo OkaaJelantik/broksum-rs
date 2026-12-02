@@ -15,7 +15,7 @@
 
 ```mermaid
 flowchart LR
-    EXT["Sumber Data\nS1/S2 api.co.id · S3/S4 IDX"] --> CLI["broksum-rs CLI\npreflight · capture · load"]
+    EXT["Sumber Data\nS1/S2 api.co.id · S3/S4 IDX"] --> CLI["broksum-rs CLI\npreflight · capture · load · analyze\n(serve · seed-demo)"]
     CLI --> STG["staging/YYYYMMDD/\nRaw JSON + _manifest.jsonl"]
     STG --> DW[("warehouse/idx_dw.duckdb\nStar Schema: 5 Dim + 4 Fact")]
     DW --> ANA["CLI: broksum-rs analyze\n(Table / JSON)"]
@@ -130,6 +130,7 @@ broksum-rs/
 ├── docs/                  # Dokumentasi terpadu, katalog data, & laporan akademik
 ├── samples/               # Bukti mentah probing sumber data bursa
 ├── status/                # Laporan verifikasi ulang sumber & hari libur
+├── openspec/              # Spesifikasi kapabilitas & change pipeline DW (archived)
 └── prototype/             # Desain visual & ekspor layar (1440×900)
 ```
 

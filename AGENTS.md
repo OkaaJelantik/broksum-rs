@@ -5,7 +5,7 @@ Dokumen ini adalah panduan resmi tim agentic dan blueprint operasional untuk men
 Dokumen referensi proyek:
 - Product Requirements (Pipeline DW): `docs/prd-pipeline.md`
 - Product & UI/UX Handover (Web Dashboard): `docs/design.md`
-- Aesthetic & Taste Design Context (Anti-Candy / Anti-Slop): `.impeccable.md`
+- Aesthetic & Taste Design Context (Anti-Candy / Anti-Slop): `.impeccable.md` (lokal saja, di-gitignore; padanan publiknya ada di `docs/design.md`)
 - Full Spec Web Dashboard (PRD/MVP, API Contract & Harness): `docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`
 - Tech Stack & Constraints: `docs/architecture.md`
 - Scraping & API Catalog: `docs/data-catalog.md`
@@ -184,11 +184,11 @@ Agar Worker 2 (`ingestor-http`) dan Worker 3 (`warehouse-sql`) bisa bekerja para
 
 Pipeline `idx-dw-pipeline` telah selesai dan terverifikasi aktif di mode **`hybrid_3b`** (`warehouse/pipeline_state.json`). Pengembangan **Web Dashboard** bersifat *additive* (tidak menggantikan CLI/Star Schema existing) dengan arsitektur terpilih **Opsi 1** (`broksum-rs serve` + React/TypeScript SPA).
 
-- **Acuan Utama:** [`docs/design.md`](docs/design.md) (ringkasan UI/UX, token warna/tipografi, & wireframe 5 frame FigCraft), [`.impeccable.md`](.impeccable.md) (arah estetika minimalis, background bersih, anti-candy, & larangan *anti-slop*), dan [`docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`](docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md) (PRD/MVP lengkap, kontrak API `/api/v1/*`, konkurensi DuckDB, & acceptance criteria).
+- **Acuan Utama:** [`docs/design.md`](docs/design.md) (ringkasan UI/UX, token warna/tipografi, & wireframe 5 frame FigCraft), `.impeccable.md` (lokal saja, di-gitignore — arah estetika minimalis, background bersih, anti-candy, & larangan *anti-slop*), dan [`docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`](docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md) (PRD/MVP lengkap, kontrak API `/api/v1/*`, konkurensi DuckDB, & acceptance criteria).
 
 ### Tahap 2 — Prototyping UI (FigCraft)
 - **Workspace:** `prototype/` menggunakan `scripts/prototype` (`figcraft --control 7979`) dan skill `figcraft-*`.
-- **Deliverable:** 5 frame desktop `1440×900` (`01_Dashboard_Per_Saham`, `02_Radar_Anomali`, `03_Market_Explorer`, `04_DW_Pipeline_Health`, `05_State_Fallback_3A`) yang mematuhi token warna semantik, tipografi (`Schibsted Grotesk` + `JetBrains Mono`), background polos anti-candy, larangan *anti-slop*, & aturan edge-case di `docs/design.md` + `.impeccable.md`.
+- **Deliverable:** 5 frame desktop `1440×900` (`01_Dashboard_Per_Saham`, `02_Radar_Anomali`, `03_Market_Explorer`, `04_DW_Pipeline_Health`, `05_State_Fallback_3A`) yang mematuhi token warna semantik, tipografi (`Schibsted Grotesk` + `JetBrains Mono`), background polos anti-candy, larangan *anti-slop*, & aturan edge-case di `docs/design.md` + `.impeccable.md` (lokal).
 - **Gate:** Persetujuan user atas prototipe sebelum masuk Tahap 3 implementasi.
 
 ### Tahap 3 — Matriks Kepemilikan File Web Dashboard (Orchestrator–Worker)

@@ -22,7 +22,7 @@ explicit approval of the 2-hit live preflight (see `AGENTS.md` §4).
 | `api_co_id_orderbook_response.json` | **PROVISIONAL** | `S1` success mock: `{"is_success":true,"data":{...},"meta":{...}}`, `data.symbol="BBCA"`, `data.as_of="2026-11-20T07:42:11Z"`, `data.stale_seconds="3"`, `data.volume_unit="shares"`, 5 `bids` + 5 `offers` levels of `{"price":<f64>,"volume":<f64>}`. |
 | `api_co_id_broksum_response.json` | **PROVISIONAL** | `S2` success mock: same envelope, `data.brokers` = 6 rows of `{id_firm, firm_name, buy_volume, buy_value, buy_avg_price, sell_volume, sell_value, sell_avg_price, net_volume}` plus `symbol`/`as_of`/`volume_unit`. |
 
-> **PROVISIONAL warning (`S1`/`S2`).** `catalog.md` §2.5 and `design.md` Decision 4
+> **PROVISIONAL warning (`S1`/`S2`).** `docs/data-catalog.md` and `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md` Decision 4
 > mark the `api.co.id` **success** payload shape as unverified: exact JSON paths,
 > orderbook depth level count, and whether volumes are shares or lots are unknown.
 > These two mocks follow the documented envelope only (`is_success` / `data` /

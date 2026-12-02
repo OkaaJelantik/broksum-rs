@@ -62,7 +62,7 @@ const HOLIDAY_DATE: &str = "20261121";
 /// Throwaway credential; the fake value is never a real key.
 const TEST_KEY: &str = "test-dev-api-key-not-a-real-secret";
 
-/// Frozen `_manifest.jsonl` field set (design Decision 2 / AGENTS.md §3).
+/// Frozen `_manifest.jsonl` field set (design Decision 2, `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`).
 const MANIFEST_FIELDS: [&str; 9] = [
     "captured_at_wib",
     "source",
@@ -431,8 +431,8 @@ fn s2_broker_rows() -> Vec<Value> {
 /// Fixture arithmetic for `BBCA` (2026-11-17): top-5 bids 99,163 lots vs top-5
 /// offers 24,352 lots (ratio ≈ 4.072, bid-dominant in all 3 slots), S2 top-3 net
 /// buy 177,000 lots == top-3 net sell 177,000 lots, `Close 5500 < Previous 5600`
-/// -> design Decision 6 precedence yields `POTENTIAL_FAKE_BID` (valid
-/// accumulation needs `ClosePrice >= PreviousPrice` and net-buy > net-sell).
+/// -> design Decision 6 precedence (`openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`)
+/// yields `POTENTIAL_FAKE_BID` (valid accumulation needs `ClosePrice >= PreviousPrice` and net-buy > net-sell).
 #[tokio::test]
 async fn hybrid_3b_full_day_captures_all_slots_loads_idempotently_and_classifies_bbca() {
     // `DEV_API_KEY` is process-global: hold the shared mutex and restore on drop.

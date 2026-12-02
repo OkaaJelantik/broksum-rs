@@ -52,7 +52,7 @@ flowchart LR
 - **Backend API (`src/web/`, `src/demo_seed.rs`):**
   - `axum 0.8` + `tower-http 0.6` (`fs`, `cors`, `trace`), default `127.0.0.1:8080`.
   - Runtime `ServeDir` menyajikan `./web/dist` dengan SPA fallback ke `index.html`; `/api/v1/*` tak dikenal tetap JSON `404`. **Tanpa `rust-embed`** agar iterasi UI tidak me-rebuild C++ DuckDB.
-  - **Konkurensi DuckDB (Bidirectional Lock-Retry):** Writer (`src/warehouse.rs::connect`) retry hingga 10× (~5s) & materialisasi `vw_*` saat `load`. Reader (`src/web/db.rs::query_readonly`) memakai `spawn_blocking` + koneksi **ephemeral `AccessMode::ReadOnly`** (*open → query → drop*) dengan retry hingga 8× (~3s); bila masih terkunci → `HTTP 503` + `Retry-After: 1`.
+  - **Konkurensi DuckDB (Bidirectional Lock-Retry):** Writer (`src/warehouse.rs::connect`) retry hingga 9 attempt dengan backoff `[50,100,150,250,400,500,650,800,1000]` ms + jitter (~4,05s) & materialisasi `vw_*` saat `load`. Reader (`src/web/db.rs::query_readonly`) memakai `spawn_blocking` + koneksi **ephemeral `AccessMode::ReadOnly`** (*open → query → drop*) dengan retry hingga 8× (~3s); bila masih terkunci → `HTTP 503` + `Retry-After: 1`.
   - 10 endpoint `GET /api/v1/*` murni read-only (0 panggilan eksternal). `seed-demo --out-dir <dir>` membangun bundle offline dari `tests/fixtures/` (menolak path `warehouse`/`staging` produksi).
 - **Frontend SPA (`web/`):**
   - **Tech Stack:** React 19, TypeScript 5.9, Vite 8 (Rolldown), Tailwind CSS 4, React Router 7 (`react-router`), Vitest 5 + React Testing Library.

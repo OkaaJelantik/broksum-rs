@@ -181,7 +181,7 @@ pub struct AnomalyRow {
     pub stock_code: String,
     /// Display name (`Dim_Stock.StockName`), when known.
     pub stock_name: Option<String>,
-    /// Deterministic classification (design.md Decision 6).
+    /// Deterministic classification (`openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md` Decision 6).
     pub label: String,
     /// Top-5 `BidOfferRatio` at `PRE_OPEN` (`999999.0` when offers are absent).
     pub bid_offer_ratio_pre_open: Option<f64>,

@@ -180,6 +180,7 @@ cmd_demo() {
 cmd_check() {
   echo "==> [1/3] Menjalankan test suite Rust (./scripts/cargo.sh test)..."
   ./scripts/cargo.sh test
+  ensure_web_deps
   echo "==> [2/3] Menjalankan test suite Frontend (Vitest)..."
   npm --prefix web test -- --run
   echo "==> [3/3] Memverifikasi build produksi Frontend (tsc -b && vite build)..."
