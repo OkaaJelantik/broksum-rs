@@ -4,7 +4,7 @@
 **Metode:** probing langsung dengan `curl` (HTTP mentah) + Lightpanda (headless browser) untuk halaman ber-JS.
 **Aturan yang dipatuhi:** hanya akses terbuka publik, tanpa kredensial, tanpa bypass autentikasi, rate rendah (jeda 1–2 s antar request; burst maksimum 6 request). Apa pun yang tidak berhasil dibuktikan ditandai **tidak terverifikasi**.
 
-Semua bukti request/response tersimpan di [`samples/`](samples/) — satu folder per sumber, lihat [samples/README.md](samples/README.md).
+Semua bukti request/response tersimpan di [`../samples/`](../samples/) — satu folder per sumber, lihat [../samples/README.md](../samples/README.md).
 
 ---
 
@@ -374,13 +374,13 @@ Sampel: `samples/pasardana-stock/`
 - Sumber ber-login hanya dibuktikan **dindingnya** (login page / 401), bukan isi datanya.
 - Kedalaman orderbook Stockbit/IPOT/RTI/api.co.id adalah **klaim vendor/dokumentasi**, bukan hasil hitung level dari respons nyata.
 - Tidak ada bypass autentikasi, CAPTCHA, atau rate limit yang dilakukan.
-- Uji ulang dilakukan pada **Minggu 2026-11-22** pukul 01:49 WITA (hari bursa libur); hasil, perubahan, dan bukti ada di [`status/2026-11-22/REPORT.md`](status/2026-11-22/REPORT.md).
+- Uji ulang dilakukan pada **Minggu 2026-11-22** pukul 01:49 WITA (hari bursa libur); hasil, perubahan, dan bukti ada di [`../status/2026-11-22/REPORT.md`](../status/2026-11-22/REPORT.md).
 
 ---
 
 ## 6. Pemantauan status (uji ulang)
 
-Skrip uji ulang ada di [`status/probe_status.sh`](status/probe_status.sh). Ia mem-probe semua sumber,
+Skrip uji ulang ada di [`../status/probe_status.sh`](../status/probe_status.sh). Ia mem-probe semua sumber,
 menyimpan `request.txt` / `response.headers` / `response.body` per sumber, dan mencetak satu baris status.
 
 ```bash

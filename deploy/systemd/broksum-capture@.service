@@ -38,7 +38,7 @@ Type=oneshot
 # fallback_3a skip must not become a retry loop against the upstream API.
 Restart=no
 
-# Secrets: untracked, chmod 600 env file with PROD_API_KEY (see README.md).
+# Secrets: untracked, chmod 600 env file with PROD_API_KEY (see docs/operations.md).
 # Missing file -> systemd fails the unit loudly BEFORE any network call.
 EnvironmentFile=%h/.config/broksum-rs/prod.env
 

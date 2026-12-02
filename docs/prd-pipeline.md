@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD): Multi-Source IDX Orderbook & Broker Summary Data Capture (Data Warehouse Pipeline)
 
-**Status:** Draft for Handoff (Harness Team)
+**Status:** Terimplementasi — PRD Pipeline Data Warehouse Inti *(lapisan Web Dashboard yang saat penulisan PRD ini berada di luar cakupan telah direalisasikan secara terpisah pada [`architecture.md`](architecture.md) dan [`design.md`](design.md))*
 
 **Pendekatan:** Opsi 3B — Hybrid Multi-Source (`api.co.id` + IDX Publik) dengan Fallback Opsi 3A (Pure IDX)
 
@@ -78,7 +78,7 @@ Proyek ini membangun sistem pengambilan data (*data capture*) otomatis dari berb
 
 ### Aturan Preflight Check & Fallback (Wajib Dieksekusi Pertama)
 
-Karena respons sukses `api.co.id` belum terverifikasi dan paket Free dibatasi pada 12 *endpoint* referensi, tim harness wajib menjalankan **2 hit uji coba** ke **S1** dan **S2** menggunakan API key gratis sebelum menulis *pipeline* penuh:
+Karena respons sukses `api.co.id` belum terverifikasi dan paket Free dibatasi pada 12 *endpoint* referensi, tim pengembang wajib menjalankan **2 hit uji coba** ke **S1** dan **S2** menggunakan API key gratis sebelum menulis *pipeline* penuh:
 
 * **Jika HTTP 200 & payload valid:** Lanjutkan arsitektur penuh (**Opsi 3B — Hybrid**).
 * **Jika HTTP 401/403 (terkunci di luar paket Free):** Aktifkan **Fallback Opsi 3A (Pure IDX Zero-Auth)**. Sistem hanya menggunakan **S3** dan **S4**, dengan fokus analitik bergeser ke korelasi *Aktivitas Broker Market-Wide vs. Tekanan Best Bid/Offer & Foreign Flow per Emiten*.
@@ -113,7 +113,7 @@ Sistem hanya berjalan pada hari kerja (Senin–Jumat) sesuai jadwal berikut:
 
 ### 3.3. Aturan Proteksi, Cache, & Penanganan Error
 
-Tim harness wajib mengimplementasikan matriks respons berikut:
+Tim pengembang wajib mengimplementasikan matriks respons berikut:
 
 * **Hari Libur / Tanggal Non-Bursa (IDX):** Jika S3 atau S4 mengembalikan `HTTP 200` dengan `recordsTotal: 0` dan `data: []`, tandai sebagai *non-trading day* atau data belum terbit; **dilarang melakukan retry**.
 
@@ -225,7 +225,7 @@ Untuk menjaga integritas analitik, data dengan *grain* berbeda **wajib dipisahka
 ### Aturan Development (Anti Rate-Limit)
 
 * **Pemisahan Environment:** Gunakan kredensial/konfigurasi terpisah (`DEV_API_KEY` dan `PROD_API_KEY`) melalui *environment variables*, tidak pernah di-*hardcode* di repositori.
-* **Capture Once, Mock Locally:** Pada awal *development*, tim harness cukup memanggil S1 dan S2 **1–2 kali** untuk menyimpan contoh JSON asli sebagai *local fixture*. Seluruh pengembangan *parser*, transformasi, dan *loading* ke database wajib menggunakan *fixture* lokal tersebut.
+* **Capture Once, Mock Locally:** Pada awal *development*, tim pengembang cukup memanggil S1 dan S2 **1–2 kali** untuk menyimpan contoh JSON asli sebagai *local fixture*. Seluruh pengembangan *parser*, transformasi, dan *loading* ke database wajib menggunakan *fixture* lokal tersebut.
 
 ### Acceptance Criteria (Definisi Selesai untuk Handoff)
 

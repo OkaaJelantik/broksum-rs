@@ -1,11 +1,10 @@
-# DESIGN.md — Product & UI/UX Handover (`broksum-rs` Web Dashboard)
+# Desain Produk & Sistem Visual Web Dashboard (`broksum-rs`)
 
-> **Single Source of Truth (Full PRD, API Contract & Technical Spec):**  
-> [`docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`](docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md)  
-> **Aesthetic & Taste Context (Anti-Candy / Anti-Slop):** [`.impeccable.md`](.impeccable.md)  
-> **Status:** Approved & Visually Refined (Tahap 1 Planning ACC — Context Harness terkunci, siap untuk **Tahap 2: Prototyping FigCraft** & **Tahap 3: Implementasi**)
+> **Arsitektur Teknis & Kontrak API:** [`architecture.md`](architecture.md) · [`api.md`](api.md)  
+> **Ekspor Prototipe UI (`1440×900`):** [`../prototype/exports/`](../prototype/exports/)  
+> **Status:** Terimplementasi (MVP Selesai — `src/web/` & `web/`)
 
-Dokumen ini adalah ringkasan operasional bagi agent **Tahap 2 (FigCraft Prototyping di `prototype/`)** dan **Tahap 3 (Implementasi Frontend `web/` & Backend `src/web/`)** agar tidak perlu menebak struktur layar, istilah domain, maupun batasan arsitektur.
+Dokumen ini mendefinisikan desain produk, kamus domain, sistem warna/tipografi, dan blueprint layar untuk lapisan Web Dashboard `broksum-rs`.
 
 ---
 
@@ -16,6 +15,21 @@ Web Dashboard adalah lapisan presentasi **OLAP & Analitik Anomali** (*additive*,
 2. Menceritakan kontras **"Niat (Orderbook Intraday S1)" vs. "Realisasi (Broker Summary S2 & Arus Asing S3)"** dalam bahasa Indonesia sehari-hari.
 3. Jujur terhadap sifat data **batch 5 slot/hari** (bukan *real-time streaming*) dan **nol panggilan API eksternal** dari web.
 4. Degradasi mulus di semua kondisi tepi: mode **Fallback 3A** (Pure IDX), mode `unverified`, hari libur (`IsTradingDay = false`), sentinel `999999.0` (*Offer = 0*), dan database kosong.
+
+### Kamus Domain Singkat (untuk Pembaca Non-Trader & Copy UI)
+- **Emiten / Saham (`StockCode`):** Perusahaan tercatat di IDX (contoh: `BBCA`, `BBRI`, `TLKM`).
+- **Orderbook / Antrean (S1):** Daftar antrean beli (*Bid*) dan antrean jual (*Offer*) di berbagai level harga (hingga 48 level) yang ditangkap pada 3 slot intraday (`08:55`, `12:00`, `15:55` WIB).
+- **Bid/Offer Ratio:** Perbandingan total lot antrean beli vs jual di Top-5 level harga. Rasio `>= 2.0` berarti antrean beli dominan (tebal); `<= 0.5` berarti antrean jual dominan.
+- **Broker Summary / Broksum (S2 & S4):** Rekap transaksi akhir hari (EOD) per anggota bursa/broker (`IDFirm` 2 huruf seperti `AZ`, `CP`, `YP`), memperlihatkan pembeli bersih (*Net Buyer*) dan penjual bersih (*Net Seller*) terbesar.
+- **Foreign Flow (S3):** Selisih beli vs jual investor asing (`ForeignBuyLot - ForeignSellLot`).
+- **Non-Regular Volume (S3):** Volume transaksi di luar pasar reguler (pasar negosiasi/*crossing*).
+
+### Template Kalimat Kesimpulan Awam (Deterministik dari Backend)
+- **`VALID_ACCUMULATION`:** *"Antrean beli (Bid) dominan di {BidDominantSlots}/3 sesi intraday, selaras dengan Top-3 broker yang akumulasi bersih (+{Top3NetBuy} lot vs -{Top3NetSell} lot) dan harga tutup menguat/stabil."*
+- **`POTENTIAL_FAKE_BID`:** *"Antrean beli (Bid) sempat menebal di {BidDominantSlots}/3 sesi, tetapi realisasi menunjukkan distribusi Top-3 broker atau harga tutup melemah—indikasi potensi fake bid."*
+- **`POTENTIAL_FAKE_OFFER`:** *"Antrean jual (Offer) sempat menekan di {OfferDominantSlots}/3 sesi, namun Top-3 broker justru mencatat akumulasi bersih lebih besar (+{Top3NetBuy} lot vs -{Top3NetSell} lot)—indikasi potensi fake offer."*
+- **`INCOMPLETE_DATA`:** *"Data belum lengkap untuk klasifikasi penuh ({SnapshotSlots}/3 snapshot orderbook, {BrokerRows} baris broker). Data tetap disimpan sesuai prinsip non-volatile."*
+- **`NEUTRAL`:** *"Data lengkap (3/3 sesi & broksum EOD), namun tidak ditemukan ketimpangan antrean maupun konsentrasi anomali yang melewati ambang batas."*
 
 ---
 
@@ -47,19 +61,19 @@ Web Dashboard adalah lapisan presentasi **OLAP & Analitik Anomali** (*additive*,
 
 ---
 
-## 3. Sistem Visual, Design Tokens & Blueprint Layout (Tahap 2 FigCraft & Tahap 3 Web)
+## 3. Sistem Visual, Design Tokens & Blueprint Layout
 
-### 3.1. Arah Estetika & Kalibrasi Referensi (`21stExample.md`)
+### 3.1. Arah Estetika & Disiplin Referensi
 - **Kepribadian Visual:** **Tenang, klinis, tegas** — minimalis institusional ala laporan riset bursa, dengan **background polos & bersih**, permukaan matte datar, border hairline `1px`, dan **anti-candy** (warna hanya dipakai untuk sinyal data, bukan hiasan latar).
 - **Tema Default:** **Clean Daylight Light Mode** (optimal untuk proyektor sidang & pembacaan angka panjang siang hari) + **Calm Obsidian Dark Mode** lengkap (bukan inversi mentah, tanpa hitam murni `#000` atau neon).
-- **Kalibrasi terhadap [`21stExample.md`](21stExample.md):**
+- **Prinsip Tata Letak & Grafik (Adopsi vs Hindari):**
 
-| Aspek | **ADOPSI (Pertahankan)** | **BUANG (Jangan Tiru)** |
+| Aspek | **ADOPSI (Pertahankan)** | **HINDARI (Jangan Dipakai)** |
 |---|---|---|
-| **Latar Belakang** | Permukaan monokrom sangat bersih & tenang | `BackgroundPlus` (`#3b82f6` grid/plus pattern), tekstur titik, gradien latar |
+| **Latar Belakang** | Permukaan monokrom sangat bersih & tenang | Pola grid/plus/titik dekoratif (`BackgroundPlus`), tekstur, gradien latar |
 | **Kartu & Panel** | Border tipis `1px`, sudut rapi (`8–12px`), isi terstruktur & lega | `backdrop-blur` glassmorphism, bayangan tebal seragam, kartu di dalam kartu |
 | **Tipografi & Header** | Hierarki tegas: identitas kiri, harga + delta `↗`/`↘` rata kanan | Hero marketing rata tengah (`text-6xl`), teks gradasi (`bg-clip-text`) |
-| **Grafik & Interaksi** | Gridline horizontal putus-putus halus (`2 4`), crosshair presisi, tooltip datar tajam, pintasan `⌘K` | Filter SVG `glow` (`feGaussianBlur`), titik animasi berdenyut, *hover scale/bounce* (`framer-motion` spring) |
+| **Grafik & Interaksi** | Gridline horizontal putus-putus halus (`2 4`), crosshair presisi, tooltip datar tajam, pintasan `⌘K` | Filter SVG `glow` (`feGaussianBlur`), titik animasi berdenyut, *hover scale/bounce* |
 
 ---
 
@@ -231,9 +245,9 @@ Seluruh frame berbagi **Global Top Bar (`56px`)**: Kiri = Brand `broksum-rs` + 4
 
 ---
 
-## 4. Kontrak Integrasi Backend ↔ Frontend (Tahap 3)
+## 4. Kontrak Integrasi Backend ↔ Frontend
 
 - **Arsitektur:** `broksum-rs serve` (Rust Axum + `tower-http::ServeDir` menyajikan `./web/dist` saat runtime, default `127.0.0.1:8080`) + SPA React/TypeScript/Vite di `web/`.
-- **Endpoint Read-Only:** 10 endpoint `GET /api/v1/*` (`meta`, `dates`, `watchlist/anomalies`, `stocks/{code}/overview|orderbook|brokers|history`, `market/stocks|brokers`, `health/warehouse`) — detail lengkap di Bagian 6.3 spec utama.
-- **Demo Offline (0 Kuota API):** `broksum-rs seed-demo --out-dir demo_data` → jalankan `broksum-rs serve --db demo_data/idx_dw.duckdb --warehouse-dir demo_data --staging-dir demo_data/staging [--mode 3a]`.
+- **Endpoint Read-Only:** 10 endpoint `GET /api/v1/*` (`meta`, `dates`, `watchlist/anomalies`, `stocks/{code}/overview|orderbook|brokers|history`, `market/stocks|brokers`, `health/warehouse`) — detail lengkap di [`api.md`](api.md).
+- **Demo Offline (0 Kuota API):** `./scripts/up --demo` atau `broksum-rs seed-demo --out-dir demo_data` → `broksum-rs serve --db demo_data/idx_dw.duckdb --warehouse-dir demo_data --staging-dir demo_data/staging [--mode 3a]`.
 - **Guardrail Build Rust:** Wajib `./scripts/cargo.sh build --all-targets` & `./scripts/cargo.sh test` (dilarang `cargo check`/`cargo run`/`--bin`).

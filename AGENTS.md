@@ -1,15 +1,15 @@
 # AGENTS.md — Panduan Tim Agentic Development (`broksum-rs` — Pola Orchestrator–Worker)
 
-Dokumen ini adalah panduan resmi tim agentic dan blueprint operasional untuk mengeksekusi change OpenSpec [`idx-dw-pipeline`](openspec/changes/idx-dw-pipeline/proposal.md) menggunakan pola **Orchestrator–Worker** (misalnya lewat `swarm`, subagent, atau harness agentic).
+Dokumen ini adalah panduan resmi tim agentic dan blueprint operasional untuk mengeksekusi change OpenSpec [`idx-dw-pipeline`](openspec/changes/archive/2026-11-22-idx-dw-pipeline/proposal.md) menggunakan pola **Orchestrator–Worker** (misalnya lewat `swarm`, subagent, atau harness agentic).
 
 Dokumen referensi proyek:
-- Product Requirements (Pipeline DW): `PRD.md`
-- Product & UI/UX Handover (Web Dashboard): `DESIGN.md`
+- Product Requirements (Pipeline DW): `docs/prd-pipeline.md`
+- Product & UI/UX Handover (Web Dashboard): `docs/design.md`
 - Aesthetic & Taste Design Context (Anti-Candy / Anti-Slop): `.impeccable.md`
 - Full Spec Web Dashboard (PRD/MVP, API Contract & Harness): `docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`
-- Tech Stack & Constraints: `STACK.md`
-- Scraping & API Catalog: `catalog.md`
-- OpenSpec Change (Pipeline DW): `openspec/changes/idx-dw-pipeline/` (`proposal.md`, `specs/`, `design.md`, `tasks.md`)
+- Tech Stack & Constraints: `docs/architecture.md`
+- Scraping & API Catalog: `docs/data-catalog.md`
+- OpenSpec Change (Pipeline DW, Archived): `openspec/changes/archive/2026-11-22-idx-dw-pipeline/` (`proposal.md`, `specs/`, `design.md`, `tasks.md`)
 
 ---
 
@@ -104,7 +104,7 @@ sequenceDiagram
 
 Agar Worker 2 (`ingestor-http`) dan Worker 3 (`warehouse-sql`) bisa bekerja paralel penuh di Wave 2 tanpa saling menunggu, Orchestrator menetapkan 3 kontrak statis di akhir Wave 1:
 
-1. **Kontrak Path Staging (dari `openspec/changes/idx-dw-pipeline/design.md`):**
+1. **Kontrak Path Staging (dari `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`):**
    - S3 (IDX Stock Summary): `staging/YYYYMMDD/idx_public/stock_summary_eod.json`
    - S4 (IDX Broker Summary): `staging/YYYYMMDD/idx_public/broker_summary_eod.json`
    - S1 (`api.co.id` Orderbook): `staging/YYYYMMDD/api_co_id/orderbook_<slot>_<SYMBOL>.json` (`slot` ∈ `pre_open`, `mid_day`, `pre_close`)
@@ -137,28 +137,28 @@ Agar Worker 2 (`ingestor-http`) dan Worker 3 (`warehouse-sql`) bisa bekerja para
 
 ### Brief Worker 1 — `bootstrap-config` (Wave 1)
 > **Owner:** Scaffolding crate, fixtures, config, quota ledger, preflight (`tasks.md` Group 1 & 2).  
-> **Specs acuan:** `openspec/changes/idx-dw-pipeline/specs/preflight-and-config/spec.md`, `openspec/changes/idx-dw-pipeline/design.md`.  
+> **Specs acuan:** `openspec/specs/preflight-and-config/spec.md`, `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`.  
 > **Scope file:** `Cargo.toml`, `.gitignore`, `config/config.example.toml`, `config/broksum.env.example`, `tests/fixtures/*`, `src/config.rs`, `src/preflight.rs`, `src/lib.rs` (deklarasi modul publik).  
 > **Aturan:** Pakai Rust `duckdb` crate (`bundled`). Jangan hubungi network asli; pakai `wiremock` untuk uji preflight (200→`hybrid_3b`, 401/403→`fallback_3a`, 500→non-zero tanpa ubah mode).  
 > **Done criteria:** `cargo test config preflight` lulus 100%, semua fixture IDX tersalin valid dari `samples/` & `status/`.
 
 ### Brief Worker 2 — `ingestor-http` (Wave 2 — Paralel)
 > **Owner:** HTTP clients (IDX & `api.co.id`), raw staging, capture orchestrator (`tasks.md` Group 3).  
-> **Specs acuan:** `openspec/changes/idx-dw-pipeline/specs/data-capture/spec.md`, `openspec/changes/idx-dw-pipeline/design.md`.  
+> **Specs acuan:** `openspec/specs/data-capture/spec.md`, `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`.  
 > **Scope file:** `src/staging.rs`, `src/http/idx.rs`, `src/http/api_co_id.rs`, `src/capture.rs`, `tests/integration_http.rs`. Jangan edit `Cargo.toml`.  
 > **Aturan:** IDX wajib plain-first → retry 1× dengan `__cf_bm` hanya saat 403; `recordsTotal: 0` exit bersih tanpa retry; 302 gagal jelas; hormati cache 300s. `api.co.id` wajib delay 2–3s (configurable untuk test), backoff 429/5xx, hard-stop 401, dan catat quota ledger.  
 > **Done criteria:** `cargo test integration_http` mencakup semua skenario di `data-capture/spec.md` dan lulus 100% tanpa akses internet.
 
 ### Brief Worker 3 — `warehouse-sql` (Wave 2 — Paralel)
 > **Owner:** Star Schema DDL, Pure SQL ETL, embedded DuckDB runner, analytical views 3B & 3A (`tasks.md` Group 4 & 5).  
-> **Specs acuan:** `openspec/changes/idx-dw-pipeline/specs/warehouse-etl/spec.md`, `openspec/changes/idx-dw-pipeline/specs/anomaly-analytics/spec.md`, `openspec/changes/idx-dw-pipeline/design.md`.  
+> **Specs acuan:** `openspec/specs/warehouse-etl/spec.md`, `openspec/specs/anomaly-analytics/spec.md`, `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`.  
 > **Scope file:** `sql/00_schema.sql`, `sql/10_etl_idx_stock.sql`, `sql/11_etl_idx_broker.sql`, `sql/12_etl_api_orderbook.sql`, `sql/13_etl_api_broksum.sql`, `sql/20_analytics_3b.sql`, `sql/21_analytics_3a.sql`, `src/warehouse.rs`, `src/analytics.rs`, `tests/integration_dw.rs`. Jangan edit `Cargo.toml`.  
 > **Aturan:** Perhatikan typo field asli IDX `TradebleShares` → `TradableShares`, konversi saham→Lot (`÷ 100.0`, `DOUBLE` agar `NonRegularVolume` odd-lot presisi), UTC→WIB, normalisasi ticker, auto-upsert `Dim_Broker` dari S4, serta idempotency saat `load` dijalankan 2×.  
 > **Done criteria:** `cargo test integration_dw` lulus untuk: schema init, double-run idempotency, multi-slot non-overwrite, holiday `IsTradingDay=false`, semua label 3B (`VALID_ACCUMULATION`, `POTENTIAL_FAKE_BID`, `POTENTIAL_FAKE_OFFER`, `INCOMPLETE_DATA`, `NEUTRAL`), dan view 3A.
 
 ### Brief Worker 4 — `ops-systemd` (Wave 2 — Paralel)
 > **Owner:** `systemd` user timers/service & panduan operasional (`tasks.md` Group 6).  
-> **Specs acuan:** `openspec/changes/idx-dw-pipeline/specs/market-scheduling/spec.md`, `openspec/changes/idx-dw-pipeline/design.md`.  
+> **Specs acuan:** `openspec/specs/market-scheduling/spec.md`, `openspec/changes/archive/2026-11-22-idx-dw-pipeline/design.md`.  
 > **Scope file:** `deploy/systemd/broksum-capture@.service`, 5 file `.timer` (Mon–Fri `Asia/Jakarta`: `08:55`, `12:00`, `15:55`, `16:30`, `21:55`), `README.md`.  
 > **Done criteria:** Seluruh unit memakai `EnvironmentFile`, `Type=oneshot`, timezone eksplisit `Asia/Jakarta`, lolos validasi sintaks, dan CLI flags di dokumentasi cocok 100% dengan kontrak di `design.md`.
 
@@ -166,7 +166,7 @@ Agar Worker 2 (`ingestor-http`) dan Worker 3 (`warehouse-sql`) bisa bekerja para
 > **Owner:** Cross-cutting E2E test & audit kepatuhan terhadap seluruh 5 delta spec (`tasks.md` Task 7.1).  
 > **Scope file:** `tests/integration_e2e.rs` (dan laporan temuan tanpa mengedit modul worker lain).  
 > **Checklist verifikasi:**
-> - Semua scenario di 5 file `openspec/changes/idx-dw-pipeline/specs/*/spec.md` ter-cover oleh automated test.
+> - Semua scenario di 5 file `openspec/specs/*/spec.md` ter-cover oleh automated test.
 > - Tidak ada secret hardcoded, tidak ada pemanggilan `GetTradingInfoDaily`, tidak ada live HTTP call di `cargo test`.
 > - Jalankan `cargo test` penuh dan `cargo clippy --all-targets`.  
 > **Done criteria:** Laporan pass/fail terstruktur per capability; jika ada fail, kembalikan ke Orchestrator untuk di-route ke worker pemilik file terkait.
@@ -184,11 +184,11 @@ Agar Worker 2 (`ingestor-http`) dan Worker 3 (`warehouse-sql`) bisa bekerja para
 
 Pipeline `idx-dw-pipeline` telah selesai dan terverifikasi aktif di mode **`hybrid_3b`** (`warehouse/pipeline_state.json`). Pengembangan **Web Dashboard** bersifat *additive* (tidak menggantikan CLI/Star Schema existing) dengan arsitektur terpilih **Opsi 1** (`broksum-rs serve` + React/TypeScript SPA).
 
-- **Acuan Utama:** [`DESIGN.md`](DESIGN.md) (ringkasan UI/UX, token warna/tipografi, & wireframe 5 frame FigCraft), [`.impeccable.md`](.impeccable.md) (arah estetika minimalis, background bersih, anti-candy, kalibrasi `21stExample.md`, & larangan *anti-slop*), dan [`docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`](docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md) (PRD/MVP lengkap, kontrak API `/api/v1/*`, konkurensi DuckDB, & acceptance criteria).
+- **Acuan Utama:** [`docs/design.md`](docs/design.md) (ringkasan UI/UX, token warna/tipografi, & wireframe 5 frame FigCraft), [`.impeccable.md`](.impeccable.md) (arah estetika minimalis, background bersih, anti-candy, & larangan *anti-slop*), dan [`docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md`](docs/superpowers/specs/2026-12-01-web-dashboard-prd-design.md) (PRD/MVP lengkap, kontrak API `/api/v1/*`, konkurensi DuckDB, & acceptance criteria).
 
 ### Tahap 2 — Prototyping UI (FigCraft)
 - **Workspace:** `prototype/` menggunakan `scripts/prototype` (`figcraft --control 7979`) dan skill `figcraft-*`.
-- **Deliverable:** 5 frame desktop `1440×900` (`01_Dashboard_Per_Saham`, `02_Radar_Anomali`, `03_Market_Explorer`, `04_DW_Pipeline_Health`, `05_State_Fallback_3A`) yang mematuhi token warna semantik, tipografi (`Schibsted Grotesk` + `JetBrains Mono`), background polos anti-candy, larangan *anti-slop*, & aturan edge-case di `DESIGN.md` + `.impeccable.md`.
+- **Deliverable:** 5 frame desktop `1440×900` (`01_Dashboard_Per_Saham`, `02_Radar_Anomali`, `03_Market_Explorer`, `04_DW_Pipeline_Health`, `05_State_Fallback_3A`) yang mematuhi token warna semantik, tipografi (`Schibsted Grotesk` + `JetBrains Mono`), background polos anti-candy, larangan *anti-slop*, & aturan edge-case di `docs/design.md` + `.impeccable.md`.
 - **Gate:** Persetujuan user atas prototipe sebelum masuk Tahap 3 implementasi.
 
 ### Tahap 3 — Matriks Kepemilikan File Web Dashboard (Orchestrator–Worker)
