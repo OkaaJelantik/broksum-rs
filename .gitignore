@@ -27,3 +27,11 @@
 
 # LibreOffice / Office lock files
 **/.~lock.*#
+
+# AI agent skills, MCP configs, & tool scratchpads
+/.agents/
+/.dsh/
+/.archify/
+/.superpowers/
+/skills-lock.json
+/.impeccable.md
