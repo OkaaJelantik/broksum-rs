@@ -1,0 +1,106 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (mis. v0.1.0). Kosongkan untuk dry-run tanpa publish Release."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux-x86_64:
+    name: Build & Package (linux-x86_64)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+          if [[ -z "$TAG" ]]; then
+            echo "tag=dry-run-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Test & build frontend SPA (Vite 8)
+        run: |
+          npm --prefix web ci
+          npm --prefix web test -- --run
+          npm --prefix web run build
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo & DuckDB build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Package release archive & SHA256SUMS
+        shell: bash
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          PKG="broksum-rs-${TAG}-linux-x86_64"
+          mkdir -p "dist/${PKG}/web" "dist/${PKG}/config" "dist/${PKG}/deploy"
+          install -Dm755 target/release/broksum-rs "dist/${PKG}/broksum-rs"
+          cp -r web/dist "dist/${PKG}/web/dist"
+          cp config/config.example.toml config/broksum.env.example "dist/${PKG}/config/"
+          cp -r deploy/systemd "dist/${PKG}/deploy/systemd"
+          cp README.md "dist/${PKG}/README.md"
+
+          tar -C dist -czf "dist/${PKG}.tar.gz" "${PKG}"
+          (cd dist && sha256sum "${PKG}.tar.gz" > SHA256SUMS.txt)
+          ls -lh dist/
+
+      - name: Upload workflow artifact (dry-run / backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: broksum-rs-${{ steps.meta.outputs.tag }}-linux-x86_64
+          path: |
+            dist/broksum-rs-*-linux-x86_64.tar.gz
+            dist/SHA256SUMS.txt
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          PKG="broksum-rs-${TAG}-linux-x86_64"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/${PKG}.tar.gz" dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" \
+              "dist/${PKG}.tar.gz" dist/SHA256SUMS.txt \
+              --title "broksum-rs ${TAG}" \
+              --generate-notes
+          fi
